@@ -1,16 +1,19 @@
 name: Build
 
 on:
+  # Every branch pushed to this repository, so pull requests from it are covered too.
   push:
-    branches: [main]
+    branches: ['**']
+  # Pull requests from forks.
   pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
 
 jobs:
