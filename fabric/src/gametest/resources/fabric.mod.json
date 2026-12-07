@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "elemental_resonance_gametest",
+  "version": "1.0.0",
+  "name": "Elemental Resonance game tests",
+  "environment": "*",
+  "license": "MIT",
+  "entrypoints": {
+    "fabric-gametest": [
+      "io.github.fatpowaranga.resonance.fabric.gametest.FabricResonanceGameTests"
+    ]
+  },
+  "depends": {
+    "elemental_resonance": "*"
+  }
+}

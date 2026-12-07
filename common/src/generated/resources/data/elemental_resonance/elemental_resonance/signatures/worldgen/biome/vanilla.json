@@ -1,0 +1,62 @@
+{
+  "values": {
+    "#minecraft:is_badlands": {
+      "ember": 1,
+      "terra": 2
+    },
+    "#minecraft:is_end": {
+      "aether": 2
+    },
+    "#minecraft:is_forest": {
+      "terra": 2
+    },
+    "#minecraft:is_mountain": {
+      "gale": 2,
+      "terra": 1
+    },
+    "#minecraft:is_nether": {
+      "ember": 2
+    },
+    "#minecraft:is_ocean": {
+      "tide": 2
+    },
+    "#minecraft:is_river": {
+      "tide": 1
+    },
+    "minecraft:deep_dark": {
+      "aether": 1
+    },
+    "minecraft:desert": {
+      "ember": 1,
+      "terra": 1
+    },
+    "minecraft:frozen_peaks": {
+      "frost": 2,
+      "gale": 2
+    },
+    "minecraft:ice_spikes": {
+      "frost": 3
+    },
+    "minecraft:lush_caves": {
+      "terra": 2,
+      "tide": 1
+    },
+    "minecraft:mangrove_swamp": {
+      "terra": 1,
+      "tide": 1
+    },
+    "minecraft:plains": {
+      "terra": 1
+    },
+    "minecraft:snowy_plains": {
+      "frost": 2
+    },
+    "minecraft:swamp": {
+      "terra": 1,
+      "tide": 1
+    },
+    "minecraft:windswept_hills": {
+      "gale": 2
+    }
+  }
+}

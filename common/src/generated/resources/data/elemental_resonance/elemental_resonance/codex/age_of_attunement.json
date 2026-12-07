@@ -1,0 +1,12 @@
+{
+  "age": 2,
+  "pages": [
+    {
+      "translate": "codex.elemental_resonance.age_of_attunement.page1"
+    }
+  ],
+  "requires": "elemental_resonance:seals/age_2",
+  "title": {
+    "translate": "codex.elemental_resonance.age_of_attunement.title"
+  }
+}

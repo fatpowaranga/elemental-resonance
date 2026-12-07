@@ -1,0 +1,15 @@
+{
+  "age": 1,
+  "order": 2,
+  "pages": [
+    {
+      "translate": "codex.elemental_resonance.tuning_fork.page1"
+    },
+    {
+      "translate": "codex.elemental_resonance.tuning_fork.page2"
+    }
+  ],
+  "title": {
+    "translate": "codex.elemental_resonance.tuning_fork.title"
+  }
+}
