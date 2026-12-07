@@ -1,0 +1,14 @@
+{
+  "age": 1,
+  "pages": [
+    {
+      "translate": "codex.elemental_resonance.welcome.page1"
+    },
+    {
+      "translate": "codex.elemental_resonance.welcome.page2"
+    }
+  ],
+  "title": {
+    "translate": "codex.elemental_resonance.welcome.title"
+  }
+}

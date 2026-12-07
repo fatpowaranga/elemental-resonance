@@ -1,0 +1,83 @@
+{
+  "values": {
+    "#c:dusts/redstone": {
+      "volt": 1
+    },
+    "#c:ingots/copper": {
+      "volt": 1
+    },
+    "#c:ingots/iron": {
+      "terra": 1
+    },
+    "minecraft:blaze_powder": {
+      "ember": 2
+    },
+    "minecraft:blaze_rod": {
+      "ember": 3
+    },
+    "minecraft:bone_meal": {
+      "terra": 1
+    },
+    "minecraft:breeze_rod": {
+      "gale": 3
+    },
+    "minecraft:chorus_fruit": {
+      "aether": 1
+    },
+    "minecraft:echo_shard": {
+      "aether": 2
+    },
+    "minecraft:ender_eye": {
+      "aether": 2,
+      "ember": 1
+    },
+    "minecraft:ender_pearl": {
+      "aether": 1
+    },
+    "minecraft:feather": {
+      "gale": 1
+    },
+    "minecraft:fire_charge": {
+      "ember": 2,
+      "gale": 1
+    },
+    "minecraft:heart_of_the_sea": {
+      "tide": 4
+    },
+    "minecraft:lava_bucket": {
+      "ember": 3
+    },
+    "minecraft:magma_cream": {
+      "ember": 2,
+      "tide": 1
+    },
+    "minecraft:nautilus_shell": {
+      "tide": 2
+    },
+    "minecraft:nether_star": {
+      "aether": 6
+    },
+    "minecraft:phantom_membrane": {
+      "gale": 2
+    },
+    "minecraft:powder_snow_bucket": {
+      "frost": 2
+    },
+    "minecraft:prismarine_crystals": {
+      "tide": 1,
+      "volt": 1
+    },
+    "minecraft:prismarine_shard": {
+      "tide": 2
+    },
+    "minecraft:snowball": {
+      "frost": 1
+    },
+    "minecraft:water_bucket": {
+      "tide": 3
+    },
+    "minecraft:wind_charge": {
+      "gale": 3
+    }
+  }
+}
