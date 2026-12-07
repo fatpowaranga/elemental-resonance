@@ -8,6 +8,7 @@ import net.minecraft.gametest.framework.FunctionGameTestInstance;
 import net.minecraft.gametest.framework.TestData;
 import net.minecraft.gametest.framework.TestEnvironmentDefinition;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Rotation;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 
@@ -26,7 +27,7 @@ final class NeoForgeGameTests {
                 ElementalResonance.id(name),
                 new FunctionGameTestInstance(
                         ResourceKey.create(Registries.TEST_FUNCTION, ElementalResonance.id(name)),
-                        new TestData<>(environment, ElementalResonance.id("gametest/empty"), MAX_TICKS, 0, true,
-                                Rotation.NONE, false, 1, 1, false))));
+                        new TestData<>(environment, Level.OVERWORLD, ElementalResonance.id("gametest/empty"),
+                                MAX_TICKS, 0, true, Rotation.NONE, false, 1, 1, false, 1))));
     }
 }
