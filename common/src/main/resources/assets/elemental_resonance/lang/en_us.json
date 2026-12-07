@@ -1,0 +1,34 @@
+{
+  "item.elemental_resonance.tuning_fork": "Tuning Fork",
+  "item.elemental_resonance.tuning_fork.reading": "%s resonates with %s",
+  "item.elemental_resonance.tuning_fork.field": "Field within %s blocks (%s sources): %s",
+  "item.elemental_resonance.tuning_fork.field_silent": "The field within %s blocks is silent",
+  "item.elemental_resonance.tuning_fork.balance": "Dominant: %s · Harmony %s · Clash %s",
+  "item.elemental_resonance.resonance_codex": "Resonance Codex",
+  "item.elemental_resonance.resonance_codex.header": "Resonance Codex",
+  "item.elemental_resonance.resonance_codex.entry": "Age %s · %s",
+  "item.elemental_resonance.resonance_codex.locked": "%s more entries are sealed until later Ages.",
+
+  "signature.elemental_resonance.none": "nothing",
+
+  "element.elemental_resonance.ember": "Ember",
+  "element.elemental_resonance.terra": "Terra",
+  "element.elemental_resonance.tide": "Tide",
+  "element.elemental_resonance.frost": "Frost",
+  "element.elemental_resonance.gale": "Gale",
+  "element.elemental_resonance.volt": "Volt",
+  "element.elemental_resonance.aether": "Aether",
+
+  "codex.elemental_resonance.welcome.title": "Listening to the World",
+  "codex.elemental_resonance.welcome.page1": "Everything hums. Stone, water, fire and wind each carry an element, and the elements pull on one another.",
+  "codex.elemental_resonance.welcome.page2": "This Codex fills in as you go. Each Age's pages open once you forge that Age's Seal.",
+  "codex.elemental_resonance.the_wheel.title": "The Wheel of Elements",
+  "codex.elemental_resonance.the_wheel.page1": "Ember, Terra, Tide, Frost, Gale and Volt sit on a wheel, in that order, and Volt comes round to Ember again.",
+  "codex.elemental_resonance.the_wheel.page2": "Neighbours harmonize: things work better and wear slower. Opposites (Ember and Frost, Terra and Gale, Tide and Volt) clash: things run hotter, faster and less safely.",
+  "codex.elemental_resonance.the_wheel.page3": "Elements two steps apart ignore each other. Aether, found at the end of things, harmonizes with all.",
+  "codex.elemental_resonance.tuning_fork.title": "The Tuning Fork",
+  "codex.elemental_resonance.tuning_fork.page1": "Strike a block with the Tuning Fork to hear its elements and the field around it. Strike the air to hear the land you stand on.",
+  "codex.elemental_resonance.tuning_fork.page2": "A clash in the field is not a mistake. It is power that has not been contained yet.",
+  "codex.elemental_resonance.age_of_attunement.title": "The Age of Attunement",
+  "codex.elemental_resonance.age_of_attunement.page1": "Sealed. Forge the Seal of the first Age to read on."
+}
