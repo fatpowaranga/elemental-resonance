@@ -26,7 +26,7 @@ powerful and unstable. Progress runs through six Ages that build on vanilla prog
 | Java | 25 |
 | Fabric Loader / Fabric API | 0.20.1 / 0.169.0+26.3 |
 | NeoForge | 26.3.0.119 |
-| Loom / ModDevGradle / Gradle | 1.19.7 / 2.0.149 / 9.7.1 |
+| Loom / ModDevGradle / Gradle | 1.19.7 / 2.0.149 / 9.9.3 |
 
 ## Building
 
