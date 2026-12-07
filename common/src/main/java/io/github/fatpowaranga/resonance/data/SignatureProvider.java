@@ -129,7 +129,13 @@ public final class SignatureProvider implements DataProvider {
                 .add("minecraft:end_rod", AETHER, 1)
                 .add("minecraft:purpur_block", AETHER, 1)
                 .add("minecraft:end_portal_frame", AETHER, 3)
-                .add("minecraft:dragon_egg", AETHER, 8);
+                .add("minecraft:dragon_egg", AETHER, 8)
+                // Elemental Resonance
+                .add("elemental_resonance:resonite_ore", TERRA, 1, AETHER, 1)
+                .add("elemental_resonance:deepslate_resonite_ore", TERRA, 2, AETHER, 1)
+                .add("elemental_resonance:rimewool", FROST, 2)
+                .add("elemental_resonance:ember_shrine", EMBER, 4)
+                .add("elemental_resonance:frost_shrine", FROST, 4);
     }
 
     static Builder items() {
@@ -159,7 +165,18 @@ public final class SignatureProvider implements DataProvider {
                 .add("minecraft:ender_pearl", AETHER, 1)
                 .add("minecraft:ender_eye", AETHER, 2, EMBER, 1)
                 .add("minecraft:chorus_fruit", AETHER, 1)
-                .add("minecraft:nether_star", AETHER, 6);
+                .add("minecraft:nether_star", AETHER, 6)
+                // Elemental Resonance
+                .add("elemental_resonance:raw_resonite", AETHER, 1)
+                .add("elemental_resonance:ember_shard", EMBER, 2)
+                .add("elemental_resonance:terra_shard", TERRA, 2)
+                .add("elemental_resonance:tide_shard", TIDE, 2)
+                .add("elemental_resonance:frost_shard", FROST, 2)
+                .add("elemental_resonance:gale_shard", GALE, 2)
+                .add("elemental_resonance:volt_shard", VOLT, 2)
+                .add("elemental_resonance:cinder_scale", EMBER, 2, TERRA, 1)
+                .add("elemental_resonance:slag_core", EMBER, 3, TERRA, 1)
+                .add("elemental_resonance:rime_fang", FROST, 2);
     }
 
     static Builder entityTypes() {
@@ -180,7 +197,12 @@ public final class SignatureProvider implements DataProvider {
                 .add("minecraft:creeper", VOLT, 1)
                 .add("minecraft:enderman", AETHER, 1)
                 .add("minecraft:shulker", AETHER, 2)
-                .add("minecraft:ender_dragon", AETHER, 8);
+                .add("minecraft:ender_dragon", AETHER, 8)
+                // Elemental Resonance
+                .add("elemental_resonance:kilnback_tortoise", EMBER, 3, TERRA, 1)
+                .add("elemental_resonance:frostfleece", FROST, 2)
+                .add("elemental_resonance:slag_crawler", EMBER, 3)
+                .add("elemental_resonance:rime_stalker", FROST, 3, GALE, 1);
     }
 
     static Builder biomes() {
@@ -201,7 +223,10 @@ public final class SignatureProvider implements DataProvider {
                 .add("#minecraft:is_mountain", GALE, 2, TERRA, 1)
                 .add("minecraft:windswept_hills", GALE, 2)
                 .add("minecraft:deep_dark", AETHER, 1)
-                .add("#minecraft:is_end", AETHER, 2);
+                .add("#minecraft:is_end", AETHER, 2)
+                // Elemental Resonance
+                .add("elemental_resonance:cinder_steppes", EMBER, 3, TERRA, 1)
+                .add("elemental_resonance:rimeglass_fields", FROST, 3, GALE, 1);
     }
 
     static final class Builder {

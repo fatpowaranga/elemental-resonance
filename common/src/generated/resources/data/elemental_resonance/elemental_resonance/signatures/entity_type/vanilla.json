@@ -1,5 +1,19 @@
 {
   "values": {
+    "elemental_resonance:frostfleece": {
+      "frost": 2
+    },
+    "elemental_resonance:kilnback_tortoise": {
+      "ember": 3,
+      "terra": 1
+    },
+    "elemental_resonance:rime_stalker": {
+      "frost": 3,
+      "gale": 1
+    },
+    "elemental_resonance:slag_crawler": {
+      "ember": 3
+    },
     "minecraft:armadillo": {
       "terra": 1
     },

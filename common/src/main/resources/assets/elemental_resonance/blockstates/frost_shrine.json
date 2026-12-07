@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "phase=dormant": {
+      "model": "elemental_resonance:block/frost_shrine"
+    },
+    "phase=trial": {
+      "model": "elemental_resonance:block/frost_shrine_active"
+    },
+    "phase=cleared": {
+      "model": "elemental_resonance:block/frost_shrine_active"
+    }
+  }
+}

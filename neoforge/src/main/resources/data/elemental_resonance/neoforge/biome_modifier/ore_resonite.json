@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#elemental_resonance:has_resonite_ore",
+  "features": "elemental_resonance:ore_resonite",
+  "step": "underground_ores"
+}

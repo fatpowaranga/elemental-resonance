@@ -1,6 +1,7 @@
 package io.github.fatpowaranga.resonance.neoforge;
 
 import io.github.fatpowaranga.resonance.platform.services.IPlatformHelper;
+import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLEnvironment;
 
@@ -13,6 +14,11 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     @Override
     public boolean isModLoaded(String modId) {
         return ModList.get().isLoaded(modId);
+    }
+
+    @Override
+    public CreativeModeTab.Builder creativeTabBuilder() {
+        return CreativeModeTab.builder();
     }
 
     @Override

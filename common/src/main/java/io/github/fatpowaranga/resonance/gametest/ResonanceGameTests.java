@@ -43,6 +43,7 @@ public final class ResonanceGameTests {
         TESTS.put("item_and_entity_signatures", ResonanceGameTests::itemAndEntitySignatures);
         TESTS.put("tuning_fork_reads_vanilla_blocks", ResonanceGameTests::tuningForkReadsVanillaBlocks);
         TESTS.put("codex_entries_loaded", ResonanceGameTests::codexEntriesLoaded);
+        Phase1GameTests.register(TESTS);
     }
 
     private ResonanceGameTests() {
@@ -120,7 +121,7 @@ public final class ResonanceGameTests {
     }
 
     public static void codexEntriesLoaded(GameTestHelper helper) {
-        check(helper, CodexManager.INSTANCE.entries().size() >= 4, "Codex entries should load from data");
+        check(helper, CodexManager.INSTANCE.entries().size() >= 10, "Codex entries should load from data");
         check(helper, CodexManager.INSTANCE.entries().values().iterator().next().age() == 1, "Age I entries should come first");
         helper.succeed();
     }

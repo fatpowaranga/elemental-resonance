@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "elemental_resonance:block/ember_shrine_top_active",
+    "side": "elemental_resonance:block/ember_shrine_active"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "condition": "minecraft:tool/can_silk_touch",
+              "name": "elemental_resonance:deepslate_resonite_ore"
+            },
+            {
+              "type": "minecraft:item",
+              "name": "elemental_resonance:raw_resonite",
+              "modifier": [
+                {
+                  "type": "minecraft:set_count",
+                  "count": {
+                    "type": "minecraft:uniform",
+                    "min": 1,
+                    "max": 2
+                  }
+                },
+                {
+                  "type": "minecraft:apply_bonus",
+                  "enchantment": "minecraft:fortune",
+                  "formula": "minecraft:ore_drops"
+                },
+                {
+                  "type": "minecraft:explosion_decay"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "condition": {
+        "type": "minecraft:inverted",
+        "term": "minecraft:tool/can_silk_touch"
+      },
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "elemental_resonance:ember_shard",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "biomes": "#elemental_resonance:attunes_resonite/ember"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "elemental_resonance:terra_shard",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "biomes": "#elemental_resonance:attunes_resonite/terra"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "elemental_resonance:tide_shard",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "biomes": "#elemental_resonance:attunes_resonite/tide"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "elemental_resonance:frost_shard",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "biomes": "#elemental_resonance:attunes_resonite/frost"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "elemental_resonance:gale_shard",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "biomes": "#elemental_resonance:attunes_resonite/gale"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "elemental_resonance:volt_shard",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "biomes": "#elemental_resonance:attunes_resonite/volt"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "elemental_resonance:blocks/deepslate_resonite_ore"
+}

@@ -1,0 +1,384 @@
+#!/usr/bin/env python3
+"""Generates the mod's textures. Everything is drawn from code with a fixed seed, so the art is original, easy to
+tweak and reproducible. Run from the repository root:  python3 tools/textures.py
+
+Entity textures follow the box layouts in client/model/ResonantQuadrupedModel.java: each box is unwrapped the
+vanilla way (top and bottom above, then the four sides in a strip), and each face is painted on its own.
+"""
+import math
+import os
+import random
+
+from PIL import Image
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'common', 'src', 'main', 'resources', 'assets',
+                    'elemental_resonance', 'textures')
+
+ELEMENTS = {
+    'ember': [(74, 22, 10), (168, 52, 14), (255, 106, 26), (255, 186, 80), (255, 240, 190)],
+    'terra': [(52, 38, 20), (101, 76, 38), (156, 122, 60), (204, 172, 104), (240, 222, 170)],
+    'tide': [(14, 34, 80), (24, 74, 150), (46, 134, 222), (120, 196, 250), (220, 244, 255)],
+    'frost': [(40, 78, 110), (88, 150, 190), (159, 227, 255), (206, 244, 255), (250, 255, 255)],
+    'gale': [(52, 96, 72), (110, 170, 130), (170, 226, 186), (210, 247, 220), (250, 255, 250)],
+    'volt': [(90, 70, 10), (170, 140, 20), (247, 224, 60), (255, 244, 150), (255, 255, 235)],
+}
+RESONITE = [(40, 24, 64), (82, 50, 124), (140, 92, 200), (197, 155, 255), (240, 225, 255)]
+STONE = [(88, 88, 88), (106, 106, 106), (122, 122, 122), (138, 138, 138)]
+DEEPSLATE = [(44, 44, 50), (58, 58, 64), (72, 72, 78), (86, 86, 92)]
+
+
+def clamp(v):
+    return max(0, min(255, int(v)))
+
+
+def shade(c, f):
+    return tuple(clamp(x * f) for x in c[:3])
+
+
+def mix(a, b, t):
+    return tuple(clamp(a[i] + (b[i] - a[i]) * t) for i in range(3))
+
+
+def save(img, path):
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    img.save(full)
+
+
+def noise_fill(img, palette, rng, x0=0, y0=0, w=None, h=None, weights=None):
+    w = w or img.width
+    h = h or img.height
+    for y in range(y0, y0 + h):
+        for x in range(x0, x0 + w):
+            c = rng.choices(palette, weights=weights)[0] if weights else rng.choice(palette)
+            img.putpixel((x, y), (*c, 255))
+
+
+# ---------------------------------------------------------------- items
+
+def shard(name, pal, seed):
+    rng = random.Random(seed)
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    # A leaning crystal with a lit edge and a dark edge.
+    for y in range(1, 15):
+        t = (y - 1) / 13.0
+        cx = 8 + (t - 0.5) * 3
+        half = 1.2 + 2.6 * math.sin(math.pi * min(1.0, t * 1.15))
+        for x in range(16):
+            d = x - cx
+            if abs(d) <= half:
+                rel = (d + half) / (2 * half + 1e-6)
+                idx = 1 if rel < 0.25 else 3 if rel > 0.7 else 2
+                c = pal[idx]
+                if rng.random() < 0.12:
+                    c = pal[min(4, idx + 1)]
+                img.putpixel((x, y), (*c, 255))
+    for x, y in [(7, 3), (8, 5), (9, 8), (8, 10)]:
+        if img.getpixel((x, y))[3]:
+            img.putpixel((x, y), (*pal[4], 255))
+    outline(img, pal[0])
+    save(img, f'item/{name}.png')
+
+
+def outline(img, colour):
+    w, h = img.size
+    src = img.copy()
+    for y in range(h):
+        for x in range(w):
+            if src.getpixel((x, y))[3]:
+                continue
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < w and 0 <= ny < h and src.getpixel((nx, ny))[3]:
+                    img.putpixel((x, y), (*colour, 255))
+                    break
+
+
+def blob(name, base, accent, seed, radius=5.5, sparkle=None):
+    rng = random.Random(seed)
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    bumps = [(8 + rng.uniform(-2, 2), 8 + rng.uniform(-2, 2), radius * rng.uniform(0.6, 0.9)) for _ in range(4)]
+    for y in range(16):
+        for x in range(16):
+            inside = any((x - bx) ** 2 + (y - by) ** 2 <= r * r for bx, by, r in bumps)
+            if inside:
+                light = 1.15 - (x + y) / 30.0
+                c = shade(rng.choice(base[1:4]), light)
+                if rng.random() < 0.15:
+                    c = accent[rng.randrange(len(accent))]
+                img.putpixel((x, y), (*c, 255))
+    if sparkle:
+        for _ in range(3):
+            x, y = rng.randrange(5, 11), rng.randrange(5, 11)
+            if img.getpixel((x, y))[3]:
+                img.putpixel((x, y), (*sparkle, 255))
+    outline(img, base[0])
+    save(img, f'item/{name}.png')
+
+
+def scale_item():
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    pal = ELEMENTS['ember']
+    for y in range(2, 15):
+        for x in range(2, 15):
+            dx, dy = (x - 8) / 6.0, (y - 7) / 7.0
+            if dx * dx + dy * dy <= 1.0 and y <= 13 - abs(x - 8) // 3:
+                ring = int((dy + 1) * 3) % 2
+                c = pal[1] if ring else pal[2]
+                if abs(x - 8) <= 1 and y < 12:
+                    c = pal[3]
+                img.putpixel((x, y), (*c, 255))
+    outline(img, (40, 14, 6))
+    save(img, 'item/cinder_scale.png')
+
+
+def fang():
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    pal = ELEMENTS['frost']
+    for i in range(12):
+        t = i / 11.0
+        cx = 5 + 6 * t
+        cy = 2 + 12 * t - 3 * math.sin(math.pi * t)
+        width = 2.4 * (1 - t) + 0.6
+        for y in range(16):
+            for x in range(16):
+                if (x - cx) ** 2 + (y - cy) ** 2 <= width * width:
+                    c = pal[4] if x < cx else pal[3] if t < 0.7 else pal[2]
+                    img.putpixel((x, y), (*c, 255))
+    outline(img, pal[0])
+    save(img, 'item/rime_fang.png')
+
+
+def spawn_egg(name, base, spots, seed):
+    rng = random.Random(seed)
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    for y in range(16):
+        for x in range(16):
+            dx = (x - 7.5) / 5.5
+            dy = (y - 8.5) / 7.0 if y > 7 else (y - 8.5) / 7.8
+            if dx * dx + dy * dy <= 1.0:
+                c = shade(base, 1.15 - (x + y) / 32.0)
+                img.putpixel((x, y), (*c, 255))
+    for _ in range(7):
+        x, y = rng.randrange(4, 12), rng.randrange(3, 14)
+        for px, py in ((x, y), (x + 1, y), (x, y + 1)):
+            if 0 <= px < 16 and 0 <= py < 16 and img.getpixel((px, py))[3]:
+                img.putpixel((px, py), (*spots, 255))
+    outline(img, shade(base, 0.35))
+    save(img, f'item/{name}_spawn_egg.png')
+
+
+# ---------------------------------------------------------------- blocks
+
+def ore(name, ground, seed):
+    rng = random.Random(seed)
+    img = Image.new('RGBA', (16, 16))
+    noise_fill(img, ground, rng)
+    for _ in range(4):
+        cx, cy = rng.randrange(2, 14), rng.randrange(2, 14)
+        for dx, dy in ((0, 0), (1, 0), (0, 1), (-1, 0), (0, -1), (1, 1)):
+            if rng.random() < 0.8:
+                x, y = (cx + dx) % 16, (cy + dy) % 16
+                img.putpixel((x, y), (*RESONITE[2 + (dx + dy > 0)], 255))
+        img.putpixel((cx, cy), (*RESONITE[4], 255))
+    save(img, f'block/{name}.png')
+
+
+def rimewool():
+    rng = random.Random(41)
+    img = Image.new('RGBA', (16, 16))
+    pal = [(214, 236, 245), (228, 244, 250), (240, 250, 255), (196, 222, 236)]
+    for y in range(16):
+        for x in range(16):
+            c = pal[(x // 2 + y // 3 + rng.randrange(2)) % 4]
+            img.putpixel((x, y), (*c, 255))
+    save(img, 'block/rimewool.png')
+
+
+def bench():
+    rng = random.Random(7)
+    top = Image.new('RGBA', (16, 16))
+    noise_fill(top, [(150, 150, 150), (160, 160, 160), (170, 170, 170)], rng)
+    for y in range(16):
+        for x in range(16):
+            d = math.hypot(x - 7.5, y - 7.5)
+            if 4.2 <= d <= 5.6:
+                top.putpixel((x, y), (*RESONITE[3 if (x + y) % 3 else 2], 255))
+            elif d < 2.0:
+                top.putpixel((x, y), (*RESONITE[4], 255))
+            if x in (0, 15) or y in (0, 15):
+                top.putpixel((x, y), (184, 108, 72, 255))
+    save(top, 'block/attunement_bench_top.png')
+    side = Image.new('RGBA', (16, 16))
+    noise_fill(side, STONE, rng)
+    for x in range(16):
+        for y in (4, 5):
+            side.putpixel((x, y), (*((196, 118, 80) if y == 4 else (160, 90, 60)), 255))
+        if x % 5 == 2:
+            side.putpixel((x, 9), (*RESONITE[3], 255))
+    save(side, 'block/attunement_bench_side.png')
+    bottom = Image.new('RGBA', (16, 16))
+    noise_fill(bottom, STONE, rng)
+    save(bottom, 'block/attunement_bench_bottom.png')
+
+
+def shrine(element, seed):
+    pal = ELEMENTS[element]
+    stone = DEEPSLATE if element == 'ember' else [(176, 196, 210), (190, 210, 222), (204, 222, 232), (216, 232, 240)]
+    for active in (False, True):
+        rng = random.Random(seed)
+        side = Image.new('RGBA', (16, 16))
+        noise_fill(side, stone, rng)
+        for y in range(16):
+            for x in (0, 15):
+                side.putpixel((x, y), (*shade(stone[0], 0.8), 255))
+        rune = [(7, 3), (8, 3), (6, 4), (9, 4), (7, 5), (8, 5), (7, 6), (8, 6), (7, 7), (8, 7), (5, 8), (10, 8),
+                (6, 9), (9, 9), (7, 10), (8, 10), (7, 11), (8, 11), (7, 12), (8, 12)]
+        for x, y in rune:
+            c = pal[3] if active else pal[1]
+            side.putpixel((x, y), (*c, 255))
+        if active:
+            for x, y in rune[::3]:
+                side.putpixel((x, y), (*pal[4], 255))
+        top = Image.new('RGBA', (16, 16))
+        noise_fill(top, stone, rng)
+        for y in range(16):
+            for x in range(16):
+                d = math.hypot(x - 7.5, y - 7.5)
+                if d < 3.5:
+                    top.putpixel((x, y), (*(pal[3] if active else pal[1]), 255))
+                if d < 1.5 and active:
+                    top.putpixel((x, y), (*pal[4], 255))
+        suffix = '_active' if active else ''
+        save(side, f'block/{element}_shrine{suffix}.png')
+        save(top, f'block/{element}_shrine_top{suffix}.png')
+
+
+# ---------------------------------------------------------------- entities
+
+def paint_box(img, u, v, w, h, d, faces, rng):
+    """faces: dict face -> callable(img, x0, y0, fw, fh, rng)."""
+    regions = {
+        'top': (u + d, v, w, d), 'bottom': (u + d + w, v, w, d),
+        'right': (u, v + d, d, h), 'front': (u + d, v + d, w, h),
+        'left': (u + d + w, v + d, d, h), 'back': (u + d + w + d, v + d, w, h),
+    }
+    for face, (x0, y0, fw, fh) in regions.items():
+        painter = faces.get(face, faces.get('*'))
+        if painter and fw > 0 and fh > 0:
+            painter(img, int(x0), int(y0), int(fw), int(fh), rng)
+
+
+def flat(palette, factor=1.0):
+    def p(img, x0, y0, fw, fh, rng):
+        for y in range(y0, y0 + fh):
+            for x in range(x0, x0 + fw):
+                img.putpixel((x, y), (*shade(rng.choice(palette), factor), 255))
+    return p
+
+
+def with_eyes(base, eye, eye_y=None, gap=None):
+    def p(img, x0, y0, fw, fh, rng):
+        base(img, x0, y0, fw, fh, rng)
+        ey = y0 + (eye_y if eye_y is not None else fh // 3)
+        g = gap if gap is not None else max(1, fw // 4)
+        for ex in (x0 + g, x0 + fw - 1 - g):
+            img.putpixel((ex, ey), (*eye, 255))
+    return p
+
+
+def shell(img, x0, y0, fw, fh, rng):
+    pal = ELEMENTS['ember']
+    for y in range(y0, y0 + fh):
+        for x in range(x0, x0 + fw):
+            lx, ly = x - x0, y - y0
+            plate = (lx // 4 + ly // 3) % 2
+            c = (60, 40, 32) if plate else (84, 56, 40)
+            if lx % 4 == 0 or ly % 3 == 0:
+                c = pal[2] if rng.random() < 0.25 else pal[1]
+            img.putpixel((x, y), (*c, 255))
+
+
+def entity_tortoise():
+    rng = random.Random(101)
+    img = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+    skin = [(96, 78, 64), (110, 90, 72), (84, 66, 54)]
+    paint_box(img, 0, 0, 12, 8, 14, {'*': shell, 'bottom': flat([(150, 120, 80), (140, 110, 74)])}, rng)
+    paint_box(img, 0, 22, 8, 2, 10, {'*': shell}, rng)
+    paint_box(img, 36, 22, 5, 5, 5, {'*': flat(skin), 'front': with_eyes(flat(skin), ELEMENTS['ember'][3], 1, 1)}, rng)
+    paint_box(img, 0, 34, 4, 3, 4, {'*': flat(skin, 0.9)}, rng)
+    save(img, 'entity/kilnback_tortoise.png')
+
+
+def entity_frostfleece():
+    rng = random.Random(202)
+    img = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+    hide = [(120, 140, 156), (110, 130, 146), (130, 150, 164)]
+    wool = [(220, 238, 246), (232, 246, 252), (206, 228, 240), (244, 252, 255)]
+    paint_box(img, 0, 0, 8, 7, 14, {'*': flat(hide)}, rng)
+    paint_box(img, 0, 21, 10, 10, 16, {'*': flat(wool)}, rng)
+    paint_box(img, 0, 47, 6, 6, 6, {'*': flat(hide), 'front': with_eyes(flat(hide), (20, 30, 40), 2, 1)}, rng)
+    paint_box(img, 24, 47, 1, 3, 1, {'*': flat([(200, 230, 245), (180, 220, 240)])}, rng)
+    paint_box(img, 44, 0, 4, 8, 4, {'*': flat([(96, 112, 126), (106, 122, 136)])}, rng)
+    save(img, 'entity/frostfleece.png')
+
+
+def entity_slag_crawler():
+    rng = random.Random(303)
+    img = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+    pal = ELEMENTS['ember']
+    crust = [(46, 34, 30), (58, 42, 36), (36, 28, 26)]
+
+    def molten(img, x0, y0, fw, fh, rng):
+        for y in range(y0, y0 + fh):
+            for x in range(x0, x0 + fw):
+                c = rng.choice(crust)
+                if rng.random() < 0.22:
+                    c = pal[2] if rng.random() < 0.7 else pal[3]
+                img.putpixel((x, y), (*c, 255))
+    paint_box(img, 0, 0, 8, 4, 16, {'*': molten}, rng)
+    paint_box(img, 0, 20, 2, 2, 12, {'*': flat([pal[2], pal[3], pal[1]])}, rng)
+    paint_box(img, 28, 20, 6, 4, 5, {'*': molten, 'front': with_eyes(molten, pal[4], 1, 1)}, rng)
+    paint_box(img, 50, 20, 2, 3, 2, {'*': flat(crust)}, rng)
+    save(img, 'entity/slag_crawler.png')
+
+
+def entity_rime_stalker():
+    rng = random.Random(404)
+    img = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+    pal = ELEMENTS['frost']
+    pelt = [(186, 214, 228), (170, 200, 218), (200, 226, 238)]
+    paint_box(img, 0, 0, 7, 6, 16, {'*': flat(pelt), 'bottom': flat([(140, 170, 190)])}, rng)
+    paint_box(img, 0, 22, 2, 3, 10, {'*': flat([pal[2], pal[3], pal[4]])}, rng)
+    paint_box(img, 24, 22, 6, 6, 7, {'*': flat(pelt), 'front': with_eyes(flat(pelt), (40, 120, 220), 2, 1)}, rng)
+    paint_box(img, 24, 35, 4, 3, 3, {'*': flat([(150, 180, 200), (160, 190, 210)])}, rng)
+    paint_box(img, 0, 35, 3, 11, 3, {'*': flat([(150, 180, 200), (140, 170, 192)])}, rng)
+    save(img, 'entity/rime_stalker.png')
+
+
+def main():
+    for i, (element, pal) in enumerate(ELEMENTS.items()):
+        shard(f'{element}_shard', pal, 10 + i)
+    blob('raw_resonite', RESONITE, [RESONITE[3]], 31, sparkle=RESONITE[4])
+    blob('slag_core', [(30, 20, 18), (60, 40, 32), (80, 50, 36), (100, 60, 40)], [ELEMENTS['ember'][2], ELEMENTS['ember'][3]], 32,
+         radius=5.0, sparkle=ELEMENTS['ember'][4])
+    scale_item()
+    fang()
+    spawn_egg('kilnback_tortoise', (96, 62, 44), ELEMENTS['ember'][2], 51)
+    spawn_egg('frostfleece', (226, 242, 250), (120, 140, 156), 52)
+    spawn_egg('slag_crawler', (48, 36, 32), ELEMENTS['ember'][3], 53)
+    spawn_egg('rime_stalker', (186, 214, 228), (40, 120, 220), 54)
+    ore('resonite_ore', STONE, 61)
+    ore('deepslate_resonite_ore', DEEPSLATE, 62)
+    rimewool()
+    bench()
+    shrine('ember', 71)
+    shrine('frost', 72)
+    entity_tortoise()
+    entity_frostfleece()
+    entity_slag_crawler()
+    entity_rime_stalker()
+
+
+if __name__ == '__main__':
+    main()

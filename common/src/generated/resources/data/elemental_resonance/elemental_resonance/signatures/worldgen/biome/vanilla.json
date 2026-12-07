@@ -23,6 +23,14 @@
     "#minecraft:is_river": {
       "tide": 1
     },
+    "elemental_resonance:cinder_steppes": {
+      "ember": 3,
+      "terra": 1
+    },
+    "elemental_resonance:rimeglass_fields": {
+      "frost": 3,
+      "gale": 1
+    },
     "minecraft:deep_dark": {
       "aether": 1
     },

@@ -9,6 +9,38 @@
     "#c:ingots/iron": {
       "terra": 1
     },
+    "elemental_resonance:cinder_scale": {
+      "ember": 2,
+      "terra": 1
+    },
+    "elemental_resonance:ember_shard": {
+      "ember": 2
+    },
+    "elemental_resonance:frost_shard": {
+      "frost": 2
+    },
+    "elemental_resonance:gale_shard": {
+      "gale": 2
+    },
+    "elemental_resonance:raw_resonite": {
+      "aether": 1
+    },
+    "elemental_resonance:rime_fang": {
+      "frost": 2
+    },
+    "elemental_resonance:slag_core": {
+      "ember": 3,
+      "terra": 1
+    },
+    "elemental_resonance:terra_shard": {
+      "terra": 2
+    },
+    "elemental_resonance:tide_shard": {
+      "tide": 2
+    },
+    "elemental_resonance:volt_shard": {
+      "volt": 2
+    },
     "minecraft:blaze_powder": {
       "ember": 2
     },

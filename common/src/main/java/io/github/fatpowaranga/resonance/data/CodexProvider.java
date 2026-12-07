@@ -32,6 +32,12 @@ public final class CodexProvider implements DataProvider {
         writes.add(entry(cache, "welcome", 1, 0, 2, Optional.empty()));
         writes.add(entry(cache, "the_wheel", 1, 1, 3, Optional.empty()));
         writes.add(entry(cache, "tuning_fork", 1, 2, 2, Optional.empty()));
+        writes.add(entry(cache, "resonite", 1, 3, 2, Optional.empty()));
+        writes.add(entry(cache, "attunement_bench", 1, 4, 2, Optional.empty()));
+        writes.add(entry(cache, "harmony_and_clash", 1, 5, 3, Optional.empty()));
+        writes.add(entry(cache, "shrines", 1, 6, 2, Optional.empty()));
+        writes.add(entry(cache, "cinder_steppes", 1, 7, 2, Optional.empty()));
+        writes.add(entry(cache, "rimeglass_fields", 1, 8, 2, Optional.empty()));
         // Placeholder for the next Age, locked behind the Age II Seal advancement that Phase 1 adds.
         writes.add(entry(cache, "age_of_attunement", 2, 0, 1, Optional.of(ElementalResonance.id("seals/age_2"))));
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));

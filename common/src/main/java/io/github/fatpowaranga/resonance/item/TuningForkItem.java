@@ -4,6 +4,7 @@ import io.github.fatpowaranga.resonance.element.ElementSignature;
 import io.github.fatpowaranga.resonance.field.ResonanceField;
 import io.github.fatpowaranga.resonance.signature.Signatures;
 import net.minecraft.ChatFormatting;
+import net.minecraft.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -47,9 +48,11 @@ public class TuningForkItem extends Item {
         }
         BlockPos pos = player.blockPosition();
         ElementSignature biome = Signatures.BIOMES.get(level.getBiome(pos));
-        String biomeName = level.getBiome(pos).unwrapKey().map(key -> key.identifier().toString()).orElse("?");
-        TuningForkReading reading = new TuningForkReading(Component.literal(biomeName), biome,
-                ResonanceField.sample(level, pos, ResonanceField.DEFAULT_RADIUS));
+        Component biomeName = level.getBiome(pos).unwrapKey()
+                .<Component>map(key -> Component.translatable(Util.makeDescriptionId("biome", key.identifier())))
+                .orElse(Component.literal("?"));
+        TuningForkReading reading = new TuningForkReading(biomeName, biome,
+                ResonanceField.sample(level, pos, ResonanceField.DEFAULT_RADIUS), TuningForkReading.instabilityAt(level, pos));
         send(player, reading.lines());
         chime(level, pos, biome);
         return InteractionResult.SUCCESS;

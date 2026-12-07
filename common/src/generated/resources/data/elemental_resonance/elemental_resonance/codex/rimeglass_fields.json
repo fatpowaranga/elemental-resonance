@@ -1,0 +1,15 @@
+{
+  "age": 1,
+  "order": 8,
+  "pages": [
+    {
+      "translate": "codex.elemental_resonance.rimeglass_fields.page1"
+    },
+    {
+      "translate": "codex.elemental_resonance.rimeglass_fields.page2"
+    }
+  ],
+  "title": {
+    "translate": "codex.elemental_resonance.rimeglass_fields.title"
+  }
+}

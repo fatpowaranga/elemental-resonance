@@ -43,6 +43,23 @@
     "#minecraft:wool": {
       "gale": 1
     },
+    "elemental_resonance:deepslate_resonite_ore": {
+      "aether": 1,
+      "terra": 2
+    },
+    "elemental_resonance:ember_shrine": {
+      "ember": 4
+    },
+    "elemental_resonance:frost_shrine": {
+      "frost": 4
+    },
+    "elemental_resonance:resonite_ore": {
+      "aether": 1,
+      "terra": 1
+    },
+    "elemental_resonance:rimewool": {
+      "frost": 2
+    },
     "minecraft:amethyst_block": {
       "aether": 1,
       "terra": 1

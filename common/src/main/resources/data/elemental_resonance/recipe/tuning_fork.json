@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "minecraft:copper_ingot",
+    "A": "minecraft:amethyst_shard"
+  },
+  "pattern": [
+    "# #",
+    "#A#",
+    " # "
+  ],
+  "result": {
+    "id": "elemental_resonance:tuning_fork"
+  }
+}

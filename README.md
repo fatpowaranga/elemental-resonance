@@ -4,7 +4,8 @@ An elemental magic and tech mod for Minecraft, on **Fabric and NeoForge**, built
 next to each other on the wheel **harmonize**, opposites **clash**. Harmony is safe and efficient; clash is fast,
 powerful and unstable. Progress runs through six Ages that build on vanilla progression and can't be skipped.
 
-> Status: **Phase 0 (foundation)**. There is no gameplay yet beyond the Tuning Fork and the Codex skeleton.
+> Status: **Phase 1 (Age I vertical slice)**. Resonite, two biomes, four creatures, the Attunement Bench, Element
+> Shrines and the first backlash are in. Everything else in the design is still to come.
 
 ## Phase 0 contents
 
@@ -38,6 +39,32 @@ powerful and unstable. Progress runs through six Ages that build on vanilla prog
 ```
 
 Jars land in `fabric/build/libs` and `neoforge/build/libs`.
+
+## Phase 1 contents (Age I vertical slice)
+
+| Piece | What it does |
+| --- | --- |
+| Resonite ore (stone and deepslate) | Drops Raw Resonite, plus a shard of the local element in element-heavy biomes |
+| Elemental shards | One per primal element; the currency of attunement |
+| Cinder Steppes | Hot, dry Ember biome where savannas would be: basalt outcrops, smouldering vents, Ember shrines |
+| Rimeglass Fields | Frost biome beside the snowy plains: ice spikes, Frostfleece herds, Frost shrines |
+| Kilnback Tortoise, Frostfleece | Passive. Feed the tortoise coal for a Cinder Scale; shear the Frostfleece for Rimewool |
+| Slag Crawler, Rime Stalker | Hostile. The crawler sets things alight; the stalker freezes you and the water around you |
+| Attunement Bench | Turns Raw Resonite into shards of whatever element dominates the blocks around it. Harmony adds a shard and calms the area; clash adds a shard but builds Instability. Use it empty-handed to preview |
+| Instability and the Resonant Discharge | Clash builds Instability in the chunk. At 100 it discharges: damage, knockback, and fire or frost depending on the clashing elements. The Tuning Fork shows the current level |
+| Element Shrine | Offer a matching shard to start a trial; beat the guardians to attune everyone nearby to that element |
+| Creative tabs | The mod has its own Tools, Materials and World tabs and adds nothing to vanilla tabs |
+
+## For pack authors: attunement recipes and ore shards
+
+The bench's inputs are data-driven, under `data/<namespace>/elemental_resonance/attunement/<name>.json`:
+
+```json
+{ "input": "minecraft:amethyst_shard", "yield": 1 }
+```
+
+`input` is an item id or a `#tag`. Which shard Resonite ore drops is set by the biome tags
+`#elemental_resonance:attunes_resonite/<element>`, and the ore generates in `#elemental_resonance:has_resonite_ore`.
 
 ## For pack authors: element signatures
 

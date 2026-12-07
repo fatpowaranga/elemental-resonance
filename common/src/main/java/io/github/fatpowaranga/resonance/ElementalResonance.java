@@ -1,5 +1,6 @@
 package io.github.fatpowaranga.resonance;
 
+import io.github.fatpowaranga.resonance.attunement.AttunementRecipes;
 import io.github.fatpowaranga.resonance.codex.CodexManager;
 import io.github.fatpowaranga.resonance.platform.Services;
 import io.github.fatpowaranga.resonance.signature.SignatureReloadListener;
@@ -36,7 +37,8 @@ public final class ElementalResonance {
     public static Map<Identifier, PreparableReloadListener> serverReloadListeners() {
         return Map.of(
                 id("signatures"), SignatureReloadListener.INSTANCE,
-                id("codex"), CodexManager.INSTANCE
+                id("codex"), CodexManager.INSTANCE,
+                id("attunement_recipes"), AttunementRecipes.INSTANCE
         );
     }
 }
