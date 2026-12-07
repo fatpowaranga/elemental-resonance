@@ -39,7 +39,7 @@ jobs:
       - name: Fail if generated data is not committed
         run: |
           git add -N common/src/generated
-          if ! git diff --exit-code --stat -- common/src/generated; then
+          if ! git diff --exit-code -- common/src/generated; then
             echo "::error::Generated data changed. Run ./gradlew :neoforge:runData and commit common/src/generated."
             exit 1
           fi
