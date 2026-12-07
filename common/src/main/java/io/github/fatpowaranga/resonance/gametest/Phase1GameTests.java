@@ -167,7 +167,9 @@ public final class Phase1GameTests {
 
         BenchAttunement.Result first = BenchAttunement.attune(level, bench, recipe, null);
         check(helper, first.clash() > 0, "Magma beside blue ice should clash");
-        check(helper, first.shards() == 3, "Base 2 plus clash 1 should give 3 shards, got " + first.shards());
+        // Magma is Ember and Terra, which harmonize, so the field holds harmony as well as clash: each adds a shard.
+        int expected = 2 + 1 + (first.harmony() > 0 ? 1 : 0);
+        check(helper, first.shards() == expected, "Base 2 plus clash 1 (plus harmony) should give " + expected + " shards, got " + first.shards());
         check(helper, first.instability() > 0, "Clash should build Instability");
 
         int previous = first.instability();

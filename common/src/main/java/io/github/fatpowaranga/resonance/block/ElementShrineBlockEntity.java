@@ -89,7 +89,7 @@ public class ElementShrineBlockEntity extends BlockEntity {
         trialTicks = TRIAL_TICKS;
         setPhase(level, ShrinePhase.TRIAL);
         level.playSound(null, pos, SoundEvents.TRIAL_SPAWNER_SPAWN_MOB, SoundSource.BLOCKS, 1.2F, 0.8F);
-        challenger.sendSystemMessage(Component.translatable("block.elemental_resonance.shrine.trial_started",
+        tell(challenger, Component.translatable("block.elemental_resonance.shrine.trial_started",
                 element().displayName(), guardians.size()).withStyle(ChatFormatting.GOLD));
         setChanged();
         return true;
@@ -121,7 +121,7 @@ public class ElementShrineBlockEntity extends BlockEntity {
         Element element = element();
         for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, new AABB(pos).inflate(TRIAL_RADIUS), p -> !p.isSpectator())) {
             if (PlayerAttunement.attune(player, element)) {
-                player.sendSystemMessage(Component.translatable("block.elemental_resonance.shrine.attuned", element.displayName())
+                tell(player, Component.translatable("block.elemental_resonance.shrine.attuned", element.displayName())
                         .withStyle(ChatFormatting.LIGHT_PURPLE));
             }
         }
@@ -165,5 +165,12 @@ public class ElementShrineBlockEntity extends BlockEntity {
         guardians.clear();
         input.read("guardians", UUIDUtil.CODEC.listOf()).ifPresent(guardians::addAll);
         trialTicks = input.getIntOr("trial_ticks", 0);
+    }
+
+    /** Chat to a player, skipping players with no connection (fake players from other mods, game test players). */
+    private static void tell(ServerPlayer player, Component message) {
+        if (player.connection != null) {
+            player.sendSystemMessage(message);
+        }
     }
 }
