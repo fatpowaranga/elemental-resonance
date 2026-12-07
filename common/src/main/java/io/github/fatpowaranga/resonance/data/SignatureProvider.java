@@ -113,6 +113,7 @@ public final class SignatureProvider implements DataProvider {
                 .add("#minecraft:wool", GALE, 1)
                 // Volt: lightning, copper and redstone
                 .add("minecraft:lightning_rod", VOLT, 3)
+                .add("#minecraft:lightning_rods", VOLT, 3)
                 .add("minecraft:redstone_block", VOLT, 2)
                 .add("minecraft:redstone_wire", VOLT, 1)
                 .add("minecraft:redstone_torch", VOLT, 1)

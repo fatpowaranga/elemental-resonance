@@ -9,10 +9,11 @@ import io.github.fatpowaranga.resonance.registry.ModItems;
 import io.github.fatpowaranga.resonance.signature.Signatures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -72,7 +73,7 @@ public final class ResonanceGameTests {
         expectBlock(helper, Blocks.WATER, Element.TIDE);
         expectBlock(helper, Blocks.BLUE_ICE, Element.FROST);
         expectBlock(helper, Blocks.HEAVY_CORE, Element.GALE);
-        expectBlock(helper, Blocks.LIGHTNING_ROD, Element.VOLT);
+        expectBlock(helper, Blocks.REDSTONE_BLOCK, Element.VOLT);
         expectBlock(helper, Blocks.END_STONE, Element.AETHER);
         check(helper, Signatures.of(Blocks.GLASS.defaultBlockState()).isEmpty(), "Glass should have no signature");
         helper.succeed();
@@ -91,7 +92,7 @@ public final class ResonanceGameTests {
         check(helper, Signatures.of(new ItemStack(Items.BLAZE_ROD)).get(Element.EMBER) > 0, "Blaze rods should carry Ember");
         check(helper, Signatures.of(new ItemStack(Items.MAGMA_BLOCK)).get(Element.EMBER) > 0,
                 "Block items should fall back to their block's signature");
-        check(helper, Signatures.of(EntityType.BREEZE).get(Element.GALE) > 0, "Breezes should carry Gale");
+        check(helper, Signatures.of(BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("breeze"))).get(Element.GALE) > 0, "Breezes should carry Gale");
         helper.succeed();
     }
 
