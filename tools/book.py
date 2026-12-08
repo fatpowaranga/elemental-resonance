@@ -14,6 +14,12 @@ lang.update({
  "block.elemental_resonance.rimeglass":"Rimeglass",
  "block.elemental_resonance.rimeglass_cluster":"Rimeglass Cluster",
  "block.elemental_resonance.frostbell":"Frostbell",
+ "entity.elemental_resonance.forgemaster":"The Forgemaster",
+ "entity.elemental_resonance.archive_keeper":"The Archive Keeper",
+ "advancements.elemental_resonance.discover.cinder_foundry.title":"Banked Fires",
+ "advancements.elemental_resonance.discover.cinder_foundry.description":"Enter a Cinder Foundry",
+ "advancements.elemental_resonance.discover.frozen_archive.title":"Cold Storage",
+ "advancements.elemental_resonance.discover.frozen_archive.description":"Enter a Frozen Archive",
  "item.elemental_resonance.ember_heartstone":"Ember Heartstone",
  "item.elemental_resonance.frost_heartstone":"Frost Heartstone",
  "item.elemental_resonance.ember_lodestar":"Ember Lodestar",
@@ -98,6 +104,11 @@ E={
    sp(f"{NS}:ember_heartstone","Heartstones","Rare gems that still hum with the land they came from. Found only in waystones and ruins."),
    {"type":"patchouli:crafting","recipe":f"{NS}:ember_lodestar","recipe2":f"{NS}:frost_lodestar"},
    t("Use a $(item)Lodestar$() and it listens for the nearest land of its element, up to 6400 blocks away. Its needle then points there, and it tells you roughly how far. Use it again as you travel to take a fresh bearing.")]),
+ 'age_of_attunement/dungeons':("Foundry and Archive","minecraft:spawner",7,[
+   t("Under each element land lies a dungeon, dug long ago and never the same twice. Look for a ruined gatehouse over a shaft with a ladder down."),
+   t("The $(thing)Cinder Foundry$() lies under the Cinder Steppes: blackstone halls of forges and anvils, crucibles of open lava, storerooms and nests of Slag Crawlers."),
+   t("The $(thing)Frozen Archive$() lies under the Rimeglass Fields: ice and calcite halls lined with shelves, and floors that are not all floor. $(4)Powder snow$() waits in the crucible rooms."),
+   t("The deepest room is the $(thing)Heart$(). Its keeper (the $(4)Forgemaster$() or the $(4)Archive Keeper$()) is far tougher than its kin, and it guards the best chest in the land, Heartstones included.")]),
  'age_of_attunement/age_seal':("The Seal of Attunement","minecraft:structure_void",9,[
    t("$(o)Sealed.$()$(br2)Forge the Seal of the first Age to read on.")]),
 }

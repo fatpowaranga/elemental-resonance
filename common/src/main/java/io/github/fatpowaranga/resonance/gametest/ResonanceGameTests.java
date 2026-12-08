@@ -43,6 +43,7 @@ public final class ResonanceGameTests {
         TESTS.put("tuning_fork_reads_vanilla_blocks", ResonanceGameTests::tuningForkReadsVanillaBlocks);
         TESTS.put("codex_book_available", ResonanceGameTests::codexBookAvailable);
         Phase1GameTests.register(TESTS);
+        DungeonGameTests.register(TESTS);
     }
 
     private ResonanceGameTests() {

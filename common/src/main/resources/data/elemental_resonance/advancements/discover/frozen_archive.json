@@ -1,0 +1,38 @@
+{
+  "parent": "elemental_resonance:root",
+  "criteria": {
+    "entered": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "elemental_resonance:frozen_archive"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "item": "minecraft:bookshelf"
+    },
+    "frame": "goal",
+    "title": {
+      "translate": "advancements.elemental_resonance.discover.frozen_archive.title"
+    },
+    "description": {
+      "translate": "advancements.elemental_resonance.discover.frozen_archive.description"
+    }
+  },
+  "requirements": [
+    [
+      "entered"
+    ]
+  ]
+}

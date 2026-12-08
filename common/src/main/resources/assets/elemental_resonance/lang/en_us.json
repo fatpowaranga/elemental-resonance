@@ -94,5 +94,11 @@
   "item.elemental_resonance.lodestar.direction.south": "south",
   "item.elemental_resonance.lodestar.direction.south_west": "south-west",
   "item.elemental_resonance.lodestar.direction.west": "west",
-  "item.elemental_resonance.lodestar.direction.north_west": "north-west"
+  "item.elemental_resonance.lodestar.direction.north_west": "north-west",
+  "entity.elemental_resonance.forgemaster": "The Forgemaster",
+  "entity.elemental_resonance.archive_keeper": "The Archive Keeper",
+  "advancements.elemental_resonance.discover.cinder_foundry.title": "Banked Fires",
+  "advancements.elemental_resonance.discover.cinder_foundry.description": "Enter a Cinder Foundry",
+  "advancements.elemental_resonance.discover.frozen_archive.title": "Cold Storage",
+  "advancements.elemental_resonance.discover.frozen_archive.description": "Enter a Frozen Archive"
 }

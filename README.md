@@ -32,6 +32,7 @@ the two biomes, so they mix cleanly with other biome mods.
 | Rimeglass Fields | Rare, vast Frost biome that takes the whole frozen band and the taigas. Its landmark is the Great Spire, up to 44 blocks of veined ice. Packed and blue ice ground, packed-ice spires with Rimeglass cores, Rimeglass clusters, frozen ponds, Frostbell flowers, powder snow traps and falling snow |
 | Waystones | Lone obelisks in the vanilla biomes next to each element land (deserts, savannas and badlands for Ember; snowy plains and taigas for Frost), ringed with that land's ground and flowers. Their chest always holds a Heartstone |
 | Ashen Kiln, Frozen Watchtower | Ruins inside the Cinder Steppes and Rimeglass Fields, with richer chests (Heartstones included) |
+| Cinder Foundry, Frozen Archive | Procedural dungeons under each element land, grown fresh like a fortress: a gatehouse and shaft down into 10 to 16 rooms (forge halls or archive shelves, lava crucibles or powder-snow traps, storerooms, spawner rooms), ending in the Heart with its keeper and best chest |
 | Ember and Frost Lodestars | Compass + 2 Heartstones + 2 shards. Use one to find the nearest land of its element (up to 6400 blocks); the needle points there and it tells you roughly how far |
 | Kilnback Tortoise, Frostfleece | Passive. Feed the tortoise coal for a Cinder Scale; shear the Frostfleece for Rimewool |
 | Slag Crawler, Rime Stalker | Hostile. The crawler sets things alight; the stalker freezes you and the water around you |

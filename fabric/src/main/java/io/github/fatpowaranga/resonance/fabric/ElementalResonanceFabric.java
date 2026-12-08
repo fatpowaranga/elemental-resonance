@@ -7,6 +7,7 @@ import io.github.fatpowaranga.resonance.registry.ModCreativeTabs;
 import io.github.fatpowaranga.resonance.registry.ModEntities;
 import io.github.fatpowaranga.resonance.registry.ModFeatures;
 import io.github.fatpowaranga.resonance.registry.ModItems;
+import io.github.fatpowaranga.resonance.registry.ModStructures;
 import io.github.fatpowaranga.resonance.registry.Registrar;
 import io.github.fatpowaranga.resonance.signature.Signatures;
 import io.github.fatpowaranga.resonance.world.ModWorldgen;
@@ -34,6 +35,8 @@ public class ElementalResonanceFabric implements ModInitializer {
         ModItems.register(registrar(BuiltInRegistries.ITEM));
         ModBlockEntities.register(registrar(BuiltInRegistries.BLOCK_ENTITY_TYPE));
         ModFeatures.register(registrar(BuiltInRegistries.FEATURE));
+        ModStructures.registerTypes(registrar(BuiltInRegistries.STRUCTURE_TYPE));
+        ModStructures.registerPieces(registrar(BuiltInRegistries.STRUCTURE_PIECE));
         ModCreativeTabs.register(registrar(BuiltInRegistries.CREATIVE_MODE_TAB));
 
         ModEntities.registerAttributes(FabricDefaultAttributeRegistry::register);

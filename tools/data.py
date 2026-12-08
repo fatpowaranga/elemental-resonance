@@ -355,6 +355,31 @@ for e in ['ember','frost']:
       "key":{"S":it(f"{NS}:{e}_shard"),"H":it(f"{NS}:{e}_heartstone"),"C":it("minecraft:compass")},
       "pattern":[" S ","HCH"," S "],"result":{"item":f"{NS}:{e}_lodestar"}})
 
+# ---------- element dungeons (procedural structures) ----------
+for name,e,biome,salt in [('cinder_foundry','ember','cinder_steppes',710301),('frozen_archive','frost','rimeglass_fields',710302)]:
+    w(f'{D}/tags/worldgen/biome/has_structure/{name}.json',{"values":[f"{NS}:{biome}"]})
+    w(f'{D}/worldgen/structure/{name}.json',{"type":f"{NS}:element_dungeon","element":e,
+        "biomes":f"#{NS}:has_structure/{name}","step":"underground_structures","terrain_adaptation":"none","spawn_overrides":{}})
+    w(f'{D}/worldgen/structure_set/{name}.json',{"structures":[{"structure":f"{NS}:{name}","weight":1}],
+        "placement":{"type":"minecraft:random_spread","spacing":24,"separation":9,"salt":salt}})
+def book_fn(): return [{"function":"minecraft:enchant_randomly"}]
+chest('cinder_foundry',f'{NS}:ember_heartstone',0,1,(5,8),[entry(f'{NS}:ember_shard',10,2,6),entry(f'{NS}:raw_resonite',10,2,6),
+    entry(f'{NS}:cinder_scale',6,1,3),entry(f'{NS}:slag_core',6,1,3),entry('minecraft:gold_ingot',8,2,5),entry('minecraft:iron_ingot',8,2,6),
+    entry('minecraft:netherite_scrap',1),entry('minecraft:blaze_powder',5,1,4),entry('minecraft:golden_apple',2),
+    dict(entry('minecraft:book',3),functions=book_fn()),entry('minecraft:diamond',2,1,2)])
+chest('frozen_archive',f'{NS}:frost_heartstone',0,1,(5,8),[entry(f'{NS}:frost_shard',10,2,6),entry(f'{NS}:raw_resonite',10,2,6),
+    entry(f'{NS}:rimewool',6,2,5),entry(f'{NS}:rime_fang',6,1,3),entry('minecraft:paper',6,3,9),entry('minecraft:book',6,1,3),
+    dict(entry('minecraft:book',8),functions=book_fn()),entry('minecraft:experience_bottle',5,2,6),entry('minecraft:golden_apple',2),
+    entry('minecraft:diamond',2,1,2),entry('minecraft:map',3)])
+chest('cinder_foundry_heart',f'{NS}:ember_heartstone',2,4,(5,8),[entry(f'{NS}:ember_shard',8,4,10),entry(f'{NS}:slag_core',6,2,4),
+    entry('minecraft:diamond',6,1,3),entry('minecraft:netherite_scrap',3,1,2),entry('minecraft:enchanted_golden_apple',1),
+    dict(entry('minecraft:book',6),functions=[{"function":"minecraft:enchant_with_levels","levels":30,"treasure":True}]),
+    entry('minecraft:gold_block',4,1,2),entry('minecraft:fire_charge',4,2,6)])
+chest('frozen_archive_heart',f'{NS}:frost_heartstone',2,4,(5,8),[entry(f'{NS}:frost_shard',8,4,10),entry(f'{NS}:rime_fang',6,2,4),
+    entry('minecraft:diamond',6,1,3),entry('minecraft:enchanted_golden_apple',1),
+    dict(entry('minecraft:book',8),functions=[{"function":"minecraft:enchant_with_levels","levels":30,"treasure":True}]),
+    entry('minecraft:experience_bottle',6,4,10),entry('minecraft:blue_ice',4,4,12),entry('minecraft:spyglass',3)])
+
 # ---------- advancements (1.20.1: "advancements", icon.item) ----------
 def adv(path, obj): w(f'{D}/advancements/{path}.json',obj)
 adv('root',{"criteria":{"resonant_item":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":[f"{NS}:raw_resonite",f"{NS}:tuning_fork"]}]}}},
@@ -377,6 +402,13 @@ for biome,icon in [('cinder_steppes','cinder_ash'),('rimeglass_fields','rimeglas
       "display":{"icon":{"item":f"{NS}:{icon}"},"frame":"goal",
         "title":{"translate":f"advancements.elemental_resonance.discover.{biome}.title"},
         "description":{"translate":f"advancements.elemental_resonance.discover.{biome}.description"}},
+      "requirements":[["entered"]]})
+for name,icon in [('cinder_foundry','magma_block'),('frozen_archive','bookshelf')]:
+    adv(f'discover/{name}',{"parent":f"{NS}:root","criteria":{"entered":{"trigger":"minecraft:location","conditions":{"player":[
+        {"condition":"minecraft:entity_properties","entity":"this","predicate":{"location":{"structure":f"{NS}:{name}"}}}]}}},
+      "display":{"icon":{"item":f"minecraft:{icon}"},"frame":"goal",
+        "title":{"translate":f"advancements.elemental_resonance.discover.{name}.title"},
+        "description":{"translate":f"advancements.elemental_resonance.discover.{name}.description"}},
       "requirements":[["entered"]]})
 for e in ['terra','tide','gale','volt']:
     adv(f'attunement/{e}',{"criteria":{"attuned":{"trigger":"minecraft:impossible"}},"requirements":[["attuned"]]})

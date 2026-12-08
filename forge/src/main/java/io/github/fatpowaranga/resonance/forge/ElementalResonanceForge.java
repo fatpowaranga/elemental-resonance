@@ -63,6 +63,8 @@ public class ElementalResonanceForge {
         event.register(Registries.ITEM, helper -> ModItems.register(helper::register));
         event.register(Registries.BLOCK_ENTITY_TYPE, helper -> ModBlockEntities.register(helper::register));
         event.register(Registries.FEATURE, helper -> ModFeatures.register(helper::register));
+        event.register(Registries.STRUCTURE_TYPE, helper -> io.github.fatpowaranga.resonance.registry.ModStructures.registerTypes(helper::register));
+        event.register(Registries.STRUCTURE_PIECE, helper -> io.github.fatpowaranga.resonance.registry.ModStructures.registerPieces(helper::register));
         event.register(Registries.CREATIVE_MODE_TAB, helper -> ModCreativeTabs.register(helper::register));
     }
 
