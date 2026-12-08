@@ -280,7 +280,7 @@ cs['effects']={"sky_color":0xD9926A,"fog_color":0xC98A6A,"water_color":0x3F76E4,
     "music":{"sound":"minecraft:music.overworld.desert","min_delay":12000,"max_delay":24000,"replace_current_music":False}}
 f=cs['features']
 f[2]=f[2]+[f'{NS}:cinder_caldera',f'{NS}:lava_fissure',f'{NS}:basalt_spire',f'{NS}:blackstone_boulder']
-f[4]=f[4]+[f'{NS}:ember_shrine']
+f[4]=f[4]+[f'{NS}:ember_shrine',f'{NS}:ashen_kiln',f'{NS}:ember_waystone_heartland']
 f[9]=['minecraft:glow_lichen','minecraft:patch_grass_savanna',f'{NS}:cinder_trees','minecraft:patch_dead_bush_2',f'{NS}:patch_emberbloom','minecraft:brown_mushroom_normal','minecraft:red_mushroom_normal']
 f[10]=[f'{NS}:smouldering_vent']+f[10]
 w(f'{D}/worldgen/biome/cinder_steppes.json',cs)
@@ -299,9 +299,61 @@ rf['effects']={"sky_color":0xB8DCFF,"fog_color":0xDDEFFF,"water_color":0x3D57D6,
 f=rf['features']
 f[1]=f[1]+[f'{NS}:frozen_pond']
 f[2]=f[2]+[f'{NS}:great_rimeglass_spire',f'{NS}:rimeglass_spire']
-f[4]=f[4]+[f'{NS}:frost_shrine']
+f[4]=f[4]+[f'{NS}:frost_shrine',f'{NS}:frozen_watchtower',f'{NS}:frost_waystone_heartland']
 f[9]=['minecraft:glow_lichen','minecraft:trees_snowy',f'{NS}:patch_frostbell',f'{NS}:rimeglass_cluster_patch','minecraft:patch_grass_badlands','minecraft:brown_mushroom_normal','minecraft:red_mushroom_normal']
 w(f'{D}/worldgen/biome/rimeglass_fields.json',rf)
+
+# ---------- waystones, ruins, Heartstones and Lodestars ----------
+# Waystones stand in the vanilla biomes next to each element land (the teasers) and, more often, inside the land.
+TEASE={'ember':['desert','savanna','savanna_plateau','windswept_savanna','badlands','eroded_badlands','wooded_badlands'],
+       'frost':['snowy_plains','ice_spikes','snowy_taiga','taiga','old_growth_pine_taiga','old_growth_spruce_taiga','grove','snowy_slopes','snowy_beach']}
+for e,biomes in TEASE.items():
+    w(f'{D}/tags/worldgen/biome/has_waystone/{e}.json',{"values":[f"minecraft:{b}" for b in biomes]})
+    w(f'{CF}/{e}_waystone.json',{"type":f"{NS}:waystone","config":{"element":e}})
+    placed(f'{e}_waystone',f'{NS}:{e}_waystone',[rarity(80),SQ,hm("WORLD_SURFACE_WG"),BIO])
+    placed(f'{e}_waystone_heartland',f'{NS}:{e}_waystone',[rarity(40),SQ,hm("WORLD_SURFACE_WG"),BIO])
+w(f'{CF}/ashen_kiln.json',{"type":f"{NS}:element_ruin","config":{"element":"ember"}})
+placed('ashen_kiln',f'{NS}:ashen_kiln',[rarity(28),SQ,hm("WORLD_SURFACE_WG"),BIO])
+w(f'{CF}/frozen_watchtower.json',{"type":f"{NS}:element_ruin","config":{"element":"frost"}})
+placed('frozen_watchtower',f'{NS}:frozen_watchtower',[rarity(28),SQ,hm("WORLD_SURFACE_WG"),BIO])
+FG_MOD=R+'/../../../../forge/src/main/resources/data/elemental_resonance/forge/biome_modifier'
+for e in TEASE:
+    w(f'{FG_MOD}/{e}_waystone.json',{"type":"forge:add_features","biomes":f"#{NS}:has_waystone/{e}","features":f"{NS}:{e}_waystone","step":"surface_structures"})
+
+def count_fn(lo,hi): return [{"function":"minecraft:set_count","count":{"type":"minecraft:uniform","min":lo,"max":hi}}]
+def entry(item,weight,lo=1,hi=1):
+    e={"type":"minecraft:item","name":item,"weight":weight}
+    if hi>1: e["functions"]=count_fn(lo,hi)
+    return e
+def chest(name, heart, lo, hi, rolls, entries):
+    w(f'{D}/loot_tables/chests/{name}.json',{"type":"minecraft:chest","pools":[
+        {"rolls":1,"bonus_rolls":0,"entries":[{"type":"minecraft:item","name":heart,"functions":count_fn(lo,hi)}]},
+        {"rolls":{"type":"minecraft:uniform","min":rolls[0],"max":rolls[1]},"bonus_rolls":0,"entries":entries}]})
+chest('ember_waystone',f'{NS}:ember_heartstone',1,2,(2,4),[entry(f'{NS}:ember_shard',10,1,3),entry(f'{NS}:raw_resonite',10,1,4),
+    entry(f'{NS}:cinder_scale',4,1,2),entry('minecraft:coal',8,2,6),entry('minecraft:gold_nugget',6,2,7),entry('minecraft:compass',2),entry(f'{NS}:emberbloom',4,1,3)])
+chest('frost_waystone',f'{NS}:frost_heartstone',1,2,(2,4),[entry(f'{NS}:frost_shard',10,1,3),entry(f'{NS}:raw_resonite',10,1,4),
+    entry(f'{NS}:rimewool',5,1,3),entry('minecraft:snowball',6,2,8),entry('minecraft:iron_nugget',6,2,7),entry('minecraft:compass',2),entry(f'{NS}:frostbell',4,1,3)])
+chest('ashen_kiln',f'{NS}:ember_heartstone',1,3,(4,7),[entry(f'{NS}:ember_shard',10,2,5),entry(f'{NS}:raw_resonite',10,2,6),
+    entry(f'{NS}:cinder_scale',6,1,3),entry(f'{NS}:slag_core',4,1,2),entry('minecraft:gold_ingot',6,1,4),entry('minecraft:iron_ingot',6,1,4),
+    entry('minecraft:magma_cream',5,1,3),entry('minecraft:fire_charge',5,1,4),entry('minecraft:bricks',4,2,8),entry('minecraft:diamond',1)])
+chest('frozen_watchtower',f'{NS}:frost_heartstone',1,3,(4,7),[entry(f'{NS}:frost_shard',10,2,5),entry(f'{NS}:raw_resonite',10,2,6),
+    entry(f'{NS}:rimewool',6,2,5),entry(f'{NS}:rime_fang',4,1,2),entry('minecraft:spyglass',3),entry('minecraft:lantern',5,1,2),
+    entry('minecraft:iron_ingot',6,1,4),entry('minecraft:sweet_berries',6,2,8),entry('minecraft:blue_ice',4,1,4),entry('minecraft:diamond',1)])
+
+for e in ['ember','frost']:
+    w(f'{A}/models/item/{e}_heartstone.json',{"parent":"minecraft:item/generated","textures":{"layer0":f"{NS}:item/{e}_heartstone"}})
+    frames=32
+    for i in range(frames):
+        w(f'{A}/models/item/{e}_lodestar_{i:02d}.json',{"parent":"minecraft:item/generated","textures":{"layer0":f"{NS}:item/{e}_lodestar_{i:02d}"}})
+    # Same thresholds as vanilla's compass: frame 0 is due ahead, and the last half-frame wraps back to it.
+    overrides=[{"predicate":{"angle":0.0},"model":f"{NS}:item/{e}_lodestar_00"}]
+    for i in range(1,frames):
+        overrides.append({"predicate":{"angle":round((i-0.5)/frames,6)},"model":f"{NS}:item/{e}_lodestar_{i:02d}"})
+    overrides.append({"predicate":{"angle":round((frames-0.5)/frames,6)},"model":f"{NS}:item/{e}_lodestar_00"})
+    w(f'{A}/models/item/{e}_lodestar.json',{"parent":"minecraft:item/generated","textures":{"layer0":f"{NS}:item/{e}_lodestar_00"},"overrides":overrides})
+    w(f'{D}/recipes/{e}_lodestar.json',{"type":"minecraft:crafting_shaped","category":"equipment",
+      "key":{"S":it(f"{NS}:{e}_shard"),"H":it(f"{NS}:{e}_heartstone"),"C":it("minecraft:compass")},
+      "pattern":[" S ","HCH"," S "],"result":{"item":f"{NS}:{e}_lodestar"}})
 
 # ---------- advancements (1.20.1: "advancements", icon.item) ----------
 def adv(path, obj): w(f'{D}/advancements/{path}.json',obj)

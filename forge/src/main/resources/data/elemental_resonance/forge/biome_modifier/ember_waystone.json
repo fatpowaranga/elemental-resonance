@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#elemental_resonance:has_waystone/ember",
+  "features": "elemental_resonance:ember_waystone",
+  "step": "surface_structures"
+}

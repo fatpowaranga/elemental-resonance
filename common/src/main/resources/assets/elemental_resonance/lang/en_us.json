@@ -77,5 +77,22 @@
   "advancements.elemental_resonance.discover.cinder_steppes.title": "Into the Ash",
   "advancements.elemental_resonance.discover.cinder_steppes.description": "Find the Cinder Steppes",
   "advancements.elemental_resonance.discover.rimeglass_fields.title": "Where the Ice Sings",
-  "advancements.elemental_resonance.discover.rimeglass_fields.description": "Find the Rimeglass Fields"
+  "advancements.elemental_resonance.discover.rimeglass_fields.description": "Find the Rimeglass Fields",
+  "item.elemental_resonance.ember_heartstone": "Ember Heartstone",
+  "item.elemental_resonance.frost_heartstone": "Frost Heartstone",
+  "item.elemental_resonance.ember_lodestar": "Ember Lodestar",
+  "item.elemental_resonance.frost_lodestar": "Frost Lodestar",
+  "item.elemental_resonance.lodestar.tooltip": "Use to seek the %s",
+  "item.elemental_resonance.lodestar.pulls": "The Lodestar pulls %1$s: the %3$s, about %2$s blocks away",
+  "item.elemental_resonance.lodestar.here": "You stand in the %s",
+  "item.elemental_resonance.lodestar.silent": "The Lodestar is silent: no %s within %s blocks",
+  "item.elemental_resonance.lodestar.wrong_dimension": "The Lodestar can only hear the %s from the Overworld",
+  "item.elemental_resonance.lodestar.direction.north": "north",
+  "item.elemental_resonance.lodestar.direction.north_east": "north-east",
+  "item.elemental_resonance.lodestar.direction.east": "east",
+  "item.elemental_resonance.lodestar.direction.south_east": "south-east",
+  "item.elemental_resonance.lodestar.direction.south": "south",
+  "item.elemental_resonance.lodestar.direction.south_west": "south-west",
+  "item.elemental_resonance.lodestar.direction.west": "west",
+  "item.elemental_resonance.lodestar.direction.north_west": "north-west"
 }

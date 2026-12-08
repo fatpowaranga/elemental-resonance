@@ -46,6 +46,10 @@ public class ElementalResonanceFabric implements ModInitializer {
                 ModWorldgen.RESONITE_ORE);
         BiomeModifications.addFeature(BiomeSelectors.tag(ModWorldgen.HAS_RESONITE_ORE), GenerationStep.Decoration.UNDERGROUND_ORES,
                 ModWorldgen.RESONITE_ORE_BURIED);
+        BiomeModifications.addFeature(BiomeSelectors.tag(ModWorldgen.HAS_EMBER_WAYSTONE), GenerationStep.Decoration.SURFACE_STRUCTURES,
+                ModWorldgen.EMBER_WAYSTONE);
+        BiomeModifications.addFeature(BiomeSelectors.tag(ModWorldgen.HAS_FROST_WAYSTONE), GenerationStep.Decoration.SURFACE_STRUCTURES,
+                ModWorldgen.FROST_WAYSTONE);
 
         ResourceManagerHelper serverData = ResourceManagerHelper.get(PackType.SERVER_DATA);
         ElementalResonance.serverReloadListeners().forEach((id, listener) ->

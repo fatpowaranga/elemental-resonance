@@ -1,0 +1,6 @@
+{
+  "type": "elemental_resonance:waystone",
+  "config": {
+    "element": "frost"
+  }
+}

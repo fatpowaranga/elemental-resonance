@@ -10,6 +10,9 @@ import io.github.fatpowaranga.resonance.block.ShrinePhase;
 import io.github.fatpowaranga.resonance.element.Element;
 import io.github.fatpowaranga.resonance.entity.Frostfleece;
 import io.github.fatpowaranga.resonance.entity.KilnbackTortoise;
+import io.github.fatpowaranga.resonance.world.WaystoneFeature;
+import io.github.fatpowaranga.resonance.world.ElementRuinFeature;
+import io.github.fatpowaranga.resonance.item.LodestarItem;
 import io.github.fatpowaranga.resonance.registry.ModBlocks;
 import io.github.fatpowaranga.resonance.registry.ModCreativeTabs;
 import io.github.fatpowaranga.resonance.registry.ModEntities;
@@ -75,6 +78,12 @@ public final class Phase1GameTests {
         tests.put("lava_fissure_generates", Phase1GameTests::lavaFissureGenerates);
         tests.put("great_rimeglass_spire_generates", Phase1GameTests::greatRimeglassSpireGenerates);
         tests.put("cinder_caldera_generates", Phase1GameTests::cinderCalderaGenerates);
+        tests.put("ember_waystone_generates", helper -> structureGenerates(helper, ModFeatures.WAYSTONE, Element.EMBER, 11L));
+        tests.put("frost_waystone_generates", helper -> structureGenerates(helper, ModFeatures.WAYSTONE, Element.FROST, 12L));
+        tests.put("ashen_kiln_generates", helper -> structureGenerates(helper, ModFeatures.ELEMENT_RUIN, Element.EMBER, 13L));
+        tests.put("frozen_watchtower_generates", helper -> structureGenerates(helper, ModFeatures.ELEMENT_RUIN, Element.FROST, 14L));
+        tests.put("structure_chests_always_hold_a_heartstone", Phase1GameTests::structureChestsHoldHeartstones);
+        tests.put("lodestars_are_craftable_and_read_directions", Phase1GameTests::lodestarsCraftableAndReadDirections);
         tests.put("attunement_recipes_loaded", Phase1GameTests::attunementRecipesLoaded);
         tests.put("bench_attunes_to_the_field", Phase1GameTests::benchAttunesToTheField);
         tests.put("clash_builds_instability_until_backlash", Phase1GameTests::clashBuildsInstabilityUntilBacklash);
@@ -238,6 +247,62 @@ public final class Phase1GameTests {
             rim = state.is(Blocks.BASALT) || state.is(Blocks.BLACKSTONE) || state.is(ModBlocks.CINDER_ASH);
         }
         check(helper, rim, "The caldera should have a raised rim");
+        helper.succeed();
+    }
+
+    public static void structureGenerates(GameTestHelper helper, net.minecraft.world.level.levelgen.feature.Feature<WaystoneFeature.Config> feature,
+                                          Element element, long seed) {
+        ServerLevel level = helper.getLevel();
+        for (int x = 0; x < 16; x++) {
+            for (int z = 0; z < 16; z++) {
+                helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+                helper.setBlock(new BlockPos(x, 1, z), element == Element.FROST ? Blocks.SNOW_BLOCK : Blocks.SAND);
+            }
+        }
+        BlockPos origin = helper.absolutePos(new BlockPos(8, 2, 8));
+        boolean placed = feature.place(new WaystoneFeature.Config(element), level, level.getChunkSource().getGenerator(),
+                RandomSource.create(seed), origin);
+        check(helper, placed, "The structure should place on flat ground");
+        boolean chest = false;
+        for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-6, -1, -6), origin.offset(6, 12, 6))) {
+            if (level.getBlockState(pos).is(Blocks.CHEST)) {
+                chest = true;
+                break;
+            }
+        }
+        check(helper, chest, "The structure should have a loot chest");
+        helper.succeed();
+    }
+
+    public static void structureChestsHoldHeartstones(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Map<net.minecraft.resources.ResourceLocation, net.minecraft.world.item.Item> tables = Map.of(
+                WaystoneFeature.lootTable(Element.EMBER), ModItems.EMBER_HEARTSTONE,
+                WaystoneFeature.lootTable(Element.FROST), ModItems.FROST_HEARTSTONE,
+                ElementRuinFeature.lootTable(Element.EMBER), ModItems.EMBER_HEARTSTONE,
+                ElementRuinFeature.lootTable(Element.FROST), ModItems.FROST_HEARTSTONE);
+        tables.forEach((id, heartstone) -> {
+            var table = level.getServer().getLootData().getLootTable(id);
+            check(helper, table != net.minecraft.world.level.storage.loot.LootTable.EMPTY, id + " should load");
+            for (int roll = 0; roll < 5; roll++) {
+                var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                        .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, helper.absoluteVec(net.minecraft.world.phys.Vec3.ZERO))
+                        .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+                boolean found = table.getRandomItems(params).stream().anyMatch(stack -> stack.is(heartstone));
+                check(helper, found, id + " should always hold a Heartstone");
+            }
+        });
+        helper.succeed();
+    }
+
+    public static void lodestarsCraftableAndReadDirections(GameTestHelper helper) {
+        var recipes = helper.getLevel().getRecipeManager();
+        check(helper, recipes.byKey(ElementalResonance.id("ember_lodestar")).isPresent(), "The Ember Lodestar should be craftable");
+        check(helper, recipes.byKey(ElementalResonance.id("frost_lodestar")).isPresent(), "The Frost Lodestar should be craftable");
+        check(helper, LodestarItem.direction(0, -100).equals("north"), "Negative Z is north");
+        check(helper, LodestarItem.direction(100, 0).equals("east"), "Positive X is east");
+        check(helper, LodestarItem.direction(-70, 70).equals("south_west"), "Down and left is south-west");
+        check(helper, ((LodestarItem) ModItems.EMBER_LODESTAR).biome().equals(ModBiomes.CINDER_STEPPES), "The Ember Lodestar seeks the Cinder Steppes");
         helper.succeed();
     }
 

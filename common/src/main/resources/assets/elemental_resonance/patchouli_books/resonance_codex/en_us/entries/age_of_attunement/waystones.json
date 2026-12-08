@@ -1,0 +1,31 @@
+{
+  "name": "Waystones and Lodestars",
+  "icon": "elemental_resonance:ember_lodestar",
+  "category": "elemental_resonance:age_of_attunement",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The element lands are rare, but they are not hidden. Lone $(thing)waystones$() stand in the lands that border them: black obelisks crowned with a vent in deserts, savannas and badlands, pale ones crowned with Rimeglass in snowy plains and taigas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Each stands in a patch of its land's ground and flowers, and its chest holds a $(item)Heartstone$(). Waystones stand thicker inside the lands themselves."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "elemental_resonance:ember_heartstone",
+      "title": "Heartstones",
+      "text": "Rare gems that still hum with the land they came from. Found only in waystones and ruins."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "elemental_resonance:ember_lodestar",
+      "recipe2": "elemental_resonance:frost_lodestar"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use a $(item)Lodestar$() and it listens for the nearest land of its element, up to 6400 blocks away. Its needle then points there, and it tells you roughly how far. Use it again as you travel to take a fresh bearing."
+    }
+  ]
+}

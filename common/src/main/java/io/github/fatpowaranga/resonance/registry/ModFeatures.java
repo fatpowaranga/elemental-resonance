@@ -2,6 +2,8 @@ package io.github.fatpowaranga.resonance.registry;
 
 import io.github.fatpowaranga.resonance.ElementalResonance;
 import io.github.fatpowaranga.resonance.world.CinderCalderaFeature;
+import io.github.fatpowaranga.resonance.world.ElementRuinFeature;
+import io.github.fatpowaranga.resonance.world.WaystoneFeature;
 import io.github.fatpowaranga.resonance.world.LavaFissureFeature;
 import io.github.fatpowaranga.resonance.world.RimeglassSpireFeature;
 import io.github.fatpowaranga.resonance.world.ShrineFeature;
@@ -17,6 +19,8 @@ public final class ModFeatures {
     public static LavaFissureFeature LAVA_FISSURE;
     public static RimeglassSpireFeature GREAT_RIMEGLASS_SPIRE;
     public static CinderCalderaFeature CINDER_CALDERA;
+    public static WaystoneFeature WAYSTONE;
+    public static ElementRuinFeature ELEMENT_RUIN;
 
     private ModFeatures() {
     }
@@ -26,11 +30,15 @@ public final class ModFeatures {
         RIMEGLASS_SPIRE = new RimeglassSpireFeature(false);
         GREAT_RIMEGLASS_SPIRE = new RimeglassSpireFeature(true);
         CINDER_CALDERA = new CinderCalderaFeature();
+        WAYSTONE = new WaystoneFeature();
+        ELEMENT_RUIN = new ElementRuinFeature();
         LAVA_FISSURE = new LavaFissureFeature();
         registrar.register(ElementalResonance.id("element_shrine"), ELEMENT_SHRINE);
         registrar.register(ElementalResonance.id("rimeglass_spire"), RIMEGLASS_SPIRE);
         registrar.register(ElementalResonance.id("lava_fissure"), LAVA_FISSURE);
         registrar.register(ElementalResonance.id("great_rimeglass_spire"), GREAT_RIMEGLASS_SPIRE);
         registrar.register(ElementalResonance.id("cinder_caldera"), CINDER_CALDERA);
+        registrar.register(ElementalResonance.id("waystone"), WAYSTONE);
+        registrar.register(ElementalResonance.id("element_ruin"), ELEMENT_RUIN);
     }
 }

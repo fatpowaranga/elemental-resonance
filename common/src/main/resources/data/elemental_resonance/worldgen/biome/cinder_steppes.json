@@ -55,7 +55,9 @@
       "minecraft:monster_room_deep"
     ],
     [
-      "elemental_resonance:ember_shrine"
+      "elemental_resonance:ember_shrine",
+      "elemental_resonance:ashen_kiln",
+      "elemental_resonance:ember_waystone_heartland"
     ],
     [],
     [

@@ -15,6 +15,8 @@ final class ElementalResonanceForgeClient {
     static void init(IEventBus modBus) {
         modBus.addListener(ElementalResonanceForgeClient::registerLayers);
         modBus.addListener(ElementalResonanceForgeClient::registerRenderers);
+        modBus.addListener((net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent event) -> event.enqueueWork(() ->
+                ModClient.registerItemProperties(net.minecraft.client.renderer.item.ItemProperties::register)));
     }
 
     private static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {

@@ -10,6 +10,8 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
+import io.github.fatpowaranga.resonance.item.LodestarItem;
+import io.github.fatpowaranga.resonance.world.ModBiomes;
 import net.minecraft.world.level.block.Block;
 
 import java.util.ArrayList;
@@ -34,6 +36,10 @@ public final class ModItems {
     public static Item CINDER_SCALE;
     public static Item SLAG_CORE;
     public static Item RIME_FANG;
+    public static Item EMBER_HEARTSTONE;
+    public static Item FROST_HEARTSTONE;
+    public static Item EMBER_LODESTAR;
+    public static Item FROST_LODESTAR;
 
     public static Item RESONITE_ORE;
     public static Item DEEPSLATE_RESONITE_ORE;
@@ -62,6 +68,10 @@ public final class ModItems {
     public static void register(Registrar<Item> registrar) {
         // Tools and devices
         TUNING_FORK = create(registrar, ModCreativeTabs.Tab.TOOLS, "tuning_fork", new TuningForkItem(new Item.Properties().stacksTo(1)));
+        EMBER_LODESTAR = create(registrar, ModCreativeTabs.Tab.TOOLS, "ember_lodestar", new LodestarItem(ModBiomes.CINDER_STEPPES, Element.EMBER,
+                new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+        FROST_LODESTAR = create(registrar, ModCreativeTabs.Tab.TOOLS, "frost_lodestar", new LodestarItem(ModBiomes.RIMEGLASS_FIELDS, Element.FROST,
+                new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
         ATTUNEMENT_BENCH = block(registrar, ModCreativeTabs.Tab.TOOLS, ModBlocks.ATTUNEMENT_BENCH, new Item.Properties());
 
         // Materials
@@ -75,6 +85,11 @@ public final class ModItems {
         CINDER_SCALE = create(registrar, ModCreativeTabs.Tab.MATERIALS, "cinder_scale", new Item(new Item.Properties().fireResistant()));
         SLAG_CORE = create(registrar, ModCreativeTabs.Tab.MATERIALS, "slag_core", new Item(new Item.Properties().fireResistant()));
         RIME_FANG = create(registrar, ModCreativeTabs.Tab.MATERIALS, "rime_fang", new Item(new Item.Properties()));
+        // Found only in waystone and ruin chests: the rare part of a Lodestar.
+        EMBER_HEARTSTONE = create(registrar, ModCreativeTabs.Tab.MATERIALS, "ember_heartstone",
+                new Item(new Item.Properties().rarity(Rarity.UNCOMMON).fireResistant()));
+        FROST_HEARTSTONE = create(registrar, ModCreativeTabs.Tab.MATERIALS, "frost_heartstone",
+                new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
 
         // World: natural blocks, shrines and creatures
         RESONITE_ORE = block(registrar, ModCreativeTabs.Tab.WORLD, ModBlocks.RESONITE_ORE, new Item.Properties());

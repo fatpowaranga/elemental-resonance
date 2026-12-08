@@ -277,6 +277,63 @@ def rimeglass_cluster():
     save(img, 'block/rimeglass_cluster.png')
 
 
+# ---------------------------------------------------------------- Heartstones and Lodestars
+
+def heartstone(element, seed):
+    """A faceted gem with a bright heart, glowing in its element's colours."""
+    rng = random.Random(seed)
+    pal = ELEMENTS[element]
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    for y in range(2, 15):
+        for x in range(2, 15):
+            # A diamond (rhombus) with a flat top: |dx|/6 + |dy - 1|/6.5 <= 1
+            dx, dy = x - 8, y - 8
+            if abs(dx) / 6.0 + abs(dy) / 6.5 > 1.0:
+                continue
+            light = 1.2 - (x + y) / 26.0
+            facet = 3 if (dx < 0) == (dy < 0) else 2
+            c = shade(pal[facet], light)
+            if abs(dx) + abs(dy) <= 2:
+                c = pal[4]
+            elif rng.random() < 0.08:
+                c = pal[3]
+            img.putpixel((x, y), (*c, 255))
+    outline(img, pal[0])
+    save(img, f'item/{element}_heartstone.png')
+
+
+def lodestar(element, frames=32):
+    """A compass face rimmed in the element's colours. Frame i's needle is turned i/frames of a full turn clockwise
+    from straight up, matching the compass angle the item model selects it for."""
+    pal = ELEMENTS[element]
+    rim = [RESONITE[1], RESONITE[2]]
+    for i in range(frames):
+        img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+        for y in range(16):
+            for x in range(16):
+                d = math.hypot(x - 7.5, y - 7.5)
+                if d <= 6.6:
+                    img.putpixel((x, y), (*(pal[0] if d > 5.4 else mix(pal[0], (20, 18, 26), 0.6)), 255))
+                if 5.4 < d <= 6.6:
+                    img.putpixel((x, y), (*rim[(x + y) % 2], 255))
+        # Four tick marks.
+        for tx, ty in ((7, 2), (8, 2), (7, 13), (8, 13), (2, 7), (2, 8), (13, 7), (13, 8)):
+            img.putpixel((tx, ty), (*RESONITE[3], 255))
+        angle = 2 * math.pi * i / frames
+        sx, sy = math.sin(angle), -math.cos(angle)
+        for step in range(0, 9):
+            t = step / 2.0
+            x, y = int(round(7.5 + sx * t)), int(round(7.5 + sy * t))
+            img.putpixel((x, y), (*(pal[4] if step > 5 else pal[2]), 255))
+            # The tail, dim.
+            x, y = int(round(7.5 - sx * t * 0.6)), int(round(7.5 - sy * t * 0.6))
+            if step <= 4:
+                img.putpixel((x, y), (*pal[1], 255))
+        img.putpixel((7, 7), (*RESONITE[4], 255))
+        img.putpixel((8, 8), (*RESONITE[4], 255))
+        save(img, f'item/{element}_lodestar_{i:02d}.png')
+
+
 def bench():
     rng = random.Random(7)
     top = Image.new('RGBA', (16, 16))
@@ -446,6 +503,10 @@ def main():
          radius=5.0, sparkle=ELEMENTS['ember'][4])
     scale_item()
     fang()
+    heartstone('ember', 91)
+    heartstone('frost', 92)
+    lodestar('ember')
+    lodestar('frost')
     cinder_ash()
     smouldering_vent()
     flower('emberbloom', (70, 52, 30), [ELEMENTS['ember'][4], ELEMENTS['ember'][3], ELEMENTS['ember'][2], ELEMENTS['ember'][1]],

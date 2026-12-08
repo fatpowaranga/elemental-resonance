@@ -24,6 +24,10 @@
     },
     {
       "type": "patchouli:text",
+      "text": "Look for $(thing)Ashen Kilns$(): roofless round kilns of blackstone and brick around a magma hearth. The kiln-keepers left their chests behind, Heartstones and all."
+    },
+    {
+      "type": "patchouli:text",
       "text": "$(thing)Kilnback Tortoises$() graze here: feed one coal and it sheds a $(item)Cinder Scale$().$(br2)$(thing)Slag Crawlers$() hunt at night and leave fire in their tracks."
     }
   ]

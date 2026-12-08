@@ -30,6 +30,9 @@ the two biomes, so they mix cleanly with other biome mods.
 | Elemental shards | One per primal element; the currency of attunement |
 | Cinder Steppes | Rare, vast Ember biome that takes the whole hot band (savanna, desert, badlands). Its landmark is the Cinder Caldera, a lava-lake crater 20+ blocks across. Ash ground, lava fissures, basalt spires, blackstone boulders, Smouldering Vents, glowing Emberbloom, orange haze and falling ash |
 | Rimeglass Fields | Rare, vast Frost biome that takes the whole frozen band and the taigas. Its landmark is the Great Spire, up to 44 blocks of veined ice. Packed and blue ice ground, packed-ice spires with Rimeglass cores, Rimeglass clusters, frozen ponds, Frostbell flowers, powder snow traps and falling snow |
+| Waystones | Lone obelisks in the vanilla biomes next to each element land (deserts, savannas and badlands for Ember; snowy plains and taigas for Frost), ringed with that land's ground and flowers. Their chest always holds a Heartstone |
+| Ashen Kiln, Frozen Watchtower | Ruins inside the Cinder Steppes and Rimeglass Fields, with richer chests (Heartstones included) |
+| Ember and Frost Lodestars | Compass + 2 Heartstones + 2 shards. Use one to find the nearest land of its element (up to 6400 blocks); the needle points there and it tells you roughly how far |
 | Kilnback Tortoise, Frostfleece | Passive. Feed the tortoise coal for a Cinder Scale; shear the Frostfleece for Rimewool |
 | Slag Crawler, Rime Stalker | Hostile. The crawler sets things alight; the stalker freezes you and the water around you |
 | Attunement Bench | Turns Raw Resonite into shards of whatever element dominates the blocks around it. Harmony adds a shard and calms the area; clash adds a shard but builds Instability. Use it empty-handed to preview |
@@ -57,6 +60,11 @@ The biomes live in a TerraBlender region of weight 4, so they stay rare. Inside 
 out whole (savannas, desert and badlands for the Cinder Steppes; snowy plains, ice spikes and all the taigas for
 the Rimeglass Fields), which is what makes them large. Their surface blocks come from a
 TerraBlender surface rule set, and they are tagged `#forge:is_hot`/`#c:hot`, `#forge:is_snowy`/`#c:snowy` and so on.
+
+## For pack authors: waystones
+
+Teaser waystones go into the biome tags `#elemental_resonance:has_waystone/ember` and `#elemental_resonance:has_waystone/frost`.
+Chest loot is in `data/elemental_resonance/loot_tables/chests/`.
 
 ## For pack authors: attunement recipes and ore shards
 

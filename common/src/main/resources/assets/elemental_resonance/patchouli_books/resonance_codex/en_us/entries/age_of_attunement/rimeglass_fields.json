@@ -24,6 +24,10 @@
     },
     {
       "type": "patchouli:text",
+      "text": "$(thing)Frozen Watchtowers$() lean over the fields, half fallen. Climb to the lookout for the view, and check the chest at the foot."
+    },
+    {
+      "type": "patchouli:text",
       "text": "$(thing)Frostfleece$() wander in herds; shear them for $(item)Rimewool$().$(br2)$(thing)Rime Stalkers$() hunt here after dark and freeze the water you run across."
     }
   ]

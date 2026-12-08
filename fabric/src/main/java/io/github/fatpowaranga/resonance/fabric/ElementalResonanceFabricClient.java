@@ -20,5 +20,6 @@ public class ElementalResonanceFabricClient implements ClientModInitializer {
             }
         });
         ModClient.registerRenderLayers(BlockRenderLayerMap.INSTANCE::putBlock);
+        ModClient.registerItemProperties(net.fabricmc.fabric.api.object.builder.v1.client.model.FabricModelPredicateProviderRegistry::register);
     }
 }

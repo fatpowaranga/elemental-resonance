@@ -8,6 +8,12 @@ import io.github.fatpowaranga.resonance.registry.ModEntities;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.item.ClampedItemPropertyFunction;
+import net.minecraft.client.renderer.item.CompassItemPropertyFunction;
+import io.github.fatpowaranga.resonance.item.LodestarItem;
+import io.github.fatpowaranga.resonance.registry.ModItems;
+import net.minecraft.world.item.Item;
+import java.util.List;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
@@ -45,6 +51,18 @@ public final class ModClient {
     public static void registerRenderLayers(RenderLayerRegistrar registrar) {
         ModBlocks.cutout().forEach(block -> registrar.register(block, RenderType.cutout()));
         ModBlocks.translucent().forEach(block -> registrar.register(block, RenderType.translucent()));
+    }
+
+    public interface ItemPropertyRegistrar {
+        void register(Item item, ResourceLocation id, ClampedItemPropertyFunction function);
+    }
+
+    /** Lodestar needles point at the biome they found, and spin while they have nothing to point at. */
+    public static void registerItemProperties(ItemPropertyRegistrar registrar) {
+        for (Item item : List.of(ModItems.EMBER_LODESTAR, ModItems.FROST_LODESTAR)) {
+            registrar.register(item, new ResourceLocation("angle"),
+                    new CompassItemPropertyFunction((level, stack, entity) -> LodestarItem.target(stack)));
+        }
     }
 
     public static void registerLayers(LayerRegistrar registrar) {

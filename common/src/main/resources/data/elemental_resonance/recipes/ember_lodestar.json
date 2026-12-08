@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": {
+      "item": "elemental_resonance:ember_shard"
+    },
+    "H": {
+      "item": "elemental_resonance:ember_heartstone"
+    },
+    "C": {
+      "item": "minecraft:compass"
+    }
+  },
+  "pattern": [
+    " S ",
+    "HCH",
+    " S "
+  ],
+  "result": {
+    "item": "elemental_resonance:ember_lodestar"
+  }
+}
