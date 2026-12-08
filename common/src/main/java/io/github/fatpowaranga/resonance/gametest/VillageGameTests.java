@@ -2,7 +2,6 @@ package io.github.fatpowaranga.resonance.gametest;
 
 import com.mojang.authlib.GameProfile;
 import java.util.UUID;
-import net.minecraft.world.phys.Vec3;
 import io.github.fatpowaranga.resonance.block.BountyBoardBlock;
 import io.github.fatpowaranga.resonance.element.Element;
 import io.github.fatpowaranga.resonance.entity.ElementKin;
@@ -79,7 +78,6 @@ final class VillageGameTests {
         // A bare player that never joins the player list: Forge's mock player trips over its channel-less connection.
         ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(),
                 new GameProfile(UUID.randomUUID(), "bounty-tester"));
-        player.moveTo(helper.absoluteVec(new Vec3(1.5, 2.0, 1.5)));
         {
             Kinship kinship = Kinship.get(player.server);
             check(helper, BountyBoardBlock.use(player, Element.FROST, ItemStack.EMPTY) == BountyBoardBlock.Result.TAKEN, "Should take a bounty");
