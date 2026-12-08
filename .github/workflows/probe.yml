@@ -1,0 +1,23 @@
+name: Probe dependency versions
+on:
+  push:
+    branches: ['claude/project-thread-mmvrz5']
+    paths: ['.github/workflows/probe.yml']
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          meta() { echo "== $1"; curl -s "$1" | grep -oE '<(version|latest|release)>[^<]*' | sed 's/<[a-z]*>//' | grep -E "$2" | tail -n ${3:-8}; }
+          meta https://maven.minecraftforge.net/net/minecraftforge/forge/maven-metadata.xml '^1\.20\.1-' 6
+          meta https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml '1\.20\.1$' 4
+          meta https://maven.fabricmc.net/net/fabricmc/fabric-loader/maven-metadata.xml '^0\.1[6-9]' 6
+          meta https://maven.fabricmc.net/net/fabricmc/fabric-loom/maven-metadata.xml '^1\.(9|10|11|12)' 12
+          meta https://maven.fabricmc.net/fabric-loom/fabric-loom.gradle.plugin/maven-metadata.xml '^1\.(9|10|11|12)' 12
+          meta https://maven.blamejared.com/vazkii/patchouli/Patchouli/maven-metadata.xml '1\.20\.1' 10
+          meta https://maven.minecraftforge.net/com/github/glitchfiend/TerraBlender-forge/maven-metadata.xml '1\.20\.1' 6
+          meta https://maven.minecraftforge.net/com/github/glitchfiend/TerraBlender-fabric/maven-metadata.xml '1\.20\.1' 6
+          meta https://maven.neoforged.net/releases/net/neoforged/moddev/legacyforge/net.neoforged.moddev.legacyforge.gradle.plugin/maven-metadata.xml '^2\.' 6
+          meta https://maven.parchmentmc.org/org/parchmentmc/data/parchment-1.20.1/maven-metadata.xml '.' 4
+          meta https://repo.spongepowered.org/repository/maven-public/org/spongepowered/mixin/maven-metadata.xml '^0\.8\.' 4
+          meta https://maven.fabricmc.net/net/fabricmc/sponge-mixin/maven-metadata.xml '0\.1[2-5]' 4
