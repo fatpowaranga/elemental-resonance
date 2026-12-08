@@ -37,4 +37,11 @@ public class FabricPlatformHelper implements IPlatformHelper {
         // Fabric registers entity types before items, so the type already exists.
         return new SpawnEggItem(type.get(), background, highlight, properties);
     }
+
+    @Override
+    public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityType<T> blockEntityType(
+            java.util.function.BiFunction<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, T> factory,
+            net.minecraft.world.level.block.Block... blocks) {
+        return net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(factory::apply, blocks).build();
+    }
 }

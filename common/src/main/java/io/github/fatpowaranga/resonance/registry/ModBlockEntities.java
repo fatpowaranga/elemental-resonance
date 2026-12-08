@@ -2,6 +2,7 @@ package io.github.fatpowaranga.resonance.registry;
 
 import io.github.fatpowaranga.resonance.ElementalResonance;
 import io.github.fatpowaranga.resonance.block.ElementShrineBlockEntity;
+import io.github.fatpowaranga.resonance.platform.Services;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
 /**
@@ -13,10 +14,8 @@ public final class ModBlockEntities {
     private ModBlockEntities() {
     }
 
-    @SuppressWarnings("DataFlowIssue")
     public static void register(Registrar<BlockEntityType<?>> registrar) {
-        ELEMENT_SHRINE = BlockEntityType.Builder.of(ElementShrineBlockEntity::new, ModBlocks.EMBER_SHRINE, ModBlocks.FROST_SHRINE)
-                .build(null);
+        ELEMENT_SHRINE = Services.PLATFORM.blockEntityType(ElementShrineBlockEntity::new, ModBlocks.EMBER_SHRINE, ModBlocks.FROST_SHRINE);
         registrar.register(ElementalResonance.id("element_shrine"), ELEMENT_SHRINE);
     }
 }

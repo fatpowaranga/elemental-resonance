@@ -37,4 +37,12 @@ public class ForgePlatformHelper implements IPlatformHelper {
         // Forge may register items before entity types; its egg looks the type up when first used.
         return new ForgeSpawnEggItem(type, background, highlight, properties);
     }
+
+    @Override
+    public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityType<T> blockEntityType(
+            java.util.function.BiFunction<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, T> factory,
+            net.minecraft.world.level.block.Block... blocks) {
+        // Forge's access transformer makes vanilla's factory interface public.
+        return net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(factory::apply, blocks).build(null);
+    }
 }

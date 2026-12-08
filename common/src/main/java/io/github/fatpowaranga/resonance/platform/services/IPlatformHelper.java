@@ -26,4 +26,11 @@ public interface IPlatformHelper {
      * entity types first and can use vanilla's egg.
      */
     Item spawnEgg(Supplier<? extends EntityType<? extends Mob>> type, int background, int highlight, Item.Properties properties);
+
+    /**
+     * Builds a block entity type. Vanilla's builder takes a private factory interface, so each loader builds it.
+     */
+    <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityType<T> blockEntityType(
+            java.util.function.BiFunction<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, T> factory,
+            net.minecraft.world.level.block.Block... blocks);
 }
