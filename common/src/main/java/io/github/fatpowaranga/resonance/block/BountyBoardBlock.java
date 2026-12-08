@@ -124,8 +124,13 @@ public class BountyBoardBlock extends HorizontalDirectionalBlock {
 
     /** Game-test players have no live connection (none on Fabric, one without a channel on Forge), so only real players are told anything. */
     private static void tell(ServerPlayer player, Component message, boolean actionBar) {
-        if (player.connection != null && player.connection.connection.isConnected()) {
+        if (player.connection == null) {
+            return;
+        }
+        try {
             player.displayClientMessage(message, actionBar);
+        } catch (NullPointerException ignored) {
+            // A game-test player on Forge has a connection with no channel behind it.
         }
     }
 
