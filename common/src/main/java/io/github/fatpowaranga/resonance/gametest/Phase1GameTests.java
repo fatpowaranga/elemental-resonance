@@ -188,7 +188,8 @@ public final class Phase1GameTests {
         }
         boolean placed = ModFeatures.GREAT_RIMEGLASS_SPIRE.place(NoneFeatureConfiguration.INSTANCE, level,
                 level.getChunkSource().getGenerator(), RandomSource.create(42L), origin);
-        check(helper, placed, "The great spire should place on snow");
+        check(helper, placed, "The great spire should place on snow; below was " + level.getBlockState(origin.below())
+                + ", at origin " + level.getBlockState(origin) + " at " + origin);
         int tall = 0;
         for (int y = 0; y < 60; y++) {
             BlockPos column = origin.above(y);
