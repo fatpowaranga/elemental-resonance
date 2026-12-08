@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "elemental_resonance:block/rimeglass_cluster"
+    },
+    "facing=down": {
+      "model": "elemental_resonance:block/rimeglass_cluster",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "elemental_resonance:block/rimeglass_cluster",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "elemental_resonance:block/rimeglass_cluster",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "elemental_resonance:block/rimeglass_cluster",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "elemental_resonance:block/rimeglass_cluster",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

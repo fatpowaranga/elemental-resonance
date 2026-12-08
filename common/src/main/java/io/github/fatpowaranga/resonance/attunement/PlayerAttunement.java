@@ -2,9 +2,9 @@ package io.github.fatpowaranga.resonance.attunement;
 
 import io.github.fatpowaranga.resonance.ElementalResonance;
 import io.github.fatpowaranga.resonance.element.Element;
-import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.EnumSet;
@@ -19,12 +19,12 @@ public final class PlayerAttunement {
     private PlayerAttunement() {
     }
 
-    public static Identifier advancementId(Element element) {
+    public static ResourceLocation advancementId(Element element) {
         return ElementalResonance.id("attunement/" + element.getSerializedName());
     }
 
     public static boolean isAttuned(ServerPlayer player, Element element) {
-        AdvancementHolder advancement = advancement(player, element);
+        Advancement advancement = advancement(player, element);
         return advancement != null && player.getAdvancements().getOrStartProgress(advancement).isDone();
     }
 
@@ -44,7 +44,7 @@ public final class PlayerAttunement {
      * @return true if the player was not attuned before
      */
     public static boolean attune(ServerPlayer player, Element element) {
-        AdvancementHolder advancement = advancement(player, element);
+        Advancement advancement = advancement(player, element);
         if (advancement == null) {
             ElementalResonance.LOG.warn("No attunement advancement for {}", element.getSerializedName());
             return false;
@@ -59,7 +59,7 @@ public final class PlayerAttunement {
         return true;
     }
 
-    private static AdvancementHolder advancement(ServerPlayer player, Element element) {
-        return player.level().getServer().getAdvancements().get(advancementId(element));
+    private static Advancement advancement(ServerPlayer player, Element element) {
+        return player.server.getAdvancements().getAdvancement(advancementId(element));
     }
 }

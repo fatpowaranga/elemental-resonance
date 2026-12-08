@@ -2,22 +2,26 @@ package io.github.fatpowaranga.resonance.entity;
 
 import io.github.fatpowaranga.resonance.ElementalResonance;
 import io.github.fatpowaranga.resonance.registry.ModEntities;
+import io.github.fatpowaranga.resonance.registry.ModItems;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.Shearable;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -34,20 +38,20 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import net.minecraft.world.level.storage.loot.LootTable;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Frost, passive. A shaggy grazer from the Rimeglass Fields. Shear it for Rimewool, the insulation that later keeps
  * clashing machines from cooking themselves. The fleece grows back with time, faster where it is cold.
  */
 public class Frostfleece extends Animal implements Shearable {
-    public static final ResourceKey<LootTable> SHEARING_LOOT = ResourceKey.create(Registries.LOOT_TABLE,
-            ElementalResonance.id("shearing/frostfleece"));
+    /** Ground a Frostfleece spawns on: grass, snow and ice. */
+    public static final TagKey<Block> SPAWNABLE_ON = TagKey.create(Registries.BLOCK, ElementalResonance.id("frostfleece_spawnable_on"));
     private static final EntityDataAccessor<Boolean> DATA_SHEARED = SynchedEntityData.defineId(Frostfleece.class,
             EntityDataSerializers.BOOLEAN);
     /** Ticks until the fleece regrows in a warm place; cold biomes halve it. */
@@ -60,7 +64,12 @@ public class Frostfleece extends Animal implements Shearable {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Animal.createAnimalAttributes().add(Attributes.MAX_HEALTH, 12.0).add(Attributes.MOVEMENT_SPEED, 0.22);
+        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 12.0).add(Attributes.MOVEMENT_SPEED, 0.22);
+    }
+
+    public static boolean checkFrostfleeceSpawnRules(EntityType<? extends Animal> type, LevelAccessor level, MobSpawnType reason,
+                                                     BlockPos pos, RandomSource random) {
+        return level.getBlockState(pos.below()).is(SPAWNABLE_ON) && isBrightEnoughToSpawn(level, pos);
     }
 
     @Override
@@ -68,7 +77,7 @@ public class Frostfleece extends Animal implements Shearable {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new PanicGoal(this, 1.25));
         goalSelector.addGoal(2, new BreedGoal(this, 1.0));
-        goalSelector.addGoal(3, new TemptGoal(this, 1.1, this::isFood, false));
+        goalSelector.addGoal(3, new TemptGoal(this, 1.1, Ingredient.of(Items.WHEAT), false));
         goalSelector.addGoal(4, new FollowParentGoal(this, 1.1));
         goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.0));
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
@@ -76,14 +85,14 @@ public class Frostfleece extends Animal implements Shearable {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(DATA_SHEARED, false);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(DATA_SHEARED, false);
     }
 
     @Override
     public boolean isFood(ItemStack stack) {
-        return stack.is(ItemTags.SHEEP_FOOD);
+        return stack.is(Items.WHEAT);
     }
 
     public boolean isSheared() {
@@ -98,11 +107,11 @@ public class Frostfleece extends Animal implements Shearable {
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (stack.is(Items.SHEARS)) {
-            if (level() instanceof ServerLevel serverLevel && readyForShearing()) {
-                shear(serverLevel, SoundSource.PLAYERS, stack);
+            if (!level().isClientSide() && readyForShearing()) {
+                shear(SoundSource.PLAYERS);
                 gameEvent(GameEvent.SHEAR, player);
-                stack.hurtAndBreak(1, player, hand.asEquipmentSlot());
-                return InteractionResult.SUCCESS_SERVER;
+                stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
+                return InteractionResult.SUCCESS;
             }
             return InteractionResult.CONSUME;
         }
@@ -110,17 +119,16 @@ public class Frostfleece extends Animal implements Shearable {
     }
 
     @Override
-    public void shear(ServerLevel level, SoundSource source, ItemStack tool) {
-        level.playSound(null, this, SoundEvents.SHEEP_SHEAR, source, 1.0F, 1.2F);
-        dropFromShearingLootTable(level, SHEARING_LOOT, tool, (l, drop) -> {
-            for (int i = 0; i < drop.getCount(); i++) {
-                ItemEntity item = spawnAtLocation(l, drop.copyWithCount(1), 1.0F);
-                if (item != null) {
-                    item.setDeltaMovement(item.getDeltaMovement().add((random.nextFloat() - random.nextFloat()) * 0.1F,
-                            random.nextFloat() * 0.05F, (random.nextFloat() - random.nextFloat()) * 0.1F));
-                }
+    public void shear(SoundSource source) {
+        level().playSound(null, this, SoundEvents.SHEEP_SHEAR, source, 1.0F, 1.2F);
+        int count = 1 + random.nextInt(3);
+        for (int i = 0; i < count; i++) {
+            ItemEntity item = spawnAtLocation(new ItemStack(ModItems.RIMEWOOL), 1.0F);
+            if (item != null) {
+                item.setDeltaMovement(item.getDeltaMovement().add((random.nextFloat() - random.nextFloat()) * 0.1F,
+                        random.nextFloat() * 0.05F, (random.nextFloat() - random.nextFloat()) * 0.1F));
             }
-        });
+        }
         setSheared(true);
         regrowTimer = REGROW_TICKS;
     }
@@ -131,10 +139,10 @@ public class Frostfleece extends Animal implements Shearable {
     }
 
     @Override
-    protected void customServerAiStep(ServerLevel level) {
-        super.customServerAiStep(level);
+    protected void customServerAiStep() {
+        super.customServerAiStep();
         if (isSheared() && regrowTimer > 0) {
-            boolean cold = level.getBiome(blockPosition()).value().coldEnoughToSnow(blockPosition(), level.getSeaLevel());
+            boolean cold = level().getBiome(blockPosition()).value().coldEnoughToSnow(blockPosition());
             regrowTimer -= cold ? 2 : 1;
             if (regrowTimer <= 0) {
                 setSheared(false);
@@ -143,22 +151,22 @@ public class Frostfleece extends Animal implements Shearable {
     }
 
     @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
-        super.addAdditionalSaveData(output);
-        output.putBoolean("Sheared", isSheared());
-        output.putInt("RegrowTimer", regrowTimer);
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putBoolean("Sheared", isSheared());
+        tag.putInt("RegrowTimer", regrowTimer);
     }
 
     @Override
-    protected void readAdditionalSaveData(ValueInput input) {
-        super.readAdditionalSaveData(input);
-        setSheared(input.getBooleanOr("Sheared", false));
-        regrowTimer = input.getIntOr("RegrowTimer", 0);
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        setSheared(tag.getBoolean("Sheared"));
+        regrowTimer = tag.getInt("RegrowTimer");
     }
 
     @Override
     public @Nullable AgeableMob getBreedOffspring(ServerLevel level, AgeableMob partner) {
-        return ModEntities.FROSTFLEECE.create(level, EntitySpawnReason.BREEDING);
+        return ModEntities.FROSTFLEECE.create(level);
     }
 
     @Override

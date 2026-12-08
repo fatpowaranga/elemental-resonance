@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
 
@@ -31,8 +31,8 @@ public record AttunementRecipe(String input, int yield) {
             return false;
         }
         if (input.startsWith("#")) {
-            return stack.is(TagKey.create(Registries.ITEM, Identifier.parse(input.substring(1))));
+            return stack.is(TagKey.create(Registries.ITEM, new ResourceLocation(input.substring(1))));
         }
-        return BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(Identifier.parse(input));
+        return BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(new ResourceLocation(input));
     }
 }

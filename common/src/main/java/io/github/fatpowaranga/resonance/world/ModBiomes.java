@@ -1,31 +1,35 @@
 package io.github.fatpowaranga.resonance.world;
 
-import com.mojang.datafixers.util.Pair;
 import io.github.fatpowaranga.resonance.ElementalResonance;
+import io.github.fatpowaranga.resonance.registry.ModBlocks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
-import net.minecraft.world.level.biome.Climate;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.SurfaceRules;
+import net.minecraft.world.level.levelgen.placement.CaveSurface;
+import net.minecraft.world.level.levelgen.Noises;
 
-import java.util.function.Consumer;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
- * The Age I biomes and where they go in the overworld.
+ * The Age I biomes and where they go.
  * <p>
- * Neither loader has an API for adding overworld biomes, so {@code OverworldBiomeBuilderMixin} passes every
- * vanilla climate point through {@link #place}. Each of our biomes takes over the "variant" half (weirdness at or
- * above zero) of one vanilla slot that has no variant of its own, which keeps them next to the biomes the design
- * puts them beside and leaves the rest of the world alone.
+ * Placement uses TerraBlender, which most 1.20.1 biome mods and modpacks already use, so our biomes share the world
+ * with Biomes O' Plenty and friends instead of fighting them. The mod adds one overworld region (a copy of the vanilla
+ * layout) in which whole groups of neighbouring vanilla biomes are replaced by ours. Replacing a group rather than one
+ * slot is what makes the biomes big: the Cinder Steppes take over the savannas and the deserts beside them, the
+ * Rimeglass Fields the snowy plains, ice spikes and snowy taiga.
  */
 public final class ModBiomes {
     public static final ResourceKey<Biome> CINDER_STEPPES = key("cinder_steppes");
     public static final ResourceKey<Biome> RIMEGLASS_FIELDS = key("rimeglass_fields");
 
-    /** Driest humidity band: savannas here sit beside deserts and badlands. */
-    private static final Climate.Parameter DRIEST = Climate.Parameter.span(-1.0F, -0.35F);
-    /** Second humidity band: in the coldest band this is plain snowy plains, beside ice spikes. */
-    private static final Climate.Parameter DRY = Climate.Parameter.span(-0.35F, -0.1F);
+    /** The region's weight; vanilla's region is 10. Pack makers can change it in TerraBlender's config. */
+    public static final int REGION_WEIGHT = 6;
 
     private ModBiomes() {
     }
@@ -34,22 +38,68 @@ public final class ModBiomes {
         return ResourceKey.create(Registries.BIOME, ElementalResonance.id(name));
     }
 
-    /** Wraps the vanilla overworld biome consumer so our biomes replace their slots. */
-    public static Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> place(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes) {
-        return pair -> biomes.accept(pair.mapSecond(biome -> replace(pair.getFirst(), biome)));
+    /** Vanilla biome to the mod biome that replaces it, inside the mod's region. */
+    public static Map<ResourceKey<Biome>, ResourceKey<Biome>> replacements() {
+        Map<ResourceKey<Biome>, ResourceKey<Biome>> map = new LinkedHashMap<>();
+        map.put(Biomes.SAVANNA, CINDER_STEPPES);
+        map.put(Biomes.SAVANNA_PLATEAU, CINDER_STEPPES);
+        map.put(Biomes.WINDSWEPT_SAVANNA, CINDER_STEPPES);
+        map.put(Biomes.DESERT, CINDER_STEPPES);
+        map.put(Biomes.SNOWY_PLAINS, RIMEGLASS_FIELDS);
+        map.put(Biomes.ICE_SPIKES, RIMEGLASS_FIELDS);
+        map.put(Biomes.SNOWY_TAIGA, RIMEGLASS_FIELDS);
+        return map;
     }
 
-    static ResourceKey<Biome> replace(Climate.ParameterPoint point, ResourceKey<Biome> biome) {
-        boolean variant = point.weirdness().max() >= 0L;
-        if (!variant) {
-            return biome;
-        }
-        if ((biome == Biomes.SAVANNA || biome == Biomes.SAVANNA_PLATEAU) && point.humidity().equals(DRIEST)) {
-            return CINDER_STEPPES;
-        }
-        if (biome == Biomes.SNOWY_PLAINS && point.humidity().equals(DRY)) {
-            return RIMEGLASS_FIELDS;
-        }
-        return biome;
+    /**
+     * The ground of each biome, which is what makes it recognisable at a glance:
+     * <ul>
+     *     <li>Cinder Steppes: rust-red grass broken by drifts of grey Cinder Ash, coarse dirt and red sand.</li>
+     *     <li>Rimeglass Fields: snow broken by sheets of packed ice and blue ice, with the odd pocket of powder snow.</li>
+     * </ul>
+     */
+    public static SurfaceRules.RuleSource surfaceRules() {
+        SurfaceRules.ConditionSource surface = SurfaceRules.abovePreliminarySurface();
+        SurfaceRules.ConditionSource dry = SurfaceRules.waterBlockCheck(-1, 0);
+
+        SurfaceRules.RuleSource cinderFloor = SurfaceRules.sequence(
+                SurfaceRules.ifTrue(noise(1.4, 10.0), block(ModBlocks.CINDER_ASH)),
+                SurfaceRules.ifTrue(noise(0.9, 1.4), block(Blocks.COARSE_DIRT)),
+                SurfaceRules.ifTrue(noise(-10.0, -1.6), block(Blocks.RED_SAND)),
+                SurfaceRules.ifTrue(noise(-0.25, 0.05), block(ModBlocks.CINDER_ASH)),
+                block(Blocks.GRASS_BLOCK));
+        SurfaceRules.RuleSource cinderUnder = SurfaceRules.sequence(
+                SurfaceRules.ifTrue(noise(1.4, 10.0), block(ModBlocks.CINDER_ASH)),
+                SurfaceRules.ifTrue(noise(-10.0, -1.6), block(Blocks.RED_SANDSTONE)),
+                block(Blocks.DIRT));
+
+        SurfaceRules.RuleSource rimeFloor = SurfaceRules.sequence(
+                SurfaceRules.ifTrue(noise(1.6, 10.0), block(Blocks.BLUE_ICE)),
+                SurfaceRules.ifTrue(noise(0.9, 1.6), block(Blocks.PACKED_ICE)),
+                SurfaceRules.ifTrue(noise(-0.12, 0.0), block(Blocks.POWDER_SNOW)),
+                SurfaceRules.ifTrue(noise(-10.0, -1.2), block(Blocks.SNOW_BLOCK)),
+                block(Blocks.GRASS_BLOCK));
+        SurfaceRules.RuleSource rimeUnder = SurfaceRules.sequence(
+                SurfaceRules.ifTrue(noise(0.9, 10.0), block(Blocks.PACKED_ICE)),
+                SurfaceRules.ifTrue(noise(-10.0, -1.2), block(Blocks.SNOW_BLOCK)),
+                block(Blocks.DIRT));
+
+        return SurfaceRules.sequence(
+                SurfaceRules.ifTrue(SurfaceRules.isBiome(CINDER_STEPPES), SurfaceRules.ifTrue(surface, SurfaceRules.sequence(
+                        SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, SurfaceRules.ifTrue(dry, cinderFloor)),
+                        SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, true, 0, CaveSurface.FLOOR),
+                                SurfaceRules.ifTrue(dry, cinderUnder))))),
+                SurfaceRules.ifTrue(SurfaceRules.isBiome(RIMEGLASS_FIELDS), SurfaceRules.ifTrue(surface, SurfaceRules.sequence(
+                        SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, SurfaceRules.ifTrue(dry, rimeFloor)),
+                        SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, true, 0, CaveSurface.FLOOR),
+                                SurfaceRules.ifTrue(dry, rimeUnder))))));
+    }
+
+    private static SurfaceRules.ConditionSource noise(double min, double max) {
+        return SurfaceRules.noiseCondition(Noises.SURFACE, min / 8.25, max / 8.25);
+    }
+
+    private static SurfaceRules.RuleSource block(Block block) {
+        return SurfaceRules.state(block.defaultBlockState());
     }
 }

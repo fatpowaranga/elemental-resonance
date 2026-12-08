@@ -1,0 +1,22 @@
+{
+  "name": "The Tuning Fork",
+  "icon": "elemental_resonance:tuning_fork",
+  "category": "elemental_resonance:basics",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "elemental_resonance:tuning_fork",
+      "title": "The Tuning Fork",
+      "text": "Strike a block with the Tuning Fork to hear its elements and the field around it. Strike the air to hear the land you stand on."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It also reads the chunk's $(l:age_of_attunement/harmony_and_clash)Instability$().$(br2)A clash in the field is not a mistake. It is power that has not been contained yet."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "elemental_resonance:tuning_fork"
+    }
+  ]
+}

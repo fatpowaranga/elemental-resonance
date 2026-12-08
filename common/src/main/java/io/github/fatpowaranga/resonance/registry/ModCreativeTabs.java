@@ -1,6 +1,7 @@
 package io.github.fatpowaranga.resonance.registry;
 
 import io.github.fatpowaranga.resonance.ElementalResonance;
+import io.github.fatpowaranga.resonance.compat.ResonanceCodex;
 import io.github.fatpowaranga.resonance.element.Element;
 import io.github.fatpowaranga.resonance.platform.Services;
 import net.minecraft.network.chat.Component;
@@ -16,7 +17,7 @@ import java.util.function.Supplier;
 public final class ModCreativeTabs {
     /** The tabs, in the order they appear. */
     public enum Tab {
-        /** Tools, the Codex and devices such as the Attunement Bench. */
+        /** Tools, the Codex (a Patchouli book) and devices such as the Attunement Bench. */
         TOOLS("tools", () -> new ItemStack(ModItems.TUNING_FORK)),
         /** Resonite, shards and creature drops: things you craft with. */
         MATERIALS("materials", () -> new ItemStack(ModItems.shard(Element.EMBER))),
@@ -48,7 +49,12 @@ public final class ModCreativeTabs {
             CreativeModeTab creativeTab = Services.PLATFORM.creativeTabBuilder()
                     .title(Component.translatable(tab.translationKey()))
                     .icon(tab.icon)
-                    .displayItems((parameters, output) -> ModItems.inTab(tab).forEach(output::accept))
+                    .displayItems((parameters, output) -> {
+                        if (tab == Tab.TOOLS) {
+                            output.accept(ResonanceCodex.stack());
+                        }
+                        ModItems.inTab(tab).forEach(output::accept);
+                    })
                     .build();
             registrar.register(ElementalResonance.id(tab.id()), creativeTab);
         }

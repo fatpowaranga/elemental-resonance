@@ -23,7 +23,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.GameRules;
 
 /**
  * Ember, hostile. A low, molten crawler of the Cinder Steppes. It is immune to fire, sets what it bites alight and
@@ -55,10 +55,10 @@ public class SlagCrawler extends Monster {
     }
 
     @Override
-    public boolean doHurtTarget(ServerLevel level, Entity target) {
-        boolean hurt = super.doHurtTarget(level, target);
+    public boolean doHurtTarget(Entity target) {
+        boolean hurt = super.doHurtTarget(target);
         if (hurt) {
-            target.igniteForSeconds(3.0F);
+            target.setSecondsOnFire(3);
         }
         return hurt;
     }
@@ -79,7 +79,7 @@ public class SlagCrawler extends Monster {
         }
         // The burning trail: only while moving, only on non-flammable ground, and only if mobs may change blocks.
         if (level() instanceof ServerLevel serverLevel && tickCount % 10 == 0 && getDeltaMovement().horizontalDistanceSqr() > 1.0E-4
-                && random.nextInt(3) == 0 && serverLevel.getGameRules().get(GameRules.MOB_GRIEFING)) {
+                && random.nextInt(3) == 0 && serverLevel.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
             BlockPos pos = blockPosition();
             BlockState below = serverLevel.getBlockState(pos.below());
             if (serverLevel.getBlockState(pos).isAir() && below.isFaceSturdy(serverLevel, pos.below(), net.minecraft.core.Direction.UP)

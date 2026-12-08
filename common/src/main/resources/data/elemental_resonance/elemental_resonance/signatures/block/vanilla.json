@@ -1,0 +1,284 @@
+{
+  "values": {
+    "#c:coal_ores": {
+      "ember": 1,
+      "terra": 1
+    },
+    "#c:copper_ores": {
+      "terra": 2,
+      "volt": 1
+    },
+    "#c:iron_ores": {
+      "terra": 3
+    },
+    "#c:ores": {
+      "terra": 2
+    },
+    "#c:ores/coal": {
+      "ember": 1,
+      "terra": 1
+    },
+    "#c:ores/copper": {
+      "terra": 2,
+      "volt": 1
+    },
+    "#c:ores/iron": {
+      "terra": 3
+    },
+    "#c:ores/redstone": {
+      "terra": 1,
+      "volt": 2
+    },
+    "#c:redstone_ores": {
+      "terra": 1,
+      "volt": 2
+    },
+    "#forge:ores": {
+      "terra": 2
+    },
+    "#forge:ores/coal": {
+      "ember": 1,
+      "terra": 1
+    },
+    "#forge:ores/copper": {
+      "terra": 2,
+      "volt": 1
+    },
+    "#forge:ores/iron": {
+      "terra": 3
+    },
+    "#forge:ores/redstone": {
+      "terra": 1,
+      "volt": 2
+    },
+    "#minecraft:base_stone_overworld": {
+      "terra": 1
+    },
+    "#minecraft:campfires": {
+      "ember": 2
+    },
+    "#minecraft:coal_ores": {
+      "ember": 1,
+      "terra": 1
+    },
+    "#minecraft:copper_ores": {
+      "terra": 2,
+      "volt": 1
+    },
+    "#minecraft:crops": {
+      "terra": 2
+    },
+    "#minecraft:dirt": {
+      "terra": 1
+    },
+    "#minecraft:iron_ores": {
+      "terra": 3
+    },
+    "#minecraft:leaves": {
+      "gale": 1,
+      "terra": 1
+    },
+    "#minecraft:lightning_rods": {
+      "volt": 3
+    },
+    "#minecraft:logs": {
+      "terra": 1
+    },
+    "#minecraft:redstone_ores": {
+      "terra": 1,
+      "volt": 2
+    },
+    "#minecraft:wool": {
+      "gale": 1
+    },
+    "elemental_resonance:cinder_ash": {
+      "ember": 1,
+      "terra": 1
+    },
+    "elemental_resonance:deepslate_resonite_ore": {
+      "aether": 1,
+      "terra": 2
+    },
+    "elemental_resonance:ember_shrine": {
+      "ember": 4
+    },
+    "elemental_resonance:emberbloom": {
+      "ember": 1
+    },
+    "elemental_resonance:frost_shrine": {
+      "frost": 4
+    },
+    "elemental_resonance:frostbell": {
+      "frost": 1
+    },
+    "elemental_resonance:resonite_ore": {
+      "aether": 1,
+      "terra": 1
+    },
+    "elemental_resonance:rimeglass": {
+      "frost": 3
+    },
+    "elemental_resonance:rimeglass_cluster": {
+      "frost": 2
+    },
+    "elemental_resonance:rimewool": {
+      "frost": 2
+    },
+    "elemental_resonance:smouldering_vent": {
+      "ember": 3,
+      "terra": 1
+    },
+    "minecraft:amethyst_block": {
+      "aether": 1,
+      "terra": 1
+    },
+    "minecraft:blast_furnace": {
+      "ember": 2
+    },
+    "minecraft:blue_ice": {
+      "frost": 4
+    },
+    "minecraft:budding_amethyst": {
+      "aether": 1,
+      "terra": 2
+    },
+    "minecraft:chorus_flower": {
+      "aether": 2
+    },
+    "minecraft:chorus_plant": {
+      "aether": 1
+    },
+    "minecraft:comparator": {
+      "volt": 1
+    },
+    "minecraft:conduit": {
+      "tide": 4
+    },
+    "minecraft:copper_block": {
+      "volt": 2
+    },
+    "minecraft:copper_bulb": {
+      "volt": 2
+    },
+    "minecraft:dark_prismarine": {
+      "tide": 2
+    },
+    "minecraft:dragon_egg": {
+      "aether": 8
+    },
+    "minecraft:end_portal_frame": {
+      "aether": 3
+    },
+    "minecraft:end_rod": {
+      "aether": 1
+    },
+    "minecraft:end_stone": {
+      "aether": 1
+    },
+    "minecraft:farmland": {
+      "terra": 1,
+      "tide": 1
+    },
+    "minecraft:fire": {
+      "ember": 2
+    },
+    "minecraft:furnace": {
+      "ember": 1
+    },
+    "minecraft:glowstone": {
+      "ember": 1,
+      "volt": 1
+    },
+    "minecraft:gravel": {
+      "terra": 1
+    },
+    "minecraft:heavy_core": {
+      "gale": 3
+    },
+    "minecraft:ice": {
+      "frost": 2
+    },
+    "minecraft:kelp": {
+      "tide": 1
+    },
+    "minecraft:kelp_plant": {
+      "tide": 1
+    },
+    "minecraft:lava": {
+      "ember": 3
+    },
+    "minecraft:lightning_rod": {
+      "volt": 3
+    },
+    "minecraft:magma_block": {
+      "ember": 2,
+      "terra": 1
+    },
+    "minecraft:mud": {
+      "terra": 1,
+      "tide": 1
+    },
+    "minecraft:netherrack": {
+      "ember": 1
+    },
+    "minecraft:observer": {
+      "volt": 1
+    },
+    "minecraft:packed_ice": {
+      "frost": 3
+    },
+    "minecraft:powder_snow": {
+      "frost": 2
+    },
+    "minecraft:prismarine": {
+      "tide": 2
+    },
+    "minecraft:prismarine_bricks": {
+      "tide": 2
+    },
+    "minecraft:purpur_block": {
+      "aether": 1
+    },
+    "minecraft:redstone_block": {
+      "volt": 2
+    },
+    "minecraft:redstone_torch": {
+      "volt": 1
+    },
+    "minecraft:redstone_wire": {
+      "volt": 1
+    },
+    "minecraft:repeater": {
+      "volt": 1
+    },
+    "minecraft:scaffolding": {
+      "gale": 1
+    },
+    "minecraft:sea_lantern": {
+      "tide": 2,
+      "volt": 1
+    },
+    "minecraft:seagrass": {
+      "tide": 1
+    },
+    "minecraft:smoker": {
+      "ember": 1
+    },
+    "minecraft:snow": {
+      "frost": 1
+    },
+    "minecraft:snow_block": {
+      "frost": 1
+    },
+    "minecraft:soul_fire": {
+      "aether": 1,
+      "ember": 2
+    },
+    "minecraft:water": {
+      "tide": 3
+    },
+    "minecraft:wet_sponge": {
+      "tide": 2
+    }
+  }
+}

@@ -1,6 +1,6 @@
 package io.github.fatpowaranga.resonance.registry;
 
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * Hands one object to the loader's registry. Each loader passes its own implementation, so the content classes can
@@ -8,5 +8,5 @@ import net.minecraft.resources.Identifier;
  */
 @FunctionalInterface
 public interface Registrar<T> {
-    void register(Identifier id, T value);
+    void register(ResourceLocation id, T value);
 }

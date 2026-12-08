@@ -1,10 +1,12 @@
 package io.github.fatpowaranga.resonance.element;
 
 import com.mojang.serialization.Codec;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.util.StringRepresentable;
+import org.joml.Vector3f;
 
 /**
  * The element registry. Six primal elements sit on a wheel in this order, and Aether sits outside it.
@@ -55,6 +57,12 @@ public enum Element implements StringRepresentable {
     /** RGB colour used for text and, later, particles and glass tint. */
     public int color() {
         return color;
+    }
+
+    /** Coloured dust particles in this element's colour. */
+    public DustParticleOptions dust(float scale) {
+        return new DustParticleOptions(new Vector3f(((color >> 16) & 0xFF) / 255.0F, ((color >> 8) & 0xFF) / 255.0F,
+                (color & 0xFF) / 255.0F), scale);
     }
 
     public String translationKey() {

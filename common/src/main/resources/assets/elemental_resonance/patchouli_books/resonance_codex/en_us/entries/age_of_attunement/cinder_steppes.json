@@ -1,0 +1,26 @@
+{
+  "name": "The Cinder Steppes",
+  "icon": "elemental_resonance:cinder_ash",
+  "category": "elemental_resonance:age_of_attunement",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A wide, scorched land that takes over whole stretches of savanna and desert. Ash drifts in an orange haze, and the ground is $(item)Cinder Ash$(), coarse dirt and red sand."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Look for winding $(thing)lava fissures$(), basalt spires, blackstone boulders and $(item)Smouldering Vents$() that burn anyone who stands on them. $(item)Emberbloom$() glows between the acacias."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "elemental_resonance:emberbloom",
+      "title": "Emberbloom",
+      "text": "A glowing flower that grows only here. It glows faintly, and makes a Suspicious Stew of fire resistance."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Kilnback Tortoises$() graze here: feed one coal and it sheds a $(item)Cinder Scale$().$(br2)$(thing)Slag Crawlers$() hunt at night and leave fire in their tracks."
+    }
+  ]
+}

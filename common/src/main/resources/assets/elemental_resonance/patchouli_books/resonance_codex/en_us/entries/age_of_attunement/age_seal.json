@@ -1,0 +1,12 @@
+{
+  "name": "The Seal of Attunement",
+  "icon": "minecraft:structure_void",
+  "category": "elemental_resonance:age_of_attunement",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)Sealed.$()$(br2)Forge the Seal of the first Age to read on."
+    }
+  ]
+}

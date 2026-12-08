@@ -35,7 +35,7 @@ public final class Instability {
 
     /** Current Instability of the chunk containing {@code pos}. */
     public static int get(ServerLevel level, BlockPos pos) {
-        Entry entry = chunks(level).get(ChunkPos.containing(pos).pack());
+        Entry entry = chunks(level).get(ChunkPos.asLong(pos));
         return entry == null ? 0 : Math.round(entry.current(level.getGameTime()));
     }
 
@@ -48,7 +48,7 @@ public final class Instability {
     public static int add(ServerLevel level, BlockPos pos, int amount, ElementSignature field) {
         long now = level.getGameTime();
         Long2ObjectMap<Entry> chunks = chunks(level);
-        long key = ChunkPos.containing(pos).pack();
+        long key = ChunkPos.asLong(pos);
         Entry entry = chunks.computeIfAbsent(key, k -> new Entry());
         float value = Math.max(0.0F, entry.current(now) + amount);
         if (value >= BACKLASH_THRESHOLD) {

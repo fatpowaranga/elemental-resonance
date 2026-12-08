@@ -8,7 +8,7 @@ import io.github.fatpowaranga.resonance.element.ElementSignature;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.FileToIdConverter;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -35,7 +35,7 @@ public final class SignatureMap<T> {
     private final FileToIdConverter files;
     private final Map<T, ElementSignature> cache = new ConcurrentHashMap<>();
 
-    private volatile Map<Identifier, ElementSignature> byId = Map.of();
+    private volatile Map<ResourceLocation, ElementSignature> byId = Map.of();
     private volatile Map<TagKey<T>, ElementSignature> byTag = Map.of();
 
     public SignatureMap(ResourceKey<? extends Registry<T>> registry) {
@@ -44,7 +44,7 @@ public final class SignatureMap<T> {
     }
 
     public static String directory(ResourceKey<? extends Registry<?>> registry) {
-        return ElementalResonance.MOD_ID + "/signatures/" + registry.identifier().getPath();
+        return ElementalResonance.MOD_ID + "/signatures/" + registry.location().getPath();
     }
 
     public ResourceKey<? extends Registry<T>> registry() {
@@ -59,7 +59,7 @@ public final class SignatureMap<T> {
     private ElementSignature compute(Holder<T> holder) {
         Optional<ResourceKey<T>> key = holder.unwrapKey();
         if (key.isPresent()) {
-            ElementSignature exact = byId.get(key.get().identifier());
+            ElementSignature exact = byId.get(key.get().location());
             if (exact != null) {
                 return exact;
             }
@@ -87,15 +87,15 @@ public final class SignatureMap<T> {
      * the server thread.
      */
     Runnable prepare(ResourceManager manager) {
-        Map<Identifier, ElementSignature> ids = new HashMap<>();
+        Map<ResourceLocation, ElementSignature> ids = new HashMap<>();
         Map<TagKey<T>, ElementSignature> tags = new LinkedHashMap<>();
 
-        for (Map.Entry<Identifier, List<Resource>> file : files.listMatchingResourceStacks(manager).entrySet()) {
+        for (Map.Entry<ResourceLocation, List<Resource>> file : files.listMatchingResourceStacks(manager).entrySet()) {
             Map<String, ElementSignature> layered = new LinkedHashMap<>();
             for (Resource resource : file.getValue()) {
                 try (Reader reader = resource.openAsReader()) {
                     JsonElement json = JsonParser.parseReader(reader);
-                    SignatureFile parsed = SignatureFile.CODEC.parse(JsonOps.INSTANCE, json).getOrThrow();
+                    SignatureFile parsed = SignatureFile.CODEC.parse(JsonOps.INSTANCE, json).getOrThrow(false, error -> { });
                     if (parsed.replace()) {
                         layered.clear();
                     }
@@ -112,20 +112,20 @@ public final class SignatureMap<T> {
         Map<TagKey<T>, ElementSignature> sortedTags = new LinkedHashMap<>();
         order.forEach(tag -> sortedTags.put(tag, tags.get(tag)));
 
-        Map<Identifier, ElementSignature> finalIds = Map.copyOf(ids);
+        Map<ResourceLocation, ElementSignature> finalIds = Map.copyOf(ids);
         return () -> {
             byId = finalIds;
             byTag = sortedTags;
             clearCache();
             ElementalResonance.LOG.info("Loaded {} element signatures for {} ({} by id, {} by tag)",
-                    finalIds.size() + sortedTags.size(), registry.identifier(), finalIds.size(), sortedTags.size());
+                    finalIds.size() + sortedTags.size(), registry.location(), finalIds.size(), sortedTags.size());
         };
     }
 
-    private void add(Identifier file, String target, ElementSignature signature,
-                     Map<Identifier, ElementSignature> ids, Map<TagKey<T>, ElementSignature> tags) {
+    private void add(ResourceLocation file, String target, ElementSignature signature,
+                     Map<ResourceLocation, ElementSignature> ids, Map<TagKey<T>, ElementSignature> tags) {
         boolean isTag = target.startsWith("#");
-        Identifier id = Identifier.tryParse(isTag ? target.substring(1) : target);
+        ResourceLocation id = ResourceLocation.tryParse(isTag ? target.substring(1) : target);
         if (id == null) {
             ElementalResonance.LOG.warn("Ignoring invalid {} '{}' in element signatures {}", isTag ? "tag" : "id", target, file);
             return;

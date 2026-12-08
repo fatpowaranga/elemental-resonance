@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Writes the Patchouli guide book (the Resonance Codex) and its lang keys. Run from the repository root:
+    python3 tools/book.py
+"""
+import json, os
+NS='elemental_resonance'
+L='common/src/main/resources/assets/elemental_resonance/lang/en_us.json'
+lang=json.load(open(L))
+lang={k:v for k,v in lang.items() if not k.startswith('codex.') and not k.startswith('item.elemental_resonance.resonance_codex')}
+lang.update({
+ "block.elemental_resonance.cinder_ash":"Cinder Ash",
+ "block.elemental_resonance.smouldering_vent":"Smouldering Vent",
+ "block.elemental_resonance.emberbloom":"Emberbloom",
+ "block.elemental_resonance.rimeglass":"Rimeglass",
+ "block.elemental_resonance.rimeglass_cluster":"Rimeglass Cluster",
+ "block.elemental_resonance.frostbell":"Frostbell",
+ "book.elemental_resonance.resonance_codex.name":"Resonance Codex",
+ "book.elemental_resonance.resonance_codex.landing":"Everything hums. Stone, water, fire and wind each carry an element, and the elements pull on one another.$(br2)This Codex is your field guide. Start with $(l:basics/the_wheel)the Wheel$() and a $(item)Tuning Fork$().",
+})
+json.dump(lang,open(L,'w'),indent=2,ensure_ascii=False); open(L,'a').write('\n')
+
+D=f'common/src/main/resources/data/{NS}/patchouli_books/resonance_codex/book.json'
+os.makedirs(os.path.dirname(D),exist_ok=True)
+json.dump({"name":f"book.{NS}.resonance_codex.name","landing_text":f"book.{NS}.resonance_codex.landing",
+  "version":1,"use_resource_pack":True,"model":f"{NS}:resonance_codex","book_texture":"patchouli:textures/gui/book_purple.png",
+  "show_progress":False,"i18n":True,"subtitle":"Age I"},open(D,'w'),indent=2)
+
+A=f'common/src/main/resources/assets/{NS}/patchouli_books/resonance_codex/en_us'
+def w(p,o):
+    p=f'{A}/{p}'; os.makedirs(os.path.dirname(p),exist_ok=True); json.dump(o,open(p,'w'),indent=2,ensure_ascii=False)
+w('categories/basics.json',{"name":"Listening to the World","description":"The Wheel of Elements, and how to hear it.","icon":f"{NS}:tuning_fork","sortnum":0})
+w('categories/age_of_attunement.json',{"name":"Age I: Attunement","description":"Resonite, the Attunement Bench and the first element lands.","icon":f"{NS}:ember_shard","sortnum":1})
+def t(s): return {"type":"patchouli:text","text":s}
+def sp(item,title,s): return {"type":"patchouli:spotlight","item":item,"title":title,"text":s}
+E={
+ 'basics/the_wheel':("The Wheel of Elements","minecraft:amethyst_shard",0,[
+   t("$(thing)Ember$(), $(thing)Terra$(), $(thing)Tide$(), $(thing)Frost$(), $(thing)Gale$() and $(thing)Volt$() sit on a wheel, in that order, and Volt comes round to Ember again."),
+   t("Neighbours $(2)harmonize$(): things work better and wear slower.$(br2)Opposites (Ember and Frost, Terra and Gale, Tide and Volt) $(4)clash$(): things run hotter, faster and less safely."),
+   t("Elements two steps apart ignore each other.$(br2)$(thing)Aether$(), found at the end of things, harmonizes with all.")]),
+ 'basics/tuning_fork':("The Tuning Fork",f"{NS}:tuning_fork",1,[
+   sp(f"{NS}:tuning_fork","The Tuning Fork","Strike a block with the Tuning Fork to hear its elements and the field around it. Strike the air to hear the land you stand on."),
+   t("It also reads the chunk's $(l:age_of_attunement/harmony_and_clash)Instability$().$(br2)A clash in the field is not a mistake. It is power that has not been contained yet."),
+   {"type":"patchouli:crafting","recipe":f"{NS}:tuning_fork"}]),
+ 'age_of_attunement/resonite':("Resonite",f"{NS}:raw_resonite",0,[
+   sp(f"{NS}:resonite_ore","Resonite Ore","Resonite ore hums in stone everywhere, and loudest in the deep. Mine it for $(item)Raw Resonite$()."),
+   t("Resonite remembers where it was mined. Mined in an element's land, it also gives a shard of that element: $(thing)Ember$() in the $(l:age_of_attunement/cinder_steppes)Cinder Steppes$() and the badlands, $(thing)Frost$() in the $(l:age_of_attunement/rimeglass_fields)Rimeglass Fields$() and the snow.")]),
+ 'age_of_attunement/attunement_bench':("The Attunement Bench",f"{NS}:attunement_bench",1,[
+   sp(f"{NS}:attunement_bench","The Attunement Bench","Use Raw Resonite on an Attunement Bench and it comes back as shards of whatever element rules the field around the bench."),
+   t("Put it beside lava for Ember, beside packed ice for Frost.$(br2)Use it with an empty hand to hear what it would make. Amethyst works too, at half the yield."),
+   {"type":"patchouli:crafting","recipe":f"{NS}:attunement_bench"}]),
+ 'age_of_attunement/harmony_and_clash':("Harmony and Clash","minecraft:tnt",2,[
+   t("A field of neighbouring elements is in $(2)harmony$(): the bench makes an extra shard and the land calms down."),
+   t("A field of opposites $(4)clashes$(): the bench makes an extra shard too, but $(thing)Instability$() builds in the chunk. Watch it with the Tuning Fork."),
+   t("At 100 Instability the chunk discharges. Ember clashes burn, Frost clashes freeze, and anyone close gets thrown.$(br2)Instability drains away on its own if you let it rest.")]),
+ 'age_of_attunement/shrines':("Element Shrines",f"{NS}:ember_shrine",3,[
+   sp(f"{NS}:ember_shrine","Shrine Cores","Small ruins in the element lands hold a shrine core. Offer it a shard of its element and its guardians rise."),
+   t("Defeat them all and everyone who fought nearby is $(thing)attuned$() to the element.$(br2)An attuned hand gets one more shard from every Attunement Bench of that element.")]),
+ 'age_of_attunement/cinder_steppes':("The Cinder Steppes",f"{NS}:cinder_ash",4,[
+   t("A wide, scorched land that takes over whole stretches of savanna and desert. Ash drifts in an orange haze, and the ground is $(item)Cinder Ash$(), coarse dirt and red sand."),
+   t("Look for winding $(thing)lava fissures$(), basalt spires, blackstone boulders and $(item)Smouldering Vents$() that burn anyone who stands on them. $(item)Emberbloom$() glows between the acacias."),
+   sp(f"{NS}:emberbloom","Emberbloom","A glowing flower that grows only here. It glows faintly, and makes a Suspicious Stew of fire resistance."),
+   t("$(thing)Kilnback Tortoises$() graze here: feed one coal and it sheds a $(item)Cinder Scale$().$(br2)$(thing)Slag Crawlers$() hunt at night and leave fire in their tracks.")]),
+ 'age_of_attunement/rimeglass_fields':("The Rimeglass Fields",f"{NS}:rimeglass",5,[
+   t("A pale, glittering country that takes over whole stretches of the snowy plains and ice spikes. Snow falls under a bright blue-white sky, and the ground is packed ice, blue ice and drifts of snow."),
+   t("Spires of packed ice rise everywhere, with a core of $(item)Rimeglass$(). $(item)Rimeglass Clusters$() grow on the ice and $(item)Frostbell$() flowers chime in the wind.$(br2)Mind the $(4)powder snow$() patches."),
+   sp(f"{NS}:rimeglass_cluster","Rimeglass Clusters","They glow faintly in the dark. Break one and it may give a Frost Shard; silk touch keeps the cluster whole."),
+   t("$(thing)Frostfleece$() wander in herds; shear them for $(item)Rimewool$().$(br2)$(thing)Rime Stalkers$() hunt here after dark and freeze the water you run across.")]),
+ 'age_of_attunement/age_seal':("The Seal of Attunement","minecraft:structure_void",9,[
+   t("$(o)Sealed.$()$(br2)Forge the Seal of the first Age to read on.")]),
+}
+for path,(name,icon,sort,pages) in E.items():
+    cat=path.split('/')[0]
+    w(f'entries/{path}.json',{"name":name,"icon":icon,"category":f"{NS}:{cat}","sortnum":sort,"pages":pages})
+print('done')

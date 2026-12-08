@@ -1,0 +1,25 @@
+{
+  "parent": "elemental_resonance:first_shard",
+  "criteria": {
+    "attuned": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "item": "elemental_resonance:frost_shrine"
+    },
+    "frame": "goal",
+    "title": {
+      "translate": "advancements.elemental_resonance.attunement.frost.title"
+    },
+    "description": {
+      "translate": "advancements.elemental_resonance.attunement.frost.description"
+    }
+  },
+  "requirements": [
+    [
+      "attuned"
+    ]
+  ]
+}

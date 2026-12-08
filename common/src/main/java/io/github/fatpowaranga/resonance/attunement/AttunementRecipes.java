@@ -4,7 +4,7 @@ import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
 import io.github.fatpowaranga.resonance.ElementalResonance;
 import net.minecraft.resources.FileToIdConverter;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
@@ -20,17 +20,17 @@ import java.util.Optional;
 /**
  * Loads the Attunement Bench recipes from server data.
  */
-public final class AttunementRecipes extends SimplePreparableReloadListener<Map<Identifier, AttunementRecipe>> {
+public final class AttunementRecipes extends SimplePreparableReloadListener<Map<ResourceLocation, AttunementRecipe>> {
     public static final AttunementRecipes INSTANCE = new AttunementRecipes();
     public static final String DIRECTORY = ElementalResonance.MOD_ID + "/attunement";
     private static final FileToIdConverter FILES = FileToIdConverter.json(DIRECTORY);
 
-    private volatile Map<Identifier, AttunementRecipe> recipes = Map.of();
+    private volatile Map<ResourceLocation, AttunementRecipe> recipes = Map.of();
 
     private AttunementRecipes() {
     }
 
-    public Map<Identifier, AttunementRecipe> recipes() {
+    public Map<ResourceLocation, AttunementRecipe> recipes() {
         return recipes;
     }
 
@@ -39,12 +39,12 @@ public final class AttunementRecipes extends SimplePreparableReloadListener<Map<
     }
 
     @Override
-    protected Map<Identifier, AttunementRecipe> prepare(ResourceManager manager, ProfilerFiller profiler) {
-        Map<Identifier, AttunementRecipe> loaded = new LinkedHashMap<>();
-        for (Map.Entry<Identifier, Resource> file : FILES.listMatchingResources(manager).entrySet()) {
+    protected Map<ResourceLocation, AttunementRecipe> prepare(ResourceManager manager, ProfilerFiller profiler) {
+        Map<ResourceLocation, AttunementRecipe> loaded = new LinkedHashMap<>();
+        for (Map.Entry<ResourceLocation, Resource> file : FILES.listMatchingResources(manager).entrySet()) {
             try (Reader reader = file.getValue().openAsReader()) {
                 loaded.put(FILES.fileToId(file.getKey()),
-                        AttunementRecipe.CODEC.parse(JsonOps.INSTANCE, JsonParser.parseReader(reader)).getOrThrow());
+                        AttunementRecipe.CODEC.parse(JsonOps.INSTANCE, JsonParser.parseReader(reader)).getOrThrow(false, error -> { }));
             } catch (Exception e) {
                 ElementalResonance.LOG.error("Couldn't read Attunement recipe {}", file.getKey(), e);
             }
@@ -53,7 +53,7 @@ public final class AttunementRecipes extends SimplePreparableReloadListener<Map<
     }
 
     @Override
-    protected void apply(Map<Identifier, AttunementRecipe> loaded, ResourceManager manager, ProfilerFiller profiler) {
+    protected void apply(Map<ResourceLocation, AttunementRecipe> loaded, ResourceManager manager, ProfilerFiller profiler) {
         recipes = Collections.unmodifiableMap(loaded);
         ElementalResonance.LOG.info("Loaded {} Attunement recipes", loaded.size());
     }

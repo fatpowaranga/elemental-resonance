@@ -3,13 +3,16 @@ package io.github.fatpowaranga.resonance.client;
 import io.github.fatpowaranga.resonance.ElementalResonance;
 import io.github.fatpowaranga.resonance.client.model.ResonantQuadrupedModel;
 import io.github.fatpowaranga.resonance.client.renderer.ResonantMobRenderer;
+import io.github.fatpowaranga.resonance.registry.ModBlocks;
 import io.github.fatpowaranga.resonance.registry.ModEntities;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.block.Block;
 
 import java.util.function.Supplier;
 
@@ -33,6 +36,17 @@ public final class ModClient {
         <T extends Entity> void register(EntityType<? extends T> type, EntityRendererProvider<T> provider);
     }
 
+    /** Sets how a block is drawn: {@code cutout} or {@code translucent}. */
+    public interface RenderLayerRegistrar {
+        void register(Block block, RenderType type);
+    }
+
+    /** Only Fabric needs this; Forge reads {@code render_type} from the block models. */
+    public static void registerRenderLayers(RenderLayerRegistrar registrar) {
+        ModBlocks.cutout().forEach(block -> registrar.register(block, RenderType.cutout()));
+        ModBlocks.translucent().forEach(block -> registrar.register(block, RenderType.translucent()));
+    }
+
     public static void registerLayers(LayerRegistrar registrar) {
         registrar.register(KILNBACK_TORTOISE, ResonantQuadrupedModel::tortoise);
         registrar.register(FROSTFLEECE, ResonantQuadrupedModel::frostfleece);
@@ -51,7 +65,7 @@ public final class ModClient {
         return new ModelLayerLocation(ElementalResonance.id(name), "main");
     }
 
-    private static Identifier texture(String name) {
+    private static ResourceLocation texture(String name) {
         return ElementalResonance.id("textures/entity/" + name + ".png");
     }
 }

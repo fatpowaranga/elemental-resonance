@@ -1,0 +1,26 @@
+{
+  "name": "The Rimeglass Fields",
+  "icon": "elemental_resonance:rimeglass",
+  "category": "elemental_resonance:age_of_attunement",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A pale, glittering country that takes over whole stretches of the snowy plains and ice spikes. Snow falls under a bright blue-white sky, and the ground is packed ice, blue ice and drifts of snow."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Spires of packed ice rise everywhere, with a core of $(item)Rimeglass$(). $(item)Rimeglass Clusters$() grow on the ice and $(item)Frostbell$() flowers chime in the wind.$(br2)Mind the $(4)powder snow$() patches."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "elemental_resonance:rimeglass_cluster",
+      "title": "Rimeglass Clusters",
+      "text": "They glow faintly in the dark. Break one and it may give a Frost Shard; silk touch keeps the cluster whole."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Frostfleece$() wander in herds; shear them for $(item)Rimewool$().$(br2)$(thing)Rime Stalkers$() hunt here after dark and freeze the water you run across."
+    }
+  ]
+}

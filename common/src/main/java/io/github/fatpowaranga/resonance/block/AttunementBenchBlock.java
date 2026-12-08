@@ -36,51 +36,51 @@ import java.util.Optional;
  * it would make right now.
  */
 public class AttunementBenchBlock extends Block {
-    private static final VoxelShape SHAPE = Block.column(16.0, 0.0, 12.0);
+    private static final VoxelShape SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 12.0, 16.0);
 
     public AttunementBenchBlock(Properties properties) {
         super(properties);
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    @SuppressWarnings("deprecation")
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE;
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
-                                          InteractionHand hand, BlockHitResult hit) {
+    @SuppressWarnings("deprecation")
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        ItemStack stack = player.getItemInHand(hand);
         Optional<AttunementRecipe> recipe = AttunementRecipes.INSTANCE.find(stack);
-        if (recipe.isEmpty()) {
-            return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (recipe.isEmpty() && !stack.isEmpty()) {
+            return InteractionResult.PASS;
         }
         if (!(level instanceof ServerLevel serverLevel) || !(player instanceof ServerPlayer serverPlayer)) {
             return InteractionResult.SUCCESS;
+        }
+        if (recipe.isEmpty()) {
+            // Empty hand: listen to the field and say what the bench would make.
+            BenchAttunement.Result preview = BenchAttunement.preview(serverLevel, pos, new AttunementRecipe("", 2), serverPlayer);
+            serverPlayer.displayClientMessage(preview.succeeded() ? describe(preview, false)
+                    : Component.translatable("block.elemental_resonance.attunement_bench.silent").withStyle(ChatFormatting.GRAY), true);
+            serverLevel.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.8F, 1.0F);
+            return InteractionResult.CONSUME;
         }
         BenchAttunement.Result result = BenchAttunement.attune(serverLevel, pos, recipe.get(), serverPlayer);
         if (!result.succeeded()) {
-            serverPlayer.sendOverlayMessage(Component.translatable("block.elemental_resonance.attunement_bench.silent")
-                    .withStyle(ChatFormatting.GRAY));
+            serverPlayer.displayClientMessage(Component.translatable("block.elemental_resonance.attunement_bench.silent")
+                    .withStyle(ChatFormatting.GRAY), true);
             serverLevel.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.BLOCKS, 0.8F, 0.5F);
             return InteractionResult.FAIL;
         }
-        stack.consume(1, player);
+        if (!player.getAbilities().instabuild) {
+            stack.shrink(1);
+        }
         Block.popResourceFromFace(serverLevel, pos, Direction.UP, result.output());
         effects(serverLevel, pos, result);
-        serverPlayer.sendOverlayMessage(describe(result, true));
-        return InteractionResult.SUCCESS_SERVER;
-    }
-
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!(level instanceof ServerLevel serverLevel) || !(player instanceof ServerPlayer serverPlayer)) {
-            return InteractionResult.SUCCESS;
-        }
-        BenchAttunement.Result preview = BenchAttunement.preview(serverLevel, pos, new AttunementRecipe("", 2), serverPlayer);
-        serverPlayer.sendOverlayMessage(preview.succeeded() ? describe(preview, false)
-                : Component.translatable("block.elemental_resonance.attunement_bench.silent").withStyle(ChatFormatting.GRAY));
-        serverLevel.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.8F, 1.0F);
-        return InteractionResult.SUCCESS_SERVER;
+        serverPlayer.displayClientMessage(describe(result, true), true);
+        return InteractionResult.CONSUME;
     }
 
     /** "Ember ×3 · harmony +1 · clash +1 · Instability 45" in the action bar. */
@@ -112,9 +112,9 @@ public class AttunementBenchBlock extends Block {
         double x = pos.getX() + 0.5;
         double y = pos.getY() + 1.0;
         double z = pos.getZ() + 0.5;
-        level.sendParticles(new DustParticleOptions(result.element().color(), 1.2F), x, y, z, 16, 0.3, 0.2, 0.3, 0.0);
+        level.sendParticles(result.element().dust(1.2F), x, y, z, 16, 0.3, 0.2, 0.3, 0.0);
         float pitch = result.clash() > 0 ? 0.6F : result.harmony() > 0 ? 1.6F : 1.1F;
-        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0F, pitch);
+        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0F, pitch);
         if (result.clash() > 0) {
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, y, z, 10, 0.4, 0.3, 0.4, 0.1);
             if (result.instability() >= Instability.WARNING_THRESHOLD) {

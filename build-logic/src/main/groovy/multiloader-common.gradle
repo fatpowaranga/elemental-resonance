@@ -13,6 +13,47 @@ java {
     withJavadocJar()
 }
 
+repositories {
+    mavenCentral()
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Sponge'
+                url = 'https://repo.spongepowered.org/repository/maven-public'
+            }
+        }
+        filter { includeGroupAndSubgroups('org.spongepowered') }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'BlameJared (Patchouli)'
+                url = 'https://maven.blamejared.com'
+            }
+        }
+        filter { includeGroup('vazkii.patchouli') }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Forge (TerraBlender)'
+                url = 'https://maven.minecraftforge.net'
+            }
+        }
+        filter { includeGroup('com.github.glitchfiend') }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    // Show every compile error at once; CI is the only place this builds.
+    options.compilerArgs.addAll(['-Xmaxerrs', '1000'])
+}
+
+tasks.withType(Javadoc).configureEach {
+    failOnError = false
+}
+
 tasks.withType(Jar).configureEach {
     from(rootProject.file('LICENSE')) {
         rename { "${it}_${mod_name}" }
@@ -47,8 +88,10 @@ processResources {
             'mod_id'                       : mod_id,
             'license'                      : license,
             'description'                  : project.description,
-            'neoforge_version'             : neoforge_version,
-            'neoforge_loader_version_range': neoforge_loader_version_range,
+            'forge_version'                : forge_version,
+            'forge_loader_version_range'   : forge_loader_version_range,
+            'patchouli_version'            : patchouli_version,
+            'terrablender_version'         : terrablender_version,
             'credits'                      : credits,
             'java_version'                 : java_version
     ]
@@ -57,7 +100,7 @@ processResources {
         key, value -> [(key): value instanceof String ? value.replace('\n', '\\\\n') : value]
     }
 
-    filesMatching(['META-INF/mods.toml', 'META-INF/neoforge.mods.toml']) {
+    filesMatching(['META-INF/mods.toml']) {
         expand expandProps
     }
 

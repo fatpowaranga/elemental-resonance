@@ -58,11 +58,11 @@ public class RimeStalker extends Monster {
     }
 
     @Override
-    public boolean doHurtTarget(ServerLevel level, Entity target) {
-        boolean hurt = super.doHurtTarget(level, target);
+    public boolean doHurtTarget(Entity target) {
+        boolean hurt = super.doHurtTarget(target);
         if (hurt && target instanceof LivingEntity living) {
             living.setTicksFrozen(Math.min(living.getTicksRequiredToFreeze() + 60, living.getTicksFrozen() + 80));
-            living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1), this);
+            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1), this);
         }
         return hurt;
     }

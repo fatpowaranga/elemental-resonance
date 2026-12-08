@@ -58,10 +58,10 @@ public final class Backlash {
         Vec3 center = Vec3.atCenterOf(pos);
 
         level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.BLOCKS, 1.6F, 0.6F);
-        level.playSound(null, pos, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 0.8F, 1.4F);
+        level.playSound(null, pos, SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 0.8F, 1.4F);
         level.sendParticles(ParticleTypes.EXPLOSION, center.x, center.y + 0.5, center.z, 1, 0.0, 0.0, 0.0, 0.0);
         for (Element element : clashing.isEmpty() ? Set.of(Element.AETHER) : clashing) {
-            level.sendParticles(new DustParticleOptions(element.color(), 1.6F), center.x, center.y + 0.8, center.z, 40,
+            level.sendParticles(element.dust(1.6F), center.x, center.y + 0.8, center.z, 40,
                     RADIUS / 2, 1.0, RADIUS / 2, 0.0);
         }
         if (ember) {
@@ -77,15 +77,17 @@ public final class Backlash {
                 continue;
             }
             float scale = (float) (1.0 - distance / (RADIUS + 1.0));
-            entity.hurtServer(level, level.damageSources().magic(), DAMAGE * scale + 1.0F);
+            entity.hurt(level.damageSources().magic(), DAMAGE * scale + 1.0F);
             Vec3 away = entity.position().subtract(center);
-            entity.push(away.normalize().scale(0.8 * scale + 0.2).add(0.0, 0.3 * scale, 0.0));
+            Vec3 push = away.normalize().scale(0.8 * scale + 0.2).add(0.0, 0.3 * scale, 0.0);
+            entity.push(push.x, push.y, push.z);
+            entity.hurtMarked = true;
             if (ember) {
-                entity.igniteForSeconds(4.0F);
+                entity.setSecondsOnFire(4);
             }
             if (frost) {
                 entity.setTicksFrozen(entity.getTicksRequiredToFreeze() + 100);
-                entity.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100, 2));
+                entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 2));
             }
         }
 

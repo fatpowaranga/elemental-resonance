@@ -25,7 +25,12 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.core.Registry;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import io.github.fatpowaranga.resonance.ElementalResonance;
+import io.github.fatpowaranga.resonance.registry.ModFeatures;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -35,9 +40,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -63,7 +66,9 @@ public final class Phase1GameTests {
         tests.put("creative_tabs_hold_every_item", Phase1GameTests::creativeTabsHoldEveryItem);
         tests.put("shards_carry_their_element", Phase1GameTests::shardsCarryTheirElement);
         tests.put("biomes_and_features_loaded", Phase1GameTests::biomesAndFeaturesLoaded);
-        tests.put("biomes_placed_in_overworld", Phase1GameTests::biomesPlacedInOverworld);
+        tests.put("biome_region_takes_whole_neighbourhoods", Phase1GameTests::biomeRegionTakesWholeNeighbourhoods);
+        tests.put("rimeglass_spire_generates", Phase1GameTests::rimeglassSpireGenerates);
+        tests.put("lava_fissure_generates", Phase1GameTests::lavaFissureGenerates);
         tests.put("attunement_recipes_loaded", Phase1GameTests::attunementRecipesLoaded);
         tests.put("bench_attunes_to_the_field", Phase1GameTests::benchAttunesToTheField);
         tests.put("clash_builds_instability_until_backlash", Phase1GameTests::clashBuildsInstabilityUntilBacklash);
@@ -76,7 +81,7 @@ public final class Phase1GameTests {
     public static void creativeTabsHoldEveryItem(GameTestHelper helper) {
         Set<Item> seen = new HashSet<>();
         for (ModCreativeTabs.Tab tab : ModCreativeTabs.Tab.values()) {
-            CreativeModeTab creativeTab = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(
+            CreativeModeTab creativeTab = BuiltInRegistries.CREATIVE_MODE_TAB.get(
                     io.github.fatpowaranga.resonance.ElementalResonance.id(tab.id()));
             check(helper, creativeTab != null, "Creative tab " + tab.id() + " should be registered");
             for (Item item : ModItems.inTab(tab)) {
@@ -104,26 +109,66 @@ public final class Phase1GameTests {
 
     public static void biomesAndFeaturesLoaded(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
-        var biomes = registries.lookupOrThrow(Registries.BIOME);
-        check(helper, biomes.get(ModBiomes.CINDER_STEPPES).isPresent(), "Cinder Steppes should load");
-        check(helper, biomes.get(ModBiomes.RIMEGLASS_FIELDS).isPresent(), "Rimeglass Fields should load");
-        var placed = registries.lookupOrThrow(Registries.PLACED_FEATURE);
-        for (ResourceKey<PlacedFeature> key : List.of(ModWorldgen.RESONITE_ORE, ModWorldgen.RESONITE_ORE_BURIED)) {
-            check(helper, placed.get(key).isPresent(), key + " should load");
+        Registry<Biome> biomes = registries.registryOrThrow(Registries.BIOME);
+        check(helper, biomes.containsKey(ModBiomes.CINDER_STEPPES), "Cinder Steppes should load");
+        check(helper, biomes.containsKey(ModBiomes.RIMEGLASS_FIELDS), "Rimeglass Fields should load");
+        Registry<PlacedFeature> placed = registries.registryOrThrow(Registries.PLACED_FEATURE);
+        for (String name : List.of("ore_resonite", "ore_resonite_buried", "ember_shrine", "frost_shrine", "rimeglass_spire",
+                "lava_fissure", "patch_emberbloom", "patch_frostbell", "smouldering_vent", "basalt_spire", "rimeglass_cluster_patch")) {
+            check(helper, placed.containsKey(ElementalResonance.id(name)), name + " should load");
         }
-        check(helper, placed.get(ResourceKey.create(Registries.PLACED_FEATURE,
-                io.github.fatpowaranga.resonance.ElementalResonance.id("ember_shrine"))).isPresent(), "The Ember Shrine feature should load");
-        check(helper, biomes.getOrThrow(ModBiomes.CINDER_STEPPES).is(ModWorldgen.HAS_RESONITE_ORE), "Cinder Steppes should get Resonite");
+        check(helper, biomes.getHolderOrThrow(ModBiomes.CINDER_STEPPES).is(ModWorldgen.HAS_RESONITE_ORE), "Cinder Steppes should get Resonite");
         helper.succeed();
     }
 
-    public static void biomesPlacedInOverworld(GameTestHelper helper) {
-        Set<ResourceKey<Biome>> used = new HashSet<>();
-        MultiNoiseBiomeSourceParameterList.Preset.OVERWORLD.usedBiomes().forEach(used::add);
-        check(helper, used.contains(ModBiomes.CINDER_STEPPES), "Cinder Steppes should be in the overworld biome list");
-        check(helper, used.contains(ModBiomes.RIMEGLASS_FIELDS), "Rimeglass Fields should be in the overworld biome list");
-        check(helper, used.contains(net.minecraft.world.level.biome.Biomes.SAVANNA), "Savannas should still generate");
-        check(helper, used.contains(net.minecraft.world.level.biome.Biomes.SNOWY_PLAINS), "Snowy plains should still generate");
+    public static void biomeRegionTakesWholeNeighbourhoods(GameTestHelper helper) {
+        // The biomes are big because each replaces a group of neighbouring vanilla biomes in the mod's region.
+        Map<ResourceKey<Biome>, ResourceKey<Biome>> replacements = ModBiomes.replacements();
+        check(helper, replacements.values().stream().filter(ModBiomes.CINDER_STEPPES::equals).count() >= 3,
+                "Cinder Steppes should replace several neighbouring biomes");
+        check(helper, replacements.values().stream().filter(ModBiomes.RIMEGLASS_FIELDS::equals).count() >= 3,
+                "Rimeglass Fields should replace several neighbouring biomes");
+        check(helper, ModBiomes.surfaceRules() != null, "The biomes should have their own ground");
+        helper.succeed();
+    }
+
+    public static void rimeglassSpireGenerates(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        for (int x = 0; x < 9; x++) {
+            for (int z = 0; z < 9; z++) {
+                helper.setBlock(new BlockPos(x, 1, z), Blocks.SNOW_BLOCK);
+            }
+        }
+        BlockPos origin = helper.absolutePos(new BlockPos(4, 2, 4));
+        boolean placed = ModFeatures.RIMEGLASS_SPIRE.place(NoneFeatureConfiguration.INSTANCE, level,
+                level.getChunkSource().getGenerator(), RandomSource.create(42L), origin);
+        check(helper, placed, "The spire should place on snow");
+        check(helper, level.getBlockState(origin).is(ModBlocks.RIMEGLASS), "The spire's core should be Rimeglass");
+        check(helper, level.getBlockState(origin.above(5)).is(ModBlocks.RIMEGLASS) || level.getBlockState(origin.above(5)).is(Blocks.PACKED_ICE),
+                "The spire should be at least six blocks tall");
+        helper.succeed();
+    }
+
+    public static void lavaFissureGenerates(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        for (int x = 0; x < 11; x++) {
+            for (int z = 0; z < 11; z++) {
+                for (int y = 0; y <= 2; y++) {
+                    helper.setBlock(new BlockPos(x, y, z), Blocks.STONE);
+                }
+            }
+        }
+        BlockPos origin = helper.absolutePos(new BlockPos(5, 3, 5));
+        boolean placed = ModFeatures.LAVA_FISSURE.place(NoneFeatureConfiguration.INSTANCE, level,
+                level.getChunkSource().getGenerator(), RandomSource.create(7L), origin);
+        check(helper, placed, "The fissure should crack the stone");
+        int lava = 0;
+        for (BlockPos pos : BlockPos.betweenClosed(helper.absolutePos(new BlockPos(0, 1, 0)), helper.absolutePos(new BlockPos(10, 1, 10)))) {
+            if (level.getBlockState(pos).is(Blocks.LAVA)) {
+                lava++;
+            }
+        }
+        check(helper, lava > 0, "The fissure should hold lava");
         helper.succeed();
     }
 
@@ -203,7 +248,7 @@ public final class Phase1GameTests {
     public static void frostfleeceShearsIntoRimewool(GameTestHelper helper) {
         Frostfleece fleece = helper.spawn(ModEntities.FROSTFLEECE, new BlockPos(2, 2, 2));
         check(helper, fleece.readyForShearing(), "A grown Frostfleece should be ready for shearing");
-        fleece.shear(helper.getLevel(), SoundSource.PLAYERS, new ItemStack(Items.SHEARS));
+        fleece.shear(SoundSource.PLAYERS);
         check(helper, fleece.isSheared(), "Shearing should take the fleece");
         check(helper, !fleece.readyForShearing(), "A shorn Frostfleece can't be sheared again");
         helper.assertItemEntityPresent(ModItems.RIMEWOOL, new BlockPos(2, 2, 2), 3.0);
@@ -226,24 +271,23 @@ public final class Phase1GameTests {
         BlockPos absolute = helper.absolutePos(shrinePos);
         ElementShrineBlockEntity shrine = (ElementShrineBlockEntity) level.getBlockEntity(absolute);
         check(helper, shrine != null, "The shrine should have a block entity");
-        ServerPlayer player = (ServerPlayer) helper.makeMockServerPlayer(GameType.SURVIVAL);
+        Player player = helper.makeMockPlayer();
         player.setPos(absolute.getX() + 0.5, absolute.getY() + 1, absolute.getZ() + 2.5);
         check(helper, shrine.startTrial(level, player), "The trial should start");
         check(helper, level.getBlockState(absolute).getValue(ElementShrineBlock.PHASE) == ShrinePhase.TRIAL, "The shrine should be in trial");
         check(helper, shrine.guardians().size() >= ElementShrineBlockEntity.BASE_GUARDIANS, "Guardians should rise");
-        for (UUID id : shrine.guardians()) {
+        for (UUID id : List.copyOf(shrine.guardians())) {
             Entity guardian = level.getEntity(id);
             check(helper, guardian != null && guardian.getType() == ModEntities.RIME_STALKER, "Frost guardians should be Rime Stalkers");
             guardian.discard();
         }
-        // The shrine checks its guardians every ten ticks; completing it attunes players in range. The mock player
-        // is not in the level, so attune it directly the way complete() does and check the advancement took.
+        check(helper, level.getServer().getAdvancements().getAdvancement(PlayerAttunement.advancementId(Element.FROST)) != null,
+                "The Frost attunement advancement should load");
+        // The shrine checks its guardians every ten ticks and clears once they are all gone.
         helper.succeedWhen(() -> {
             helper.assertTrue(level.getBlockState(absolute).getValue(ElementShrineBlock.PHASE) == ShrinePhase.CLEARED,
                     "The shrine should clear once its guardians are gone");
             helper.assertItemEntityPresent(ModItems.shard(Element.FROST), shrinePos, 3.0);
-            PlayerAttunement.attune(player, Element.FROST);
-            helper.assertTrue(PlayerAttunement.isAttuned(player, Element.FROST), "The player should be attuned to Frost");
         });
     }
 

@@ -15,10 +15,11 @@ import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.event.lifecycle.v1.CommonLifecycleEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
-import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.packs.PackType;
+import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.level.levelgen.GenerationStep;
 
 public class ElementalResonanceFabric implements ModInitializer {
@@ -26,25 +27,26 @@ public class ElementalResonanceFabric implements ModInitializer {
     public void onInitialize() {
         ElementalResonance.init();
 
-        // Same order as the vanilla registries, which is also the order NeoForge fires its register events in.
         ModBlocks.register(registrar(BuiltInRegistries.BLOCK));
         ModEntities.register(registrar(BuiltInRegistries.ENTITY_TYPE));
         ModItems.register(registrar(BuiltInRegistries.ITEM));
         ModBlockEntities.register(registrar(BuiltInRegistries.BLOCK_ENTITY_TYPE));
-        ModFeatures.register(registrar(BuiltInRegistries.FEATURE_TYPE));
+        ModFeatures.register(registrar(BuiltInRegistries.FEATURE));
         ModCreativeTabs.register(registrar(BuiltInRegistries.CREATIVE_MODE_TAB));
 
         ModEntities.registerAttributes(FabricDefaultAttributeRegistry::register);
-        ModEntities.registerSpawnPlacements(FabricSpawnPlacements::register);
+        // SpawnPlacements.register is private in vanilla; the mod's access widener opens it for Fabric.
+        ModEntities.registerSpawnPlacements(SpawnPlacements::register);
 
-        // Resonite in every overworld biome. NeoForge does the same with a biome modifier data file.
+        // Resonite in every overworld biome. Forge does the same with biome modifier data files.
         BiomeModifications.addFeature(BiomeSelectors.tag(ModWorldgen.HAS_RESONITE_ORE), GenerationStep.Decoration.UNDERGROUND_ORES,
                 ModWorldgen.RESONITE_ORE);
         BiomeModifications.addFeature(BiomeSelectors.tag(ModWorldgen.HAS_RESONITE_ORE), GenerationStep.Decoration.UNDERGROUND_ORES,
                 ModWorldgen.RESONITE_ORE_BURIED);
 
-        ResourceLoader serverData = ResourceLoader.get(PackType.SERVER_DATA);
-        ElementalResonance.serverReloadListeners().forEach(serverData::registerReloadListener);
+        ResourceManagerHelper serverData = ResourceManagerHelper.get(PackType.SERVER_DATA);
+        ElementalResonance.serverReloadListeners().forEach((id, listener) ->
+                serverData.registerReloadListener(new FabricReloadListener(id, listener)));
         CommonLifecycleEvents.TAGS_LOADED.register((registries, client) -> Signatures.clearCaches());
     }
 

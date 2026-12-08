@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "elemental_resonance:item/slag_crawler_spawn_egg"
-  }
+  "parent": "minecraft:item/template_spawn_egg"
 }

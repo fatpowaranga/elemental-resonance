@@ -195,6 +195,88 @@ def rimewool():
     save(img, 'block/rimewool.png')
 
 
+# ---------------------------------------------------------------- biome blocks
+
+def cinder_ash():
+    rng = random.Random(81)
+    img = Image.new('RGBA', (16, 16))
+    noise_fill(img, [(70, 66, 64), (84, 78, 74), (96, 90, 86), (60, 56, 56)], rng, weights=[3, 4, 2, 2])
+    for _ in range(5):
+        x, y = rng.randrange(16), rng.randrange(16)
+        img.putpixel((x, y), (*ELEMENTS['ember'][1 + rng.randrange(2)], 255))
+    save(img, 'block/cinder_ash.png')
+
+
+def smouldering_vent():
+    rng = random.Random(82)
+    pal = ELEMENTS['ember']
+    side = Image.new('RGBA', (16, 16))
+    noise_fill(side, [(40, 36, 38), (52, 46, 48), (30, 28, 30)], rng)
+    for x in range(16):
+        for y in range(16):
+            if (x * 3 + y * 5 + rng.randrange(3)) % 11 == 0:
+                side.putpixel((x, y), (*pal[1 + rng.randrange(2)], 255))
+    save(side, 'block/smouldering_vent.png')
+    top = Image.new('RGBA', (16, 16))
+    noise_fill(top, [(40, 36, 38), (52, 46, 48), (30, 28, 30)], rng)
+    for y in range(16):
+        for x in range(16):
+            d = math.hypot(x - 7.5, y - 7.5)
+            if d < 2.2:
+                top.putpixel((x, y), (*pal[4 if d < 1 else 3], 255))
+            elif d < 4.0:
+                top.putpixel((x, y), (*pal[2 if rng.random() < 0.7 else 1], 255))
+            elif d < 5.0 and rng.random() < 0.4:
+                top.putpixel((x, y), (*pal[1], 255))
+    save(top, 'block/smouldering_vent_top.png')
+
+
+def flower(name, stem, petals, centre, seed):
+    rng = random.Random(seed)
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    for y in range(8, 16):
+        img.putpixel((7 + (y % 3 == 0), y), (*stem, 255))
+    for x, y in ((6, 12), (5, 11), (9, 13), (10, 12)):
+        img.putpixel((x, y), (*stem, 255))
+    for y in range(2, 9):
+        for x in range(4, 12):
+            d = math.hypot(x - 7.5, (y - 5) * 1.2)
+            if d < 3.6 and rng.random() < 0.95:
+                img.putpixel((x, y), (*petals[min(len(petals) - 1, int(d))], 255))
+    img.putpixel((7, 5), (*centre, 255))
+    img.putpixel((8, 5), (*centre, 255))
+    save(img, f'block/{name}.png')
+
+
+def rimeglass():
+    rng = random.Random(83)
+    pal = ELEMENTS['frost']
+    img = Image.new('RGBA', (16, 16))
+    for y in range(16):
+        for x in range(16):
+            c = pal[2] if (x + y) % 7 else pal[3]
+            img.putpixel((x, y), (*c, 150 + rng.randrange(40)))
+    for i in range(16):
+        img.putpixel((i, 0), (*pal[4], 230))
+        img.putpixel((0, i), (*pal[4], 230))
+        img.putpixel((i, 15), (*pal[1], 230))
+        img.putpixel((15, i), (*pal[1], 230))
+    for i in range(3, 9):
+        img.putpixel((i, 12 - i), (*pal[4], 220))
+    save(img, 'block/rimeglass.png')
+
+
+def rimeglass_cluster():
+    pal = ELEMENTS['frost']
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    for cx, top, half in ((4, 6, 1), (8, 1, 2), (12, 7, 1)):
+        for y in range(top, 16):
+            for x in range(cx - half, cx + half + 1):
+                c = pal[4] if x == cx - half else pal[3] if x == cx else pal[2]
+                img.putpixel((x, y), (*c, 255))
+    save(img, 'block/rimeglass_cluster.png')
+
+
 def bench():
     rng = random.Random(7)
     top = Image.new('RGBA', (16, 16))
@@ -364,10 +446,14 @@ def main():
          radius=5.0, sparkle=ELEMENTS['ember'][4])
     scale_item()
     fang()
-    spawn_egg('kilnback_tortoise', (96, 62, 44), ELEMENTS['ember'][2], 51)
-    spawn_egg('frostfleece', (226, 242, 250), (120, 140, 156), 52)
-    spawn_egg('slag_crawler', (48, 36, 32), ELEMENTS['ember'][3], 53)
-    spawn_egg('rime_stalker', (186, 214, 228), (40, 120, 220), 54)
+    cinder_ash()
+    smouldering_vent()
+    flower('emberbloom', (70, 52, 30), [ELEMENTS['ember'][4], ELEMENTS['ember'][3], ELEMENTS['ember'][2], ELEMENTS['ember'][1]],
+           (255, 255, 220), 84)
+    flower('frostbell', (90, 130, 140), [ELEMENTS['frost'][4], ELEMENTS['frost'][3], ELEMENTS['frost'][2], ELEMENTS['frost'][1]],
+           (40, 120, 220), 85)
+    rimeglass()
+    rimeglass_cluster()
     ore('resonite_ore', STONE, 61)
     ore('deepslate_resonite_ore', DEEPSLATE, 62)
     rimewool()

@@ -1,0 +1,20 @@
+{
+  "name": "The Wheel of Elements",
+  "icon": "minecraft:amethyst_shard",
+  "category": "elemental_resonance:basics",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Ember$(), $(thing)Terra$(), $(thing)Tide$(), $(thing)Frost$(), $(thing)Gale$() and $(thing)Volt$() sit on a wheel, in that order, and Volt comes round to Ember again."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Neighbours $(2)harmonize$(): things work better and wear slower.$(br2)Opposites (Ember and Frost, Terra and Gale, Tide and Volt) $(4)clash$(): things run hotter, faster and less safely."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Elements two steps apart ignore each other.$(br2)$(thing)Aether$(), found at the end of things, harmonizes with all."
+    }
+  ]
+}

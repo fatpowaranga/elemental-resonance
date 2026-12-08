@@ -8,25 +8,27 @@ import io.github.fatpowaranga.resonance.registry.ModItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 
 import java.util.ArrayList;
@@ -63,7 +65,7 @@ public class ElementShrineBlockEntity extends BlockEntity {
         return element == Element.FROST ? ModEntities.RIME_STALKER : ModEntities.SLAG_CRAWLER;
     }
 
-    public boolean startTrial(ServerLevel level, ServerPlayer challenger) {
+    public boolean startTrial(ServerLevel level, Player challenger) {
         BlockPos pos = getBlockPos();
         int players = level.getEntitiesOfClass(ServerPlayer.class, new AABB(pos).inflate(TRIAL_RADIUS), p -> !p.isSpectator()).size();
         int count = BASE_GUARDIANS + Math.max(0, players - 1);
@@ -75,7 +77,7 @@ public class ElementShrineBlockEntity extends BlockEntity {
             int z = pos.getZ() + (int) Math.round(Math.sin(angle) * 4);
             int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
             BlockPos spawn = new BlockPos(x, Math.abs(y - pos.getY()) > 6 ? pos.getY() + 1 : y, z);
-            Mob guardian = type.spawn(level, spawn, EntitySpawnReason.EVENT);
+            Mob guardian = type.spawn(level, spawn, MobSpawnType.EVENT);
             if (guardian != null) {
                 guardian.setPersistenceRequired();
                 guardian.setTarget(challenger);
@@ -88,7 +90,7 @@ public class ElementShrineBlockEntity extends BlockEntity {
         }
         trialTicks = TRIAL_TICKS;
         setPhase(level, ShrinePhase.TRIAL);
-        level.playSound(null, pos, SoundEvents.TRIAL_SPAWNER_SPAWN_MOB, SoundSource.BLOCKS, 1.2F, 0.8F);
+        level.playSound(null, pos, SoundEvents.EVOKER_PREPARE_SUMMON, SoundSource.BLOCKS, 1.2F, 0.8F);
         tell(challenger, Component.translatable("block.elemental_resonance.shrine.trial_started",
                 element().displayName(), guardians.size()).withStyle(ChatFormatting.GOLD));
         setChanged();
@@ -127,8 +129,8 @@ public class ElementShrineBlockEntity extends BlockEntity {
         }
         Block.popResourceFromFace(level, pos, Direction.UP, new ItemStack(ModItems.shard(element), 4));
         Block.popResourceFromFace(level, pos, Direction.UP, new ItemStack(ModItems.RAW_RESONITE, 2));
-        level.playSound(null, pos, SoundEvents.TRIAL_SPAWNER_OPEN_SHUTTER, SoundSource.BLOCKS, 1.0F, 1.2F);
-        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.5F, 1.4F);
+        level.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0F, 1.2F);
+        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.5F, 1.4F);
         level.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 30, 0.5, 0.8, 0.5, 0.05);
         guardians.clear();
         setPhase(level, ShrinePhase.CLEARED);
@@ -144,7 +146,7 @@ public class ElementShrineBlockEntity extends BlockEntity {
             }
         }
         guardians.clear();
-        level.playSound(null, getBlockPos(), SoundEvents.TRIAL_SPAWNER_CLOSE_SHUTTER, SoundSource.BLOCKS, 1.0F, 0.8F);
+        level.playSound(null, getBlockPos(), SoundEvents.BEACON_DEACTIVATE, SoundSource.BLOCKS, 1.0F, 0.8F);
         setPhase(level, ShrinePhase.DORMANT);
     }
 
@@ -153,24 +155,30 @@ public class ElementShrineBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
-        super.saveAdditional(output);
-        output.store("guardians", UUIDUtil.CODEC.listOf(), List.copyOf(guardians));
-        output.putInt("trial_ticks", trialTicks);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        ListTag list = new ListTag();
+        for (UUID id : guardians) {
+            list.add(NbtUtils.createUUID(id));
+        }
+        tag.put("guardians", list);
+        tag.putInt("trial_ticks", trialTicks);
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
-        super.loadAdditional(input);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         guardians.clear();
-        input.read("guardians", UUIDUtil.CODEC.listOf()).ifPresent(guardians::addAll);
-        trialTicks = input.getIntOr("trial_ticks", 0);
+        for (Tag entry : tag.getList("guardians", Tag.TAG_INT_ARRAY)) {
+            guardians.add(NbtUtils.loadUUID(entry));
+        }
+        trialTicks = tag.getInt("trial_ticks");
     }
 
     /** Chat to a player, skipping players with no connection (fake players from other mods, game test players). */
-    private static void tell(ServerPlayer player, Component message) {
-        if (player.connection != null) {
-            player.sendSystemMessage(message);
+    private static void tell(Player player, Component message) {
+        if (player instanceof ServerPlayer serverPlayer && serverPlayer.connection != null) {
+            serverPlayer.sendSystemMessage(message);
         }
     }
 }

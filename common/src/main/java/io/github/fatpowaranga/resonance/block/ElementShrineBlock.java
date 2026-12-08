@@ -18,6 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -25,7 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * The heart of an Element Shrine. Offer it a shard of its element to begin the trial: guardians of that element rise
@@ -60,6 +61,12 @@ public class ElementShrineBlock extends BaseEntityBlock {
     }
 
     @Override
+    @SuppressWarnings("deprecation")
+    public RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
+
+    @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new ElementShrineBlockEntity(pos, state);
     }
@@ -70,45 +77,42 @@ public class ElementShrineBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
-                                          InteractionHand hand, BlockHitResult hit) {
-        if (stack.getItem() != ModItems.shard(element)) {
-            return InteractionResult.TRY_WITH_EMPTY_HAND;
-        }
+    @SuppressWarnings("deprecation")
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        ItemStack stack = player.getItemInHand(hand);
         if (!(level instanceof ServerLevel serverLevel) || !(player instanceof ServerPlayer serverPlayer)) {
             return InteractionResult.SUCCESS;
         }
-        if (!(level.getBlockEntity(pos) instanceof ElementShrineBlockEntity shrine)) {
-            return InteractionResult.PASS;
-        }
-        if (state.getValue(PHASE) == ShrinePhase.TRIAL) {
-            serverPlayer.sendOverlayMessage(Component.translatable("block.elemental_resonance.shrine.in_trial").withStyle(ChatFormatting.GOLD));
-            return InteractionResult.FAIL;
-        }
-        if (PlayerAttunement.isAttuned(serverPlayer, element)) {
-            serverPlayer.sendOverlayMessage(Component.translatable("block.elemental_resonance.shrine.already_attuned",
-                    element.displayName()).withStyle(ChatFormatting.GRAY));
-            return InteractionResult.FAIL;
-        }
-        if (shrine.startTrial(serverLevel, serverPlayer)) {
-            stack.consume(1, player);
-            return InteractionResult.SUCCESS_SERVER;
-        }
-        return InteractionResult.FAIL;
-    }
-
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (player instanceof ServerPlayer serverPlayer) {
+        if (stack.getItem() != ModItems.shard(element)) {
             String key = switch (state.getValue(PHASE)) {
                 case DORMANT -> "block.elemental_resonance.shrine.dormant";
                 case TRIAL -> "block.elemental_resonance.shrine.in_trial";
                 case CLEARED -> "block.elemental_resonance.shrine.cleared";
             };
-            serverPlayer.sendOverlayMessage(Component.translatable(key, element.displayName(),
-                    new ItemStack(ModItems.shard(element)).getHoverName()).withStyle(ChatFormatting.GRAY));
+            serverPlayer.displayClientMessage(Component.translatable(key, element.displayName(),
+                    new ItemStack(ModItems.shard(element)).getHoverName()).withStyle(ChatFormatting.GRAY), true);
+            return InteractionResult.CONSUME;
         }
-        return InteractionResult.SUCCESS;
+        if (!(level.getBlockEntity(pos) instanceof ElementShrineBlockEntity shrine)) {
+            return InteractionResult.PASS;
+        }
+        if (state.getValue(PHASE) == ShrinePhase.TRIAL) {
+            serverPlayer.displayClientMessage(Component.translatable("block.elemental_resonance.shrine.in_trial")
+                    .withStyle(ChatFormatting.GOLD), true);
+            return InteractionResult.FAIL;
+        }
+        if (PlayerAttunement.isAttuned(serverPlayer, element)) {
+            serverPlayer.displayClientMessage(Component.translatable("block.elemental_resonance.shrine.already_attuned",
+                    element.displayName()).withStyle(ChatFormatting.GRAY), true);
+            return InteractionResult.FAIL;
+        }
+        if (shrine.startTrial(serverLevel, serverPlayer)) {
+            if (!player.getAbilities().instabuild) {
+                stack.shrink(1);
+            }
+            return InteractionResult.CONSUME;
+        }
+        return InteractionResult.FAIL;
     }
 
     @Override
@@ -116,7 +120,7 @@ public class ElementShrineBlock extends BaseEntityBlock {
         int count = state.getValue(PHASE) == ShrinePhase.TRIAL ? 4 : 1;
         for (int i = 0; i < count; i++) {
             if (random.nextInt(3) == 0 || count > 1) {
-                level.addParticle(new DustParticleOptions(element.color(), 1.0F), pos.getX() + random.nextDouble(),
+                level.addParticle(element.dust(1.0F), pos.getX() + random.nextDouble(),
                         pos.getY() + 1.0 + random.nextDouble() * 0.6, pos.getZ() + random.nextDouble(), 0.0, 0.02, 0.0);
             }
         }

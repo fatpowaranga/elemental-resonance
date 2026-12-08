@@ -1,59 +1,62 @@
 # Elemental Resonance
 
-An elemental magic and tech mod for Minecraft, on **Fabric and NeoForge**, built around one idea: elements that sit
-next to each other on the wheel **harmonize**, opposites **clash**. Harmony is safe and efficient; clash is fast,
-powerful and unstable. Progress runs through six Ages that build on vanilla progression and can't be skipped.
+An elemental magic and tech mod for Minecraft **1.20.1**, on **Fabric and Forge**, built around one idea: elements
+that sit next to each other on the wheel **harmonize**, opposites **clash**. Harmony is safe and efficient; clash is
+fast, powerful and unstable. Progress runs through six Ages that build on vanilla progression and can't be skipped.
 
 > Status: **Phase 1 (Age I vertical slice)**. Resonite, two biomes, four creatures, the Attunement Bench, Element
 > Shrines and the first backlash are in. Everything else in the design is still to come.
 
-## Phase 0 contents
+## Requirements
 
-| Piece | Where |
+| | Fabric | Forge |
+| --- | --- | --- |
+| Minecraft | 1.20.1 | 1.20.1 |
+| Loader | Fabric Loader 0.16.14+ with Fabric API 0.92.10+1.20.1 | Forge 47.4.24+ |
+| [Patchouli](https://modrinth.com/mod/patchouli) | 1.20.1-84.1-FABRIC or later | 1.20.1-84.1-FORGE or later |
+| [TerraBlender](https://modrinth.com/mod/terrablender) | 1.20.1-3.0.1.11 or later | 1.20.1-3.0.1.11 or later |
+
+Patchouli draws the guide book (the **Resonance Codex**: craft a book with an amethyst shard). TerraBlender places
+the two biomes, so they mix cleanly with other biome mods.
+
+## Contents (Age I)
+
+| Piece | What it does |
 | --- | --- |
-| Element wheel (Ember, Terra, Tide, Frost, Gale, Volt, plus Aether) and harmony/clash rules | `common/.../element` |
-| Element signatures for blocks, items, entity types and biomes, loaded from data packs | `common/.../signature` |
-| Resonance field sampling (on demand for now; cached per chunk section in Phase 2) | `common/.../field` |
-| Tuning Fork: use on a block to read its signature and the field; use in the air to read the biome | `common/.../item` |
-| Resonance Codex skeleton: data-driven, Age-gated entries, listed in chat until the book screen lands | `common/.../codex` |
-| Data generation for signatures and Codex entries | `common/.../data`, run from NeoForge |
-| Game tests shared by both loaders, run in CI | `common/.../gametest` |
-
-## Versions
-
-| | |
-| --- | --- |
-| Minecraft | 26.3 (Mojang names) |
-| Java | 25 |
-| Fabric Loader / Fabric API | 0.20.1 / 0.169.0+26.3 |
-| NeoForge | 26.3.0.119 |
-| Loom / ModDevGradle / Gradle | 1.19.7 / 2.0.149 / 9.9.3 |
+| Element wheel (Ember, Terra, Tide, Frost, Gale, Volt, plus Aether) and harmony/clash rules | Data-driven element signatures for blocks, items, entity types and biomes |
+| Tuning Fork | Use on a block to read its signature and the field around it; use in the air to read the biome and the chunk's Instability |
+| Resonance Codex | Patchouli guide book with the wheel, the tools, Resonite, the bench, shrines and both biomes |
+| Resonite ore (stone and deepslate) | Drops Raw Resonite, plus a shard of the local element when mined in an element's land |
+| Elemental shards | One per primal element; the currency of attunement |
+| Cinder Steppes | Ember biome that takes over whole stretches of savanna and desert. Ash ground, lava fissures, basalt spires, blackstone boulders, Smouldering Vents, glowing Emberbloom, orange haze and falling ash |
+| Rimeglass Fields | Frost biome that takes over whole stretches of snowy plains, ice spikes and snowy taiga. Packed and blue ice ground, packed-ice spires with Rimeglass cores, Rimeglass clusters, frozen ponds, Frostbell flowers, powder snow traps and falling snow |
+| Kilnback Tortoise, Frostfleece | Passive. Feed the tortoise coal for a Cinder Scale; shear the Frostfleece for Rimewool |
+| Slag Crawler, Rime Stalker | Hostile. The crawler sets things alight; the stalker freezes you and the water around you |
+| Attunement Bench | Turns Raw Resonite into shards of whatever element dominates the blocks around it. Harmony adds a shard and calms the area; clash adds a shard but builds Instability. Use it empty-handed to preview |
+| Instability and the Resonant Discharge | Clash builds Instability in the chunk. At 100 it discharges: damage, knockback, and fire or frost depending on the clashing elements |
+| Element Shrine | Offer a matching shard to start a trial; beat the guardians to attune everyone nearby to that element |
+| Creative tabs | The mod has its own Tools, Materials and World tabs and adds nothing to vanilla tabs |
 
 ## Building
 
 ```sh
-./gradlew build                        # both jars; also runs the Fabric game tests
-./gradlew :neoforge:runGameTestServer  # NeoForge game tests
-./gradlew :neoforge:runData            # regenerate common/src/generated (commit the result)
-./gradlew :fabric:runClient            # or :neoforge:runClient
+./gradlew :fabric:build                 # Fabric jar; also runs the game tests on a headless server
+./gradlew :forge:build                  # Forge jar (reobfuscated)
+./gradlew :forge:runGameTestServer      # Forge game tests
+./gradlew :fabric:runClient             # or :forge:runClient
+python3 tools/data.py                   # rewrite the JSON assets and data
+python3 tools/book.py                   # rewrite the Patchouli book and its lang keys
+python3 tools/textures.py               # redraw the textures
 ```
 
-Jars land in `fabric/build/libs` and `neoforge/build/libs`.
+Jars land in `fabric/build/libs` and `forge/build/libs`. The build needs Java 17 (Gradle runs on Java 17 or 21).
 
-## Phase 1 contents (Age I vertical slice)
+## For pack authors: biomes
 
-| Piece | What it does |
-| --- | --- |
-| Resonite ore (stone and deepslate) | Drops Raw Resonite, plus a shard of the local element in element-heavy biomes |
-| Elemental shards | One per primal element; the currency of attunement |
-| Cinder Steppes | Hot, dry Ember biome where savannas would be: basalt outcrops, smouldering vents, Ember shrines |
-| Rimeglass Fields | Frost biome beside the snowy plains: ice spikes, Frostfleece herds, Frost shrines |
-| Kilnback Tortoise, Frostfleece | Passive. Feed the tortoise coal for a Cinder Scale; shear the Frostfleece for Rimewool |
-| Slag Crawler, Rime Stalker | Hostile. The crawler sets things alight; the stalker freezes you and the water around you |
-| Attunement Bench | Turns Raw Resonite into shards of whatever element dominates the blocks around it. Harmony adds a shard and calms the area; clash adds a shard but builds Instability. Use it empty-handed to preview |
-| Instability and the Resonant Discharge | Clash builds Instability in the chunk. At 100 it discharges: damage, knockback, and fire or frost depending on the clashing elements. The Tuning Fork shows the current level |
-| Element Shrine | Offer a matching shard to start a trial; beat the guardians to attune everyone nearby to that element |
-| Creative tabs | The mod has its own Tools, Materials and World tabs and adds nothing to vanilla tabs |
+The biomes live in a TerraBlender region of weight 6. Inside it, groups of neighbouring vanilla biomes are swapped
+out whole (savanna, savanna plateau, windswept savanna and desert for the Cinder Steppes; snowy plains, ice spikes
+and snowy taiga for the Rimeglass Fields), which is what makes them large. Their surface blocks come from a
+TerraBlender surface rule set, and they are tagged `#forge:is_hot`/`#c:hot`, `#forge:is_snowy`/`#c:snowy` and so on.
 
 ## For pack authors: attunement recipes and ore shards
 
@@ -63,8 +66,9 @@ The bench's inputs are data-driven, under `data/<namespace>/elemental_resonance/
 { "input": "minecraft:amethyst_shard", "yield": 1 }
 ```
 
-`input` is an item id or a `#tag`. Which shard Resonite ore drops is set by the biome tags
-`#elemental_resonance:attunes_resonite/<element>`, and the ore generates in `#elemental_resonance:has_resonite_ore`.
+`input` is an item id or a `#tag`. Which shard Resonite ore drops, and where, is set in its loot tables
+(`data/elemental_resonance/loot_tables/blocks/*resonite_ore.json`), and the ore generates in the biome tag
+`#elemental_resonance:has_resonite_ore`.
 
 ## For pack authors: element signatures
 
@@ -77,7 +81,7 @@ Signatures are plain JSON in any data pack, under
   "replace": false,
   "values": {
     "minecraft:magma_block": { "ember": 2, "terra": 1 },
-    "#c:ores/tin": { "terra": 1, "volt": 1 }
+    "#forge:ores/tin": { "terra": 1, "volt": 1 }
   }
 }
 ```
@@ -88,8 +92,8 @@ the strongest value of each element. Items without their own signature use their
 ## Layout
 
 Based on the [MultiLoader Template](https://github.com/jaredlll08/MultiLoader-Template): `common` holds all game
-logic and data and compiles against vanilla; `fabric` and `neoforge` are thin loader layers. Common code reaches the
-loader only through service interfaces in `common/.../platform`.
+logic and data and compiles against vanilla (Mojang names); `fabric` (Loom) and `forge` (ModDevGradle legacyforge)
+are thin loader layers. Common code reaches the loader only through service interfaces in `common/.../platform`.
 
 ## Licence
 
