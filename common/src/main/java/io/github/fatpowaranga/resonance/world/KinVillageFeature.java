@@ -185,6 +185,11 @@ public class KinVillageFeature extends Feature<WaystoneFeature.Config> {
         for (int i = 0; i <= steps; i++) {
             int x = from.getX() + Math.round((to.getX() - from.getX()) * (float) i / Math.max(1, steps));
             int z = from.getZ() + Math.round((to.getZ() - from.getZ()) * (float) i / Math.max(1, steps));
+            int px = x - from.getX();
+            int pz = z - from.getZ();
+            if (px * px + pz * pz <= 18) {
+                continue; // the plaza is already paved, and its board and brazier must stay
+            }
             BlockPos ground = ground(level, x, z, from.getY());
             if (ground != null && !level.getBlockState(ground.above()).isSolid()) {
                 level.setBlock(ground, path, Block.UPDATE_CLIENTS);
