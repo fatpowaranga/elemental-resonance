@@ -37,6 +37,7 @@ public class ElementalResonanceFabric implements ModInitializer {
         ModEntities.registerAttributes(FabricDefaultAttributeRegistry::register);
         // SpawnPlacements.register is private in vanilla; the mod's access widener opens it for Fabric.
         ModEntities.registerSpawnPlacements(SpawnPlacements::register);
+        FabricTerraBlender.addSurfaceRules();
 
         // Resonite in every overworld biome. Forge does the same with biome modifier data files.
         BiomeModifications.addFeature(BiomeSelectors.tag(ModWorldgen.HAS_RESONITE_ORE), GenerationStep.Decoration.UNDERGROUND_ORES,
