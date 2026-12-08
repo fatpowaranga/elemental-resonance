@@ -21,15 +21,16 @@ import java.util.Map;
  * Placement uses TerraBlender, which most 1.20.1 biome mods and modpacks already use, so our biomes share the world
  * with Biomes O' Plenty and friends instead of fighting them. The mod adds one overworld region (a copy of the vanilla
  * layout) in which whole groups of neighbouring vanilla biomes are replaced by ours. Replacing a group rather than one
- * slot is what makes the biomes big: the Cinder Steppes take over the savannas and the deserts beside them, the
- * Rimeglass Fields the snowy plains, ice spikes and snowy taiga.
+ * slot is what makes the biomes big: the Cinder Steppes take over the whole hot band (savannas, deserts and badlands),
+ * the Rimeglass Fields the whole frozen band and the taigas beside it. The region's weight is kept low, so finding one
+ * stays rare, but when you do it runs on for thousands of blocks.
  */
 public final class ModBiomes {
     public static final ResourceKey<Biome> CINDER_STEPPES = key("cinder_steppes");
     public static final ResourceKey<Biome> RIMEGLASS_FIELDS = key("rimeglass_fields");
 
     /** The region's weight; vanilla's region is 10. Pack makers can change it in TerraBlender's config. */
-    public static final int REGION_WEIGHT = 6;
+    public static final int REGION_WEIGHT = 4;
 
     private ModBiomes() {
     }
@@ -45,9 +46,15 @@ public final class ModBiomes {
         map.put(Biomes.SAVANNA_PLATEAU, CINDER_STEPPES);
         map.put(Biomes.WINDSWEPT_SAVANNA, CINDER_STEPPES);
         map.put(Biomes.DESERT, CINDER_STEPPES);
+        map.put(Biomes.BADLANDS, CINDER_STEPPES);
+        map.put(Biomes.ERODED_BADLANDS, CINDER_STEPPES);
+        map.put(Biomes.WOODED_BADLANDS, CINDER_STEPPES);
         map.put(Biomes.SNOWY_PLAINS, RIMEGLASS_FIELDS);
         map.put(Biomes.ICE_SPIKES, RIMEGLASS_FIELDS);
         map.put(Biomes.SNOWY_TAIGA, RIMEGLASS_FIELDS);
+        map.put(Biomes.TAIGA, RIMEGLASS_FIELDS);
+        map.put(Biomes.OLD_GROWTH_PINE_TAIGA, RIMEGLASS_FIELDS);
+        map.put(Biomes.OLD_GROWTH_SPRUCE_TAIGA, RIMEGLASS_FIELDS);
         return map;
     }
 

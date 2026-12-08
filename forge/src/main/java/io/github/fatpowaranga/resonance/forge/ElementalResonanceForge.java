@@ -46,6 +46,11 @@ public class ElementalResonanceForge {
         MinecraftForge.EVENT_BUS.addListener((AddReloadListenerEvent event) ->
                 ElementalResonance.serverReloadListeners().values().forEach(event::addListener));
         MinecraftForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> Signatures.clearCaches());
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ServerTickEvent event) -> {
+            if (event.phase == net.minecraftforge.event.TickEvent.Phase.END) {
+                io.github.fatpowaranga.resonance.world.BiomeArrival.tick(event.getServer());
+            }
+        });
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ElementalResonanceForgeClient.init(modBus);

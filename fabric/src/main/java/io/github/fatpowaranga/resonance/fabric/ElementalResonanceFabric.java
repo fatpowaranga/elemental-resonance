@@ -14,6 +14,8 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.event.lifecycle.v1.CommonLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import io.github.fatpowaranga.resonance.world.BiomeArrival;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.minecraft.core.Registry;
@@ -49,6 +51,7 @@ public class ElementalResonanceFabric implements ModInitializer {
         ElementalResonance.serverReloadListeners().forEach((id, listener) ->
                 serverData.registerReloadListener(new FabricReloadListener(id, listener)));
         CommonLifecycleEvents.TAGS_LOADED.register((registries, client) -> Signatures.clearCaches());
+        ServerTickEvents.END_SERVER_TICK.register(BiomeArrival::tick);
     }
 
     private static <T> Registrar<T> registrar(Registry<T> registry) {

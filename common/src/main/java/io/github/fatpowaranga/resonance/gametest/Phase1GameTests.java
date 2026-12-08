@@ -43,6 +43,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 import java.util.HashSet;
@@ -59,6 +60,9 @@ public final class Phase1GameTests {
     /** Bench tests run high above the test floor, so the floor's Terra doesn't drown the blocks they place. */
     private static final BlockPos BENCH = new BlockPos(2, 6, 2);
 
+    /** How far above the test grid the big landmark tests build, so they don't spill into neighbouring tests. */
+    private static final int HIGH_ABOVE = 64;
+
     private Phase1GameTests() {
     }
 
@@ -69,6 +73,8 @@ public final class Phase1GameTests {
         tests.put("biome_region_takes_whole_neighbourhoods", Phase1GameTests::biomeRegionTakesWholeNeighbourhoods);
         tests.put("rimeglass_spire_generates", Phase1GameTests::rimeglassSpireGenerates);
         tests.put("lava_fissure_generates", Phase1GameTests::lavaFissureGenerates);
+        tests.put("great_rimeglass_spire_generates", Phase1GameTests::greatRimeglassSpireGenerates);
+        tests.put("cinder_caldera_generates", Phase1GameTests::cinderCalderaGenerates);
         tests.put("attunement_recipes_loaded", Phase1GameTests::attunementRecipesLoaded);
         tests.put("bench_attunes_to_the_field", Phase1GameTests::benchAttunesToTheField);
         tests.put("clash_builds_instability_until_backlash", Phase1GameTests::clashBuildsInstabilityUntilBacklash);
@@ -114,7 +120,8 @@ public final class Phase1GameTests {
         check(helper, biomes.containsKey(ModBiomes.RIMEGLASS_FIELDS), "Rimeglass Fields should load");
         Registry<PlacedFeature> placed = registries.registryOrThrow(Registries.PLACED_FEATURE);
         for (String name : List.of("ore_resonite", "ore_resonite_buried", "ember_shrine", "frost_shrine", "rimeglass_spire",
-                "lava_fissure", "patch_emberbloom", "patch_frostbell", "smouldering_vent", "basalt_spire", "rimeglass_cluster_patch")) {
+                "lava_fissure", "patch_emberbloom", "patch_frostbell", "smouldering_vent", "basalt_spire", "rimeglass_cluster_patch",
+                "cinder_caldera", "great_rimeglass_spire")) {
             check(helper, placed.containsKey(ElementalResonance.id(name)), name + " should load");
         }
         check(helper, biomes.getHolderOrThrow(ModBiomes.CINDER_STEPPES).is(ModWorldgen.HAS_RESONITE_ORE), "Cinder Steppes should get Resonite");
@@ -169,6 +176,67 @@ public final class Phase1GameTests {
             }
         }
         check(helper, lava > 0, "The fissure should hold lava");
+        helper.succeed();
+    }
+
+    public static void greatRimeglassSpireGenerates(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        // High above the test grid: the ring of shards reaches past this test's own box.
+        BlockPos origin = helper.absolutePos(new BlockPos(8, 2, 8)).above(HIGH_ABOVE);
+        for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-16, -1, -16), origin.offset(16, -1, 16))) {
+            level.setBlock(pos, Blocks.SNOW_BLOCK.defaultBlockState(), 2);
+        }
+        boolean placed = ModFeatures.GREAT_RIMEGLASS_SPIRE.place(NoneFeatureConfiguration.INSTANCE, level,
+                level.getChunkSource().getGenerator(), RandomSource.create(42L), origin);
+        check(helper, placed, "The great spire should place on snow");
+        int tall = 0;
+        for (int y = 0; y < 60; y++) {
+            BlockPos column = origin.above(y);
+            boolean ice = false;
+            for (BlockPos pos : BlockPos.betweenClosed(column.offset(-6, 0, -6), column.offset(6, 0, 6))) {
+                BlockState state = level.getBlockState(pos);
+                if (state.is(ModBlocks.RIMEGLASS) || state.is(Blocks.PACKED_ICE) || state.is(Blocks.BLUE_ICE)) {
+                    ice = true;
+                    break;
+                }
+            }
+            if (ice) {
+                tall = y + 1;
+            }
+        }
+        check(helper, tall >= 26, "The great spire should be at least 26 blocks tall, was " + tall);
+        helper.succeed();
+    }
+
+    public static void cinderCalderaGenerates(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        // A slab of stone well beyond the caldera's rim.
+        // High above the test grid: the caldera is wider than this test's own box.
+        BlockPos center = helper.absolutePos(new BlockPos(8, 8, 8)).above(HIGH_ABOVE + 64);
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-16, -8, -16), center.offset(16, -1, 16))) {
+            level.setBlock(pos, Blocks.STONE.defaultBlockState(), 2);
+        }
+        boolean placed = ModFeatures.CINDER_CALDERA.place(NoneFeatureConfiguration.INSTANCE, level,
+                level.getChunkSource().getGenerator(), RandomSource.create(5L), center);
+        check(helper, placed, "The caldera should place on stone");
+        int lava = 0;
+        int magma = 0;
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-8, -8, -8), center.offset(8, 0, 8))) {
+            BlockState state = level.getBlockState(pos);
+            lava += state.is(Blocks.LAVA) ? 1 : 0;
+            magma += state.is(Blocks.MAGMA_BLOCK) ? 1 : 0;
+        }
+        check(helper, lava >= 9, "The caldera should hold a lava lake, found " + lava);
+        check(helper, magma >= 9, "The caldera floor should be magma, found " + magma);
+        check(helper, level.getBlockState(center.offset(0, -6, 0)).is(Blocks.LAVA) || level.getBlockState(center.offset(0, -5, 0)).is(Blocks.LAVA),
+                "The middle of the caldera should be lava");
+        // The rim stands above the old ground somewhere around the edge.
+        boolean rim = false;
+        for (int dx = -15; dx <= 15 && !rim; dx++) {
+            BlockState state = level.getBlockState(center.offset(dx, 0, 0));
+            rim = state.is(Blocks.BASALT) || state.is(Blocks.BLACKSTONE) || state.is(ModBlocks.CINDER_ASH);
+        }
+        check(helper, rim, "The caldera should have a raised rim");
         helper.succeed();
     }
 

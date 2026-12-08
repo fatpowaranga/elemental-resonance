@@ -6,11 +6,15 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "A wide, scorched land that takes over whole stretches of savanna and desert. Ash drifts in an orange haze, and the ground is $(item)Cinder Ash$(), coarse dirt and red sand."
+      "text": "A rare, vast, scorched land. Where it rises it takes the place of every savanna, desert and badland for thousands of blocks. Ash drifts in an orange haze, and the ground is $(item)Cinder Ash$(), coarse dirt and red sand."
     },
     {
       "type": "patchouli:text",
       "text": "Look for winding $(thing)lava fissures$(), basalt spires, blackstone boulders and $(item)Smouldering Vents$() that burn anyone who stands on them. $(item)Emberbloom$() glows between the acacias."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Somewhere in every steppe lies a $(thing)Cinder Caldera$(): a crater twenty blocks across, its basalt rim ringed with columns, its floor of magma and vents around a lake of lava. You will see the glow at night long before you reach it."
     },
     {
       "type": "patchouli:spotlight",

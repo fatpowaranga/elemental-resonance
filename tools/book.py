@@ -14,6 +14,12 @@ lang.update({
  "block.elemental_resonance.rimeglass":"Rimeglass",
  "block.elemental_resonance.rimeglass_cluster":"Rimeglass Cluster",
  "block.elemental_resonance.frostbell":"Frostbell",
+ "biome.elemental_resonance.cinder_steppes.arrival":"The air tastes of ash",
+ "biome.elemental_resonance.rimeglass_fields.arrival":"The ice is singing",
+ "advancements.elemental_resonance.discover.cinder_steppes.title":"Into the Ash",
+ "advancements.elemental_resonance.discover.cinder_steppes.description":"Find the Cinder Steppes",
+ "advancements.elemental_resonance.discover.rimeglass_fields.title":"Where the Ice Sings",
+ "advancements.elemental_resonance.discover.rimeglass_fields.description":"Find the Rimeglass Fields",
  "book.elemental_resonance.resonance_codex.name":"Resonance Codex",
  "book.elemental_resonance.resonance_codex.landing":"Everything hums. Stone, water, fire and wind each carry an element, and the elements pull on one another.$(br2)This Codex is your field guide. Start with $(l:basics/the_wheel)the Wheel$() and a $(item)Tuning Fork$().",
 })
@@ -56,13 +62,15 @@ E={
    sp(f"{NS}:ember_shrine","Shrine Cores","Small ruins in the element lands hold a shrine core. Offer it a shard of its element and its guardians rise."),
    t("Defeat them all and everyone who fought nearby is $(thing)attuned$() to the element.$(br2)An attuned hand gets one more shard from every Attunement Bench of that element.")]),
  'age_of_attunement/cinder_steppes':("The Cinder Steppes",f"{NS}:cinder_ash",4,[
-   t("A wide, scorched land that takes over whole stretches of savanna and desert. Ash drifts in an orange haze, and the ground is $(item)Cinder Ash$(), coarse dirt and red sand."),
+   t("A rare, vast, scorched land. Where it rises it takes the place of every savanna, desert and badland for thousands of blocks. Ash drifts in an orange haze, and the ground is $(item)Cinder Ash$(), coarse dirt and red sand."),
    t("Look for winding $(thing)lava fissures$(), basalt spires, blackstone boulders and $(item)Smouldering Vents$() that burn anyone who stands on them. $(item)Emberbloom$() glows between the acacias."),
+   t("Somewhere in every steppe lies a $(thing)Cinder Caldera$(): a crater twenty blocks across, its basalt rim ringed with columns, its floor of magma and vents around a lake of lava. You will see the glow at night long before you reach it."),
    sp(f"{NS}:emberbloom","Emberbloom","A glowing flower that grows only here. It glows faintly, and makes a Suspicious Stew of fire resistance."),
    t("$(thing)Kilnback Tortoises$() graze here: feed one coal and it sheds a $(item)Cinder Scale$().$(br2)$(thing)Slag Crawlers$() hunt at night and leave fire in their tracks.")]),
  'age_of_attunement/rimeglass_fields':("The Rimeglass Fields",f"{NS}:rimeglass",5,[
-   t("A pale, glittering country that takes over whole stretches of the snowy plains and ice spikes. Snow falls under a bright blue-white sky, and the ground is packed ice, blue ice and drifts of snow."),
+   t("A rare, vast, glittering country. Where it lies it takes the place of every snowy plain and taiga for thousands of blocks. Snow falls under a bright blue-white sky, and the ground is packed ice, blue ice and drifts of snow."),
    t("Spires of packed ice rise everywhere, with a core of $(item)Rimeglass$(). $(item)Rimeglass Clusters$() grow on the ice and $(item)Frostbell$() flowers chime in the wind.$(br2)Mind the $(4)powder snow$() patches."),
+   t("Above them all stands the odd $(thing)Great Spire$(): up to forty blocks of ice veined with blue, ringed by lesser shards and glowing with Rimeglass from inside."),
    sp(f"{NS}:rimeglass_cluster","Rimeglass Clusters","They glow faintly in the dark. Break one and it may give a Frost Shard; silk touch keeps the cluster whole."),
    t("$(thing)Frostfleece$() wander in herds; shear them for $(item)Rimewool$().$(br2)$(thing)Rime Stalkers$() hunt here after dark and freeze the water you run across.")]),
  'age_of_attunement/age_seal':("The Seal of Attunement","minecraft:structure_void",9,[

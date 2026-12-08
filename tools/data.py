@@ -221,6 +221,9 @@ for e in ['ember','frost']:
 # Cinder Steppes
 w(f'{CF}/lava_fissure.json',{"type":f"{NS}:lava_fissure","config":{}})
 placed('lava_fissure',f'{NS}:lava_fissure',[rarity(3),SQ,hm("WORLD_SURFACE_WG"),BIO])
+# The landmarks: rare, huge, and the reason to cross the biome.
+w(f'{CF}/cinder_caldera.json',{"type":f"{NS}:cinder_caldera","config":{}})
+placed('cinder_caldera',f'{NS}:cinder_caldera',[rarity(40),SQ,hm("WORLD_SURFACE_WG"),BIO])
 w(f'{CF}/basalt_spire.json',{"type":"minecraft:random_patch","config":{"tries":8,"xz_spread":2,"y_spread":1,"feature":{
     "feature":{"type":"minecraft:block_column","config":{"direction":"up","allowed_placement":{"type":"minecraft:matching_blocks","blocks":"minecraft:air"},
         "prioritize_tip":False,"layers":[
@@ -250,6 +253,8 @@ placed('cinder_trees','minecraft:acacia',[rarity(4),SQ,{"type":"minecraft:surfac
 # Rimeglass Fields
 w(f'{CF}/rimeglass_spire.json',{"type":f"{NS}:rimeglass_spire","config":{}})
 placed('rimeglass_spire',f'{NS}:rimeglass_spire',[rarity(3),SQ,hm("WORLD_SURFACE_WG"),BIO])
+w(f'{CF}/great_rimeglass_spire.json',{"type":f"{NS}:great_rimeglass_spire","config":{}})
+placed('great_rimeglass_spire',f'{NS}:great_rimeglass_spire',[rarity(40),SQ,hm("WORLD_SURFACE_WG"),BIO])
 w(f'{CF}/frozen_pond.json',{"type":"minecraft:lake","config":{"fluid":simple("minecraft:water",{"level":"0"}),"barrier":simple("minecraft:packed_ice")}})
 placed('frozen_pond',f'{NS}:frozen_pond',[rarity(6),SQ,hm("WORLD_SURFACE_WG"),BIO])
 w(f'{CF}/rimeglass_cluster_patch.json',{"type":"minecraft:random_patch","config":{"tries":16,"xz_spread":5,"y_spread":2,"feature":{
@@ -274,7 +279,7 @@ cs['effects']={"sky_color":0xD9926A,"fog_color":0xC98A6A,"water_color":0x3F76E4,
     "mood_sound":{"sound":"minecraft:ambient.cave","tick_delay":6000,"block_search_extent":8,"offset":2.0},
     "music":{"sound":"minecraft:music.overworld.desert","min_delay":12000,"max_delay":24000,"replace_current_music":False}}
 f=cs['features']
-f[2]=f[2]+[f'{NS}:lava_fissure',f'{NS}:basalt_spire',f'{NS}:blackstone_boulder']
+f[2]=f[2]+[f'{NS}:cinder_caldera',f'{NS}:lava_fissure',f'{NS}:basalt_spire',f'{NS}:blackstone_boulder']
 f[4]=f[4]+[f'{NS}:ember_shrine']
 f[9]=['minecraft:glow_lichen','minecraft:patch_grass_savanna',f'{NS}:cinder_trees','minecraft:patch_dead_bush_2',f'{NS}:patch_emberbloom','minecraft:brown_mushroom_normal','minecraft:red_mushroom_normal']
 f[10]=[f'{NS}:smouldering_vent']+f[10]
@@ -293,7 +298,7 @@ rf['effects']={"sky_color":0xB8DCFF,"fog_color":0xDDEFFF,"water_color":0x3D57D6,
     "music":{"sound":"minecraft:music.overworld.snowy_slopes","min_delay":12000,"max_delay":24000,"replace_current_music":False}}
 f=rf['features']
 f[1]=f[1]+[f'{NS}:frozen_pond']
-f[2]=f[2]+[f'{NS}:rimeglass_spire']
+f[2]=f[2]+[f'{NS}:great_rimeglass_spire',f'{NS}:rimeglass_spire']
 f[4]=f[4]+[f'{NS}:frost_shrine']
 f[9]=['minecraft:glow_lichen','minecraft:trees_snowy',f'{NS}:patch_frostbell',f'{NS}:rimeglass_cluster_patch','minecraft:patch_grass_badlands','minecraft:brown_mushroom_normal','minecraft:red_mushroom_normal']
 w(f'{D}/worldgen/biome/rimeglass_fields.json',rf)
@@ -314,6 +319,13 @@ for e in ['ember','frost']:
         "title":{"translate":f"advancements.elemental_resonance.attunement.{e}.title"},
         "description":{"translate":f"advancements.elemental_resonance.attunement.{e}.description"}},
       "requirements":[["attuned"]]})
+for biome,icon in [('cinder_steppes','cinder_ash'),('rimeglass_fields','rimeglass')]:
+    adv(f'discover/{biome}',{"parent":f"{NS}:root","criteria":{"entered":{"trigger":"minecraft:location","conditions":{"player":[
+        {"condition":"minecraft:entity_properties","entity":"this","predicate":{"location":{"biome":f"{NS}:{biome}"}}}]}}},
+      "display":{"icon":{"item":f"{NS}:{icon}"},"frame":"goal",
+        "title":{"translate":f"advancements.elemental_resonance.discover.{biome}.title"},
+        "description":{"translate":f"advancements.elemental_resonance.discover.{biome}.description"}},
+      "requirements":[["entered"]]})
 for e in ['terra','tide','gale','volt']:
     adv(f'attunement/{e}',{"criteria":{"attuned":{"trigger":"minecraft:impossible"}},"requirements":[["attuned"]]})
 print('ok')

@@ -28,8 +28,8 @@ the two biomes, so they mix cleanly with other biome mods.
 | Resonance Codex | Patchouli guide book with the wheel, the tools, Resonite, the bench, shrines and both biomes |
 | Resonite ore (stone and deepslate) | Drops Raw Resonite, plus a shard of the local element when mined in an element's land |
 | Elemental shards | One per primal element; the currency of attunement |
-| Cinder Steppes | Ember biome that takes over whole stretches of savanna and desert. Ash ground, lava fissures, basalt spires, blackstone boulders, Smouldering Vents, glowing Emberbloom, orange haze and falling ash |
-| Rimeglass Fields | Frost biome that takes over whole stretches of snowy plains, ice spikes and snowy taiga. Packed and blue ice ground, packed-ice spires with Rimeglass cores, Rimeglass clusters, frozen ponds, Frostbell flowers, powder snow traps and falling snow |
+| Cinder Steppes | Rare, vast Ember biome that takes the whole hot band (savanna, desert, badlands). Its landmark is the Cinder Caldera, a lava-lake crater 20+ blocks across. Ash ground, lava fissures, basalt spires, blackstone boulders, Smouldering Vents, glowing Emberbloom, orange haze and falling ash |
+| Rimeglass Fields | Rare, vast Frost biome that takes the whole frozen band and the taigas. Its landmark is the Great Spire, up to 44 blocks of veined ice. Packed and blue ice ground, packed-ice spires with Rimeglass cores, Rimeglass clusters, frozen ponds, Frostbell flowers, powder snow traps and falling snow |
 | Kilnback Tortoise, Frostfleece | Passive. Feed the tortoise coal for a Cinder Scale; shear the Frostfleece for Rimewool |
 | Slag Crawler, Rime Stalker | Hostile. The crawler sets things alight; the stalker freezes you and the water around you |
 | Attunement Bench | Turns Raw Resonite into shards of whatever element dominates the blocks around it. Harmony adds a shard and calms the area; clash adds a shard but builds Instability. Use it empty-handed to preview |
@@ -53,9 +53,9 @@ Jars land in `fabric/build/libs` and `forge/build/libs`. The build needs Java 17
 
 ## For pack authors: biomes
 
-The biomes live in a TerraBlender region of weight 6. Inside it, groups of neighbouring vanilla biomes are swapped
-out whole (savanna, savanna plateau, windswept savanna and desert for the Cinder Steppes; snowy plains, ice spikes
-and snowy taiga for the Rimeglass Fields), which is what makes them large. Their surface blocks come from a
+The biomes live in a TerraBlender region of weight 4, so they stay rare. Inside it, groups of neighbouring vanilla biomes are swapped
+out whole (savannas, desert and badlands for the Cinder Steppes; snowy plains, ice spikes and all the taigas for
+the Rimeglass Fields), which is what makes them large. Their surface blocks come from a
 TerraBlender surface rule set, and they are tagged `#forge:is_hot`/`#c:hot`, `#forge:is_snowy`/`#c:snowy` and so on.
 
 ## For pack authors: attunement recipes and ore shards

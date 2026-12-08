@@ -71,5 +71,11 @@
   "block.elemental_resonance.rimeglass_cluster": "Rimeglass Cluster",
   "block.elemental_resonance.frostbell": "Frostbell",
   "book.elemental_resonance.resonance_codex.name": "Resonance Codex",
-  "book.elemental_resonance.resonance_codex.landing": "Everything hums. Stone, water, fire and wind each carry an element, and the elements pull on one another.$(br2)This Codex is your field guide. Start with $(l:basics/the_wheel)the Wheel$() and a $(item)Tuning Fork$()."
+  "book.elemental_resonance.resonance_codex.landing": "Everything hums. Stone, water, fire and wind each carry an element, and the elements pull on one another.$(br2)This Codex is your field guide. Start with $(l:basics/the_wheel)the Wheel$() and a $(item)Tuning Fork$().",
+  "biome.elemental_resonance.cinder_steppes.arrival": "The air tastes of ash",
+  "biome.elemental_resonance.rimeglass_fields.arrival": "The ice is singing",
+  "advancements.elemental_resonance.discover.cinder_steppes.title": "Into the Ash",
+  "advancements.elemental_resonance.discover.cinder_steppes.description": "Find the Cinder Steppes",
+  "advancements.elemental_resonance.discover.rimeglass_fields.title": "Where the Ice Sings",
+  "advancements.elemental_resonance.discover.rimeglass_fields.description": "Find the Rimeglass Fields"
 }

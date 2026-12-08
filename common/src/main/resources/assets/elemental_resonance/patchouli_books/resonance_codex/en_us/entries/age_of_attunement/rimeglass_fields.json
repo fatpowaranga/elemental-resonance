@@ -6,11 +6,15 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "A pale, glittering country that takes over whole stretches of the snowy plains and ice spikes. Snow falls under a bright blue-white sky, and the ground is packed ice, blue ice and drifts of snow."
+      "text": "A rare, vast, glittering country. Where it lies it takes the place of every snowy plain and taiga for thousands of blocks. Snow falls under a bright blue-white sky, and the ground is packed ice, blue ice and drifts of snow."
     },
     {
       "type": "patchouli:text",
       "text": "Spires of packed ice rise everywhere, with a core of $(item)Rimeglass$(). $(item)Rimeglass Clusters$() grow on the ice and $(item)Frostbell$() flowers chime in the wind.$(br2)Mind the $(4)powder snow$() patches."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Above them all stands the odd $(thing)Great Spire$(): up to forty blocks of ice veined with blue, ringed by lesser shards and glowing with Rimeglass from inside."
     },
     {
       "type": "patchouli:spotlight",

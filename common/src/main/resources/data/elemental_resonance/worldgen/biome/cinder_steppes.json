@@ -45,6 +45,7 @@
     ],
     [
       "minecraft:amethyst_geode",
+      "elemental_resonance:cinder_caldera",
       "elemental_resonance:lava_fissure",
       "elemental_resonance:basalt_spire",
       "elemental_resonance:blackstone_boulder"
