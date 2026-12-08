@@ -36,7 +36,8 @@ public final class ElementalResonance {
     public static Map<ResourceLocation, PreparableReloadListener> serverReloadListeners() {
         return Map.of(
                 id("signatures"), SignatureReloadListener.INSTANCE,
-                id("attunement_recipes"), AttunementRecipes.INSTANCE
+                id("attunement_recipes"), AttunementRecipes.INSTANCE,
+                id("kin_trades"), io.github.fatpowaranga.resonance.village.KinTrades.INSTANCE
         );
     }
 }

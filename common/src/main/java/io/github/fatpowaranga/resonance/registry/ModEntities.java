@@ -1,5 +1,8 @@
 package io.github.fatpowaranga.resonance.registry;
 
+import io.github.fatpowaranga.resonance.entity.ElementKin;
+import io.github.fatpowaranga.resonance.element.Element;
+
 import io.github.fatpowaranga.resonance.ElementalResonance;
 import io.github.fatpowaranga.resonance.entity.Frostfleece;
 import io.github.fatpowaranga.resonance.entity.KilnbackTortoise;
@@ -29,6 +32,8 @@ public final class ModEntities {
     public static EntityType<Frostfleece> FROSTFLEECE;
     public static EntityType<SlagCrawler> SLAG_CRAWLER;
     public static EntityType<RimeStalker> RIME_STALKER;
+    public static EntityType<ElementKin> EMBERKIN;
+    public static EntityType<ElementKin> RIMEKIN;
 
     private ModEntities() {
     }
@@ -44,6 +49,10 @@ public final class ModEntities {
         RIME_STALKER = create(registrar, "rime_stalker",
                 EntityType.Builder.of(RimeStalker::new, MobCategory.MONSTER).sized(0.8F, 1.2F).immuneTo(Blocks.POWDER_SNOW)
                         .clientTrackingRange(8));
+        EMBERKIN = create(registrar, "emberkin", EntityType.Builder.<ElementKin>of((type, level) -> new ElementKin(type, level, Element.EMBER),
+                MobCategory.MISC).sized(0.6F, 1.95F).fireImmune().clientTrackingRange(10));
+        RIMEKIN = create(registrar, "rimekin", EntityType.Builder.<ElementKin>of((type, level) -> new ElementKin(type, level, Element.FROST),
+                MobCategory.MISC).sized(0.6F, 1.95F).immuneTo(Blocks.POWDER_SNOW).clientTrackingRange(10));
     }
 
     /** Default attributes, which each loader registers through its own API. */
@@ -52,6 +61,8 @@ public final class ModEntities {
         consumer.accept(FROSTFLEECE, Frostfleece.createAttributes().build());
         consumer.accept(SLAG_CRAWLER, SlagCrawler.createAttributes().build());
         consumer.accept(RIME_STALKER, RimeStalker.createAttributes().build());
+        consumer.accept(EMBERKIN, ElementKin.createAttributes().build());
+        consumer.accept(RIMEKIN, ElementKin.createAttributes().build());
     }
 
     /** Where each creature may spawn naturally. */

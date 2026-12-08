@@ -44,6 +44,7 @@ public final class ResonanceGameTests {
         TESTS.put("codex_book_available", ResonanceGameTests::codexBookAvailable);
         Phase1GameTests.register(TESTS);
         DungeonGameTests.register(TESTS);
+        VillageGameTests.register(TESTS);
     }
 
     private ResonanceGameTests() {

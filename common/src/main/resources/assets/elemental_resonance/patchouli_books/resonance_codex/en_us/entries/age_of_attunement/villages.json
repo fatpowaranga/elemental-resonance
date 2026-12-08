@@ -1,0 +1,28 @@
+{
+  "name": "Emberkin and Rimekin",
+  "icon": "minecraft:bell",
+  "category": "elemental_resonance:age_of_attunement",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "People live in the element lands: the $(thing)Emberkin$() of the Cinder Steppes in domed huts of blackstone, the $(thing)Rimekin$() of the Rimeglass Fields in ice-walled huts under snow roofs. Each village gathers round a $(item)Bounty Board$()."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "They don't take emeralds. They take $(thing)offerings$(): shards, Raw Resonite and the goods of their land. What they ask depends on you. $(2)Attuned to their element$(), you are kindred and pay least. $(2)Attuned to a neighbour$(), you pay a little less."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(4)Attuned to their opposite$(), and not to their own element, they won't deal with you at all at first. Once they know you, they will, at a price."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The $(item)Bounty Board$() is how they come to know you. Use it to take a bounty and use it again holding what it asks for. Each bounty earns $(thing)Kinship$() and a reward."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Kinship has four tiers: $(thing)Stranger$(), $(thing)Known$() (10), $(thing)Trusted$() (30) and $(thing)Kin$() (60). Each tier opens up rarer wares (blaze rods and spyglasses, then Heartstones and diamonds, and at the top a Lodestar of their own) and takes a little more off every price."
+    }
+  ]
+}

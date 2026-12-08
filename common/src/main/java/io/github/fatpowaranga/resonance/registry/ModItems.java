@@ -57,6 +57,10 @@ public final class ModItems {
     public static Item FROSTFLEECE_SPAWN_EGG;
     public static Item SLAG_CRAWLER_SPAWN_EGG;
     public static Item RIME_STALKER_SPAWN_EGG;
+    public static Item EMBERKIN_SPAWN_EGG;
+    public static Item RIMEKIN_SPAWN_EGG;
+    public static Item EMBER_BOUNTY_BOARD;
+    public static Item FROST_BOUNTY_BOARD;
 
     private static final Map<ModCreativeTabs.Tab, List<Item>> BY_TAB = new EnumMap<>(ModCreativeTabs.Tab.class);
     private static final List<Item> ALL = new ArrayList<>();
@@ -107,6 +111,10 @@ public final class ModItems {
         FROSTFLEECE_SPAWN_EGG = spawnEgg(registrar, "frostfleece_spawn_egg", () -> ModEntities.FROSTFLEECE, 0xE8F6FF, 0x7FC8E8);
         SLAG_CRAWLER_SPAWN_EGG = spawnEgg(registrar, "slag_crawler_spawn_egg", () -> ModEntities.SLAG_CRAWLER, 0x2B2B2B, 0xFF8C1A);
         RIME_STALKER_SPAWN_EGG = spawnEgg(registrar, "rime_stalker_spawn_egg", () -> ModEntities.RIME_STALKER, 0x9FE3FF, 0x2E5C7A);
+        EMBERKIN_SPAWN_EGG = spawnEgg(registrar, "emberkin_spawn_egg", () -> ModEntities.EMBERKIN, 0x5A2E1E, 0xFFB050);
+        RIMEKIN_SPAWN_EGG = spawnEgg(registrar, "rimekin_spawn_egg", () -> ModEntities.RIMEKIN, 0xDDEEF6, 0x3D7FA8);
+        EMBER_BOUNTY_BOARD = block(registrar, ModCreativeTabs.Tab.WORLD, ModBlocks.EMBER_BOUNTY_BOARD, new Item.Properties());
+        FROST_BOUNTY_BOARD = block(registrar, ModCreativeTabs.Tab.WORLD, ModBlocks.FROST_BOUNTY_BOARD, new Item.Properties());
     }
 
     public static Item shard(Element element) {

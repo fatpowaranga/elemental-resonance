@@ -334,6 +334,61 @@ def lodestar(element, frames=32):
         save(img, f'item/{element}_lodestar_{i:02d}.png')
 
 
+# ---------------------------------------------------------------- villagers and bounty boards
+
+def entity_kin(name, skin, robe, trim, eye, hair, seed):
+    """Villager-shaped people (vanilla's villager box layout), in their land's colours."""
+    rng = random.Random(seed)
+    img = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+
+    def face(img, x0, y0, fw, fh, rng):
+        flat(skin)(img, x0, y0, fw, fh, rng)
+        for x in range(x0, x0 + fw):
+            for y in range(y0, y0 + 2):
+                img.putpixel((x, y), (*rng.choice(hair), 255))
+        for ex in (x0 + 1, x0 + fw - 2):
+            img.putpixel((ex, y0 + 4), (*eye, 255))
+            img.putpixel((ex + (1 if ex < x0 + 4 else -1), y0 + 4), (240, 240, 240, 255))
+
+    def robe_face(img, x0, y0, fw, fh, rng):
+        flat(robe)(img, x0, y0, fw, fh, rng)
+        for x in range(x0, x0 + fw):
+            img.putpixel((x, y0 + fh - 1), (*trim, 255))
+        mid = x0 + fw // 2
+        for y in range(y0, y0 + fh):
+            if (y - y0) % 3 == 0:
+                img.putpixel((mid, y), (*trim, 255))
+
+    paint_box(img, 0, 0, 8, 10, 8, {'*': flat(skin), 'top': flat(hair), 'front': face}, rng)
+    paint_box(img, 24, 0, 2, 4, 2, {'*': flat(skin, 0.9)}, rng)
+    paint_box(img, 16, 20, 8, 12, 6, {'*': flat(robe), 'front': robe_face}, rng)
+    paint_box(img, 0, 38, 8, 20, 6, {'*': robe_face}, rng)
+    paint_box(img, 44, 22, 4, 8, 4, {'*': flat(robe, 0.9)}, rng)
+    paint_box(img, 40, 38, 8, 4, 4, {'*': flat(robe, 0.85), 'front': flat([trim])}, rng)
+    paint_box(img, 0, 22, 4, 12, 4, {'*': flat(robe, 0.75)}, rng)
+    save(img, f'entity/{name}.png')
+
+
+def bounty_board(element, wood, paper_tint, seed):
+    rng = random.Random(seed)
+    pal = ELEMENTS[element]
+    img = Image.new('RGBA', (16, 16))
+    noise_fill(img, wood, rng)
+    for x in range(16):
+        img.putpixel((x, 0), (*shade(wood[0], 0.7), 255))
+        img.putpixel((x, 15), (*shade(wood[0], 0.7), 255))
+    # Pinned notices.
+    for (x0, y0, w, h) in ((2, 2, 5, 6), (9, 3, 5, 5), (4, 9, 6, 5)):
+        for y in range(y0, y0 + h):
+            for x in range(x0, x0 + w):
+                c = mix(paper_tint, (255, 255, 255), 0.5 if (y - y0) % 2 else 0.2)
+                if (y - y0) % 2 == 1 and x0 < x < x0 + w - 1 and rng.random() < 0.7:
+                    c = (70, 60, 50)
+                img.putpixel((x, y), (*c, 255))
+        img.putpixel((x0 + w // 2, y0), (*pal[2], 255))
+    save(img, f'block/{element}_bounty_board.png')
+
+
 def bench():
     rng = random.Random(7)
     top = Image.new('RGBA', (16, 16))
@@ -507,6 +562,12 @@ def main():
     heartstone('frost', 92)
     lodestar('ember')
     lodestar('frost')
+    entity_kin('emberkin', [(120, 74, 52), (132, 82, 58), (110, 68, 48)], [(110, 32, 18), (124, 38, 20), (98, 28, 16)],
+               ELEMENTS['ember'][3], ELEMENTS['ember'][2], [(30, 24, 22), (40, 30, 26)], 111)
+    entity_kin('rimekin', [(214, 196, 184), (224, 206, 194), (204, 186, 176)], [(214, 232, 242), (226, 240, 248), (200, 222, 236)],
+               ELEMENTS['frost'][1], (40, 120, 220), [(240, 248, 255), (220, 232, 242)], 112)
+    bounty_board('ember', [(54, 40, 34), (62, 46, 38), (48, 36, 30)], (230, 200, 160), 113)
+    bounty_board('frost', [(110, 84, 58), (120, 92, 64), (100, 78, 54)], (220, 236, 246), 114)
     cinder_ash()
     smouldering_vent()
     flower('emberbloom', (70, 52, 30), [ELEMENTS['ember'][4], ELEMENTS['ember'][3], ELEMENTS['ember'][2], ELEMENTS['ember'][1]],

@@ -77,6 +77,8 @@ public final class ModClient {
         registrar.register(ModEntities.FROSTFLEECE, context -> new ResonantMobRenderer<>(context, FROSTFLEECE, texture("frostfleece"), 0.6F));
         registrar.register(ModEntities.SLAG_CRAWLER, context -> new ResonantMobRenderer<>(context, SLAG_CRAWLER, texture("slag_crawler"), 0.5F));
         registrar.register(ModEntities.RIME_STALKER, context -> new ResonantMobRenderer<>(context, RIME_STALKER, texture("rime_stalker"), 0.5F));
+        registrar.register(ModEntities.EMBERKIN, io.github.fatpowaranga.resonance.client.renderer.KinRenderer::new);
+        registrar.register(ModEntities.RIMEKIN, io.github.fatpowaranga.resonance.client.renderer.KinRenderer::new);
     }
 
     private static ModelLayerLocation layer(String name) {

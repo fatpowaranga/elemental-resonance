@@ -2,6 +2,7 @@ package io.github.fatpowaranga.resonance.registry;
 
 import io.github.fatpowaranga.resonance.ElementalResonance;
 import io.github.fatpowaranga.resonance.block.AttunementBenchBlock;
+import io.github.fatpowaranga.resonance.block.BountyBoardBlock;
 import io.github.fatpowaranga.resonance.block.ElementShrineBlock;
 import io.github.fatpowaranga.resonance.block.GlowingFlowerBlock;
 import io.github.fatpowaranga.resonance.block.RimeglassBlock;
@@ -45,6 +46,8 @@ public final class ModBlocks {
     public static Block RIMEGLASS;
     public static Block RIMEGLASS_CLUSTER;
     public static Block FROSTBELL;
+    public static Block EMBER_BOUNTY_BOARD;
+    public static Block FROST_BOUNTY_BOARD;
 
     private static final List<Block> ALL = new ArrayList<>();
 
@@ -87,6 +90,10 @@ public final class ModBlocks {
         FROSTBELL = create(registrar, "frostbell", new GlowingFlowerBlock(MobEffects.MOVEMENT_SPEED, 5, ParticleTypes.SNOWFLAKE,
                 BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).noCollission().instabreak().sound(SoundType.GRASS)
                         .lightLevel(state -> 4).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
+        EMBER_BOUNTY_BOARD = create(registrar, "ember_bounty_board", new BountyBoardBlock(Element.EMBER,
+                BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(2.5F).sound(SoundType.WOOD).noOcclusion().lightLevel(state -> 6)));
+        FROST_BOUNTY_BOARD = create(registrar, "frost_bounty_board", new BountyBoardBlock(Element.FROST,
+                BlockBehaviour.Properties.of().mapColor(MapColor.ICE).strength(2.5F).sound(SoundType.WOOD).noOcclusion().lightLevel(state -> 6)));
     }
 
     private static BlockBehaviour.Properties shrineProperties(MapColor color) {
@@ -110,7 +117,7 @@ public final class ModBlocks {
 
     /** Blocks drawn with see-through pixels (cut out) on the client. */
     public static List<Block> cutout() {
-        return List.of(EMBERBLOOM, FROSTBELL, RIMEGLASS_CLUSTER, ATTUNEMENT_BENCH);
+        return List.of(EMBERBLOOM, FROSTBELL, RIMEGLASS_CLUSTER, ATTUNEMENT_BENCH, EMBER_BOUNTY_BOARD, FROST_BOUNTY_BOARD);
     }
 
     /** Blocks drawn half see-through (translucent) on the client. */

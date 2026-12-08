@@ -280,7 +280,7 @@ cs['effects']={"sky_color":0xD9926A,"fog_color":0xC98A6A,"water_color":0x3F76E4,
     "music":{"sound":"minecraft:music.overworld.desert","min_delay":12000,"max_delay":24000,"replace_current_music":False}}
 f=cs['features']
 f[2]=f[2]+[f'{NS}:cinder_caldera',f'{NS}:lava_fissure',f'{NS}:basalt_spire',f'{NS}:blackstone_boulder']
-f[4]=f[4]+[f'{NS}:ember_shrine',f'{NS}:ashen_kiln',f'{NS}:ember_waystone_heartland']
+f[4]=f[4]+[f'{NS}:ember_shrine',f'{NS}:ashen_kiln',f'{NS}:ember_waystone_heartland',f'{NS}:emberkin_village']
 f[9]=['minecraft:glow_lichen','minecraft:patch_grass_savanna',f'{NS}:cinder_trees','minecraft:patch_dead_bush_2',f'{NS}:patch_emberbloom','minecraft:brown_mushroom_normal','minecraft:red_mushroom_normal']
 f[10]=[f'{NS}:smouldering_vent']+f[10]
 w(f'{D}/worldgen/biome/cinder_steppes.json',cs)
@@ -299,7 +299,7 @@ rf['effects']={"sky_color":0xB8DCFF,"fog_color":0xDDEFFF,"water_color":0x3D57D6,
 f=rf['features']
 f[1]=f[1]+[f'{NS}:frozen_pond']
 f[2]=f[2]+[f'{NS}:great_rimeglass_spire',f'{NS}:rimeglass_spire']
-f[4]=f[4]+[f'{NS}:frost_shrine',f'{NS}:frozen_watchtower',f'{NS}:frost_waystone_heartland']
+f[4]=f[4]+[f'{NS}:frost_shrine',f'{NS}:frozen_watchtower',f'{NS}:frost_waystone_heartland',f'{NS}:rimekin_village']
 f[9]=['minecraft:glow_lichen','minecraft:trees_snowy',f'{NS}:patch_frostbell',f'{NS}:rimeglass_cluster_patch','minecraft:patch_grass_badlands','minecraft:brown_mushroom_normal','minecraft:red_mushroom_normal']
 w(f'{D}/worldgen/biome/rimeglass_fields.json',rf)
 
@@ -379,6 +379,71 @@ chest('frozen_archive_heart',f'{NS}:frost_heartstone',2,4,(5,8),[entry(f'{NS}:fr
     entry('minecraft:diamond',6,1,3),entry('minecraft:enchanted_golden_apple',1),
     dict(entry('minecraft:book',8),functions=[{"function":"minecraft:enchant_with_levels","levels":30,"treasure":True}]),
     entry('minecraft:experience_bottle',6,4,10),entry('minecraft:blue_ice',4,4,12),entry('minecraft:spyglass',3)])
+
+# ---------- villages: Emberkin and Rimekin, Bounty Boards, offerings and bounties ----------
+for e,post in [('ember','minecraft:block/polished_blackstone'),('frost','minecraft:block/stripped_spruce_log')]:
+    b=f'{e}_bounty_board'
+    w(f'{A}/models/block/{b}.json',{"parent":"minecraft:block/block","render_type":"minecraft:cutout",
+      "textures":{"particle":f"{NS}:block/{b}","board":f"{NS}:block/{b}","post":post},
+      "elements":[
+        {"from":[7,0,9],"to":[9,10,11],"faces":{d:{"uv":[0,0,2,10],"texture":"#post"} for d in ["north","south","east","west"]}|{"down":{"uv":[0,0,2,2],"texture":"#post","cullface":"down"},"up":{"uv":[0,0,2,2],"texture":"#post"}}},
+        {"from":[1,6,8],"to":[15,16,9],"faces":{"north":{"uv":[1,0,15,10],"texture":"#board"},"south":{"uv":[1,0,15,10],"texture":"#post"},
+            "east":{"uv":[0,0,1,10],"texture":"#post"},"west":{"uv":[0,0,1,10],"texture":"#post"},"up":{"uv":[1,0,15,1],"texture":"#post"},"down":{"uv":[1,0,15,1],"texture":"#post"}}}]})
+    w(f'{A}/blockstates/{b}.json',{"variants":{f"facing={f}":({"model":f"{NS}:block/{b}"}|({"y":y} if y else {})) for f,y in [("north",0),("east",90),("south",180),("west",270)]}})
+    w(f'{A}/models/item/{b}.json',{"parent":f"{NS}:block/{b}"})
+    w(f'{D}/loot_tables/blocks/{b}.json',{"type":"minecraft:block","pools":[{"rolls":1,"bonus_rolls":0,"entries":[{"type":"minecraft:item","name":f"{NS}:{b}"}],
+        "conditions":[{"condition":"minecraft:survives_explosion"}]}]})
+for egg in ['emberkin','rimekin']:
+    w(f'{A}/models/item/{egg}_spawn_egg.json',{"parent":"minecraft:item/template_spawn_egg"})
+
+def want(item,count=1): return {"item":item,"count":count}
+def offer(wants,gives,kinship=0,stock=8): return {"wants":[want(*x) for x in wants],"gives":want(*gives),"kinship":kinship,"stock":stock}
+def bounty(wants,kinship,reward): return {"wants":want(*wants),"kinship":kinship,"reward":want(*reward)}
+ES,FS,RR=f'{NS}:ember_shard',f'{NS}:frost_shard',f'{NS}:raw_resonite'
+w(f'{D}/{NS}/kin/ember.json',{"element":"ember","offerings":[
+    offer([(ES,2)],('minecraft:coal',8)),
+    offer([(f'{NS}:cinder_scale',2)],('minecraft:fire_charge',4)),
+    offer([(ES,3)],('minecraft:magma_cream',2)),
+    offer([(RR,4)],(ES,2),stock=12),
+    offer([(ES,4)],('minecraft:gold_ingot',2),kinship=1),
+    offer([(ES,6)],('minecraft:blaze_rod',1),kinship=1,stock=4),
+    offer([(ES,5)],(f'{NS}:emberbloom',3),kinship=1),
+    offer([(ES,8),(RR,4)],(f'{NS}:ember_heartstone',1),kinship=2,stock=2),
+    offer([(ES,12)],('minecraft:diamond',1),kinship=2,stock=3),
+    offer([(f'{NS}:slag_core',4),(ES,8)],('minecraft:netherite_scrap',1),kinship=3,stock=2),
+    offer([(ES,16)],(f'{NS}:ember_lodestar',1),kinship=3,stock=1)],
+  "bounties":[
+    bounty(('minecraft:basalt',16),3,(ES,4)),
+    bounty(('minecraft:coal',16),3,(ES,3)),
+    bounty((f'{NS}:cinder_scale',4),5,('minecraft:gold_ingot',3)),
+    bounty((f'{NS}:slag_core',3),6,(ES,8)),
+    bounty(('minecraft:obsidian',4),5,(RR,6)),
+    bounty(('minecraft:blaze_powder',4),8,(f'{NS}:ember_heartstone',1))]})
+w(f'{D}/{NS}/kin/frost.json',{"element":"frost","offerings":[
+    offer([(FS,2)],('minecraft:snowball',16)),
+    offer([(f'{NS}:rimewool',2)],('minecraft:string',6)),
+    offer([(FS,3)],('minecraft:blue_ice',2)),
+    offer([(RR,4)],(FS,2),stock=12),
+    offer([(FS,4)],('minecraft:iron_ingot',3),kinship=1),
+    offer([(FS,5)],('minecraft:spyglass',1),kinship=1,stock=2),
+    offer([(FS,5)],(f'{NS}:frostbell',3),kinship=1),
+    offer([(FS,8),(RR,4)],(f'{NS}:frost_heartstone',1),kinship=2,stock=2),
+    offer([(FS,10)],('minecraft:experience_bottle',6),kinship=2,stock=4),
+    offer([(FS,12)],('minecraft:diamond',1),kinship=2,stock=3),
+    offer([(f'{NS}:rime_fang',4),(FS,8)],('minecraft:totem_of_undying',1),kinship=3,stock=1),
+    offer([(FS,16)],(f'{NS}:frost_lodestar',1),kinship=3,stock=1)],
+  "bounties":[
+    bounty(('minecraft:packed_ice',16),3,(FS,4)),
+    bounty(('minecraft:spruce_log',16),3,(FS,3)),
+    bounty((f'{NS}:rimewool',6),5,('minecraft:iron_ingot',4)),
+    bounty((f'{NS}:rime_fang',3),6,(FS,8)),
+    bounty(('minecraft:book',4),5,(RR,6)),
+    bounty(('minecraft:sweet_berries',24),4,(FS,4)),
+    bounty(('minecraft:amethyst_shard',8),8,(f'{NS}:frost_heartstone',1))]})
+for e,name in [('ember','emberkin_village'),('frost','rimekin_village')]:
+    w(f'{CF}/{name}.json',{"type":f"{NS}:kin_village","config":{"element":e}})
+    # No in_square: the village is built around the chunk's centre from its corner.
+    placed(name,f'{NS}:{name}',[rarity(70),hm("WORLD_SURFACE_WG"),BIO])
 
 # ---------- advancements (1.20.1: "advancements", icon.item) ----------
 def adv(path, obj): w(f'{D}/advancements/{path}.json',obj)

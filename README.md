@@ -33,6 +33,7 @@ the two biomes, so they mix cleanly with other biome mods.
 | Waystones | Lone obelisks in the vanilla biomes next to each element land (deserts, savannas and badlands for Ember; snowy plains and taigas for Frost), ringed with that land's ground and flowers. Their chest always holds a Heartstone |
 | Ashen Kiln, Frozen Watchtower | Ruins inside the Cinder Steppes and Rimeglass Fields, with richer chests (Heartstones included) |
 | Cinder Foundry, Frozen Archive | Procedural dungeons under each element land, grown fresh like a fortress: a gatehouse and shaft down into 10 to 16 rooms (forge halls or archive shelves, lava crucibles or powder-snow traps, storerooms, spawner rooms), ending in the Heart with its keeper and best chest |
+| Emberkin and Rimekin villages | Huts around a plaza with a Bounty Board. No emeralds: villagers take offerings (shards, Resonite, local goods), priced by your attunement (kindred, harmonious, neutral, clashing; a clashing stranger is refused). Bounties earn Kinship (Stranger, Known, Trusted, Kin), which unlocks rarer wares and lowers prices |
 | Ember and Frost Lodestars | Compass + 2 Heartstones + 2 shards. Use one to find the nearest land of its element (up to 6400 blocks); the needle points there and it tells you roughly how far |
 | Kilnback Tortoise, Frostfleece | Passive. Feed the tortoise coal for a Cinder Scale; shear the Frostfleece for Rimewool |
 | Slag Crawler, Rime Stalker | Hostile. The crawler sets things alight; the stalker freezes you and the water around you |
@@ -66,6 +67,11 @@ TerraBlender surface rule set, and they are tagged `#forge:is_hot`/`#c:hot`, `#f
 
 Teaser waystones go into the biome tags `#elemental_resonance:has_waystone/ember` and `#elemental_resonance:has_waystone/frost`.
 Chest loot is in `data/elemental_resonance/loot_tables/chests/`.
+
+## For pack authors: village trades and bounties
+
+Each element's offerings and bounties are data, under `data/<namespace>/elemental_resonance/kin/<name>.json`
+(see `KinTrades` for the format). Several files for the same element add up.
 
 ## For pack authors: attunement recipes and ore shards
 
