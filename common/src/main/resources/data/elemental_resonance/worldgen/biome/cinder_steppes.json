@@ -45,7 +45,6 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "elemental_resonance:cinder_caldera",
       "elemental_resonance:lava_fissure",
       "elemental_resonance:basalt_spire",
       "elemental_resonance:blackstone_boulder"
@@ -55,10 +54,7 @@
       "minecraft:monster_room_deep"
     ],
     [
-      "elemental_resonance:ember_shrine",
-      "elemental_resonance:ashen_kiln",
-      "elemental_resonance:ember_waystone_heartland",
-      "elemental_resonance:emberkin_village"
+      "elemental_resonance:ember_shrine"
     ],
     [],
     [

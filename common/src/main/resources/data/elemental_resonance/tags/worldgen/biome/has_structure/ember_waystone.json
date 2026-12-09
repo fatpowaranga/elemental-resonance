@@ -6,6 +6,7 @@
     "minecraft:windswept_savanna",
     "minecraft:badlands",
     "minecraft:eroded_badlands",
-    "minecraft:wooded_badlands"
+    "minecraft:wooded_badlands",
+    "elemental_resonance:cinder_steppes"
   ]
 }

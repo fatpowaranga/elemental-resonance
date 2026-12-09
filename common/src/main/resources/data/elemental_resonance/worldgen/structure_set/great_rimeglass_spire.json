@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "elemental_resonance:great_rimeglass_spire",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 32,
+    "separation": 12,
+    "salt": 710312
+  }
+}

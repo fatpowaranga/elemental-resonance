@@ -21,9 +21,6 @@
     "client": [
       "io.github.fatpowaranga.resonance.fabric.ElementalResonanceFabricClient"
     ],
-    "terrablender": [
-      "io.github.fatpowaranga.resonance.fabric.FabricTerraBlender"
-    ],
     "fabric-gametest": [
       "io.github.fatpowaranga.resonance.gametest.ResonanceTestFunctions"
     ]

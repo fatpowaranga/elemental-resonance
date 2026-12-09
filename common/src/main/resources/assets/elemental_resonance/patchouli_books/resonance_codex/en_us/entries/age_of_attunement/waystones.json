@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Each stands in a patch of its land's ground and flowers, and its chest holds a $(item)Heartstone$(). Waystones stand thicker inside the lands themselves."
+      "text": "Each stands in a patch of its land's ground and flowers, and its chest holds a $(item)Heartstone$(). They are few and far between, and a few more stand inside the lands themselves."
     },
     {
       "type": "patchouli:spotlight",

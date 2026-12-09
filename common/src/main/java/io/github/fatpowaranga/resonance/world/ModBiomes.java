@@ -5,57 +5,28 @@ import io.github.fatpowaranga.resonance.registry.ModBlocks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.SurfaceRules;
 import net.minecraft.world.level.levelgen.placement.CaveSurface;
 import net.minecraft.world.level.levelgen.Noises;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
 
 /**
- * The Age I biomes and where they go.
+ * The Age I biomes and their ground.
  * <p>
- * Placement uses TerraBlender, which most 1.20.1 biome mods and modpacks already use, so our biomes share the world
- * with Biomes O' Plenty and friends instead of fighting them. The mod adds one overworld region (a copy of the vanilla
- * layout) in which whole groups of neighbouring vanilla biomes are replaced by ours. Replacing a group rather than one
- * slot is what makes the biomes big: the Cinder Steppes take over the whole hot band (savannas, deserts and badlands),
- * the Rimeglass Fields the whole frozen band and the taigas beside it. The region's weight is kept low, so finding one
- * stays rare, but when you do it runs on for thousands of blocks.
+ * Where they go is {@link ElementLandsBiomeSource}'s job: each is a rare element land well over a kilometre across.
+ * Their ground comes from the surface rules below, which TerraBlender adds to the overworld's for the mod's biomes.
  */
 public final class ModBiomes {
     public static final ResourceKey<Biome> CINDER_STEPPES = key("cinder_steppes");
     public static final ResourceKey<Biome> RIMEGLASS_FIELDS = key("rimeglass_fields");
-
-    /** The region's weight; vanilla's region is 10. Pack makers can change it in TerraBlender's config. */
-    public static final int REGION_WEIGHT = 4;
 
     private ModBiomes() {
     }
 
     private static ResourceKey<Biome> key(String name) {
         return ResourceKey.create(Registries.BIOME, ElementalResonance.id(name));
-    }
-
-    /** Vanilla biome to the mod biome that replaces it, inside the mod's region. */
-    public static Map<ResourceKey<Biome>, ResourceKey<Biome>> replacements() {
-        Map<ResourceKey<Biome>, ResourceKey<Biome>> map = new LinkedHashMap<>();
-        map.put(Biomes.SAVANNA, CINDER_STEPPES);
-        map.put(Biomes.SAVANNA_PLATEAU, CINDER_STEPPES);
-        map.put(Biomes.WINDSWEPT_SAVANNA, CINDER_STEPPES);
-        map.put(Biomes.DESERT, CINDER_STEPPES);
-        map.put(Biomes.BADLANDS, CINDER_STEPPES);
-        map.put(Biomes.ERODED_BADLANDS, CINDER_STEPPES);
-        map.put(Biomes.WOODED_BADLANDS, CINDER_STEPPES);
-        map.put(Biomes.SNOWY_PLAINS, RIMEGLASS_FIELDS);
-        map.put(Biomes.ICE_SPIKES, RIMEGLASS_FIELDS);
-        map.put(Biomes.SNOWY_TAIGA, RIMEGLASS_FIELDS);
-        map.put(Biomes.TAIGA, RIMEGLASS_FIELDS);
-        map.put(Biomes.OLD_GROWTH_PINE_TAIGA, RIMEGLASS_FIELDS);
-        map.put(Biomes.OLD_GROWTH_SPRUCE_TAIGA, RIMEGLASS_FIELDS);
-        return map;
     }
 
     /**

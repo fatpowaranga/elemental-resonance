@@ -16,8 +16,8 @@ fast, powerful and unstable. Progress runs through six Ages that build on vanill
 | [Patchouli](https://modrinth.com/mod/patchouli) | 1.20.1-84.1-FABRIC or later | 1.20.1-84.1-FORGE or later |
 | [TerraBlender](https://modrinth.com/mod/terrablender) | 1.20.1-3.0.1.11 or later | 1.20.1-3.0.1.11 or later |
 
-Patchouli draws the guide book (the **Resonance Codex**: craft a book with an amethyst shard). TerraBlender places
-the two biomes, so they mix cleanly with other biome mods.
+Patchouli draws the guide book (the **Resonance Codex**: craft a book with an amethyst shard). TerraBlender supplies
+the biomes' ground (surface rules), and other mods' TerraBlender biomes keep working around the element lands.
 
 ## Contents (Age I)
 
@@ -58,15 +58,30 @@ Jars land in `fabric/build/libs` and `forge/build/libs`. The build needs Java 17
 
 ## For pack authors: biomes
 
-The biomes live in a TerraBlender region of weight 4, so they stay rare. Inside it, groups of neighbouring vanilla biomes are swapped
-out whole (savannas, desert and badlands for the Cinder Steppes; snowy plains, ice spikes and all the taigas for
-the Rimeglass Fields), which is what makes them large. Their surface blocks come from a
-TerraBlender surface rule set, and they are tagged `#forge:is_hot`/`#c:hot`, `#forge:is_snowy`/`#c:snowy` and so on.
+The biomes are **element lands**: rare, roughly round countries 1.2 to 2 km across, laid over the normal overworld the
+way Alex's Caves places its cave biomes. The world is cut into cells of 2560 blocks; a cell may hold one land, and the
+climate at its centre picks the element (hot ground: Cinder Steppes; cold ground: Rimeglass Fields). Oceans and deep
+caves (below y 0) are left alone. The mod ships its own copies of the `normal`, `amplified` and `large_biomes` world
+presets with the biome source `elemental_resonance:element_lands` wrapped round vanilla's; `cell_size`, `radius` and
+`chance` can be changed there by a data pack. A world made before this version keeps its old layout.
 
-## For pack authors: waystones
+Their ground comes from a TerraBlender surface rule set, and they are tagged `#forge:is_hot`/`#c:hot`,
+`#forge:is_snowy`/`#c:snowy` and so on.
 
-Teaser waystones go into the biome tags `#elemental_resonance:has_waystone/ember` and `#elemental_resonance:has_waystone/frost`.
-Chest loot is in `data/elemental_resonance/loot_tables/chests/`.
+## For pack authors: structures
+
+Every build is a structure in a structure set, so copies keep their distance (spacing / separation in chunks):
+
+| Structure | Where | Spacing |
+| --- | --- | --- |
+| Ember and Frost Waystones | the vanilla biomes next to each land, and the land | 40 / 16 |
+| Ashen Kiln, Frozen Watchtower | their land | 24 / 8 |
+| Cinder Caldera, Great Rimeglass Spire | their land | 32 / 12 |
+| Emberkin and Rimekin villages | their land | 40 / 14 |
+| Cinder Foundry, Frozen Archive | under their land | 48 / 16 |
+
+Where each may go is the biome tag `#elemental_resonance:has_structure/<name>`. Chest loot is in
+`data/elemental_resonance/loot_tables/chests/`.
 
 ## For pack authors: village trades and bounties
 

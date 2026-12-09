@@ -1,5 +1,14 @@
 package io.github.fatpowaranga.resonance.gametest;
 
+import io.github.fatpowaranga.resonance.world.ElementLandsBiomeSource;
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.biome.Climate;
+import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
+import net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterLists;
+import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
+import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.structure.StructureSet;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import io.github.fatpowaranga.resonance.attunement.AttunementRecipe;
 import io.github.fatpowaranga.resonance.attunement.AttunementRecipes;
 import io.github.fatpowaranga.resonance.attunement.BenchAttunement;
@@ -73,7 +82,7 @@ public final class Phase1GameTests {
         tests.put("creative_tabs_hold_every_item", Phase1GameTests::creativeTabsHoldEveryItem);
         tests.put("shards_carry_their_element", Phase1GameTests::shardsCarryTheirElement);
         tests.put("biomes_and_features_loaded", Phase1GameTests::biomesAndFeaturesLoaded);
-        tests.put("biome_region_takes_whole_neighbourhoods", Phase1GameTests::biomeRegionTakesWholeNeighbourhoods);
+        tests.put("element_lands_are_rare_and_huge", Phase1GameTests::elementLandsAreRareAndHuge);
         tests.put("rimeglass_spire_generates", Phase1GameTests::rimeglassSpireGenerates);
         tests.put("lava_fissure_generates", Phase1GameTests::lavaFissureGenerates);
         tests.put("great_rimeglass_spire_generates", Phase1GameTests::greatRimeglassSpireGenerates);
@@ -129,21 +138,70 @@ public final class Phase1GameTests {
         check(helper, biomes.containsKey(ModBiomes.RIMEGLASS_FIELDS), "Rimeglass Fields should load");
         Registry<PlacedFeature> placed = registries.registryOrThrow(Registries.PLACED_FEATURE);
         for (String name : List.of("ore_resonite", "ore_resonite_buried", "ember_shrine", "frost_shrine", "rimeglass_spire",
-                "lava_fissure", "patch_emberbloom", "patch_frostbell", "smouldering_vent", "basalt_spire", "rimeglass_cluster_patch",
-                "cinder_caldera", "great_rimeglass_spire")) {
+                "lava_fissure", "patch_emberbloom", "patch_frostbell", "smouldering_vent", "basalt_spire", "rimeglass_cluster_patch"
+        )) {
             check(helper, placed.containsKey(ElementalResonance.id(name)), name + " should load");
         }
         check(helper, biomes.getHolderOrThrow(ModBiomes.CINDER_STEPPES).is(ModWorldgen.HAS_RESONITE_ORE), "Cinder Steppes should get Resonite");
         helper.succeed();
     }
 
-    public static void biomeRegionTakesWholeNeighbourhoods(GameTestHelper helper) {
-        // The biomes are big because each replaces a group of neighbouring vanilla biomes in the mod's region.
-        Map<ResourceKey<Biome>, ResourceKey<Biome>> replacements = ModBiomes.replacements();
-        check(helper, replacements.values().stream().filter(ModBiomes.CINDER_STEPPES::equals).count() >= 3,
-                "Cinder Steppes should replace several neighbouring biomes");
-        check(helper, replacements.values().stream().filter(ModBiomes.RIMEGLASS_FIELDS::equals).count() >= 3,
-                "Rimeglass Fields should replace several neighbouring biomes");
+    public static void elementLandsAreRareAndHuge(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        long seed = 12345L;
+        RandomState random = RandomState.create(registries.registryOrThrow(Registries.NOISE_SETTINGS).getOrThrow(NoiseGeneratorSettings.OVERWORLD),
+                registries.lookupOrThrow(Registries.NOISE), seed);
+        Climate.Sampler sampler = random.sampler();
+        Registry<Biome> biomes = registries.registryOrThrow(Registries.BIOME);
+        Holder<Biome> ember = biomes.getHolderOrThrow(ModBiomes.CINDER_STEPPES);
+        Holder<Biome> frost = biomes.getHolderOrThrow(ModBiomes.RIMEGLASS_FIELDS);
+        MultiNoiseBiomeSource vanilla = MultiNoiseBiomeSource.createFromPreset(registries.registryOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST)
+                .getHolderOrThrow(MultiNoiseBiomeSourceParameterLists.OVERWORLD));
+        ElementLandsBiomeSource source = new ElementLandsBiomeSource(vanilla, ember, frost, 2560, 720, 0.85F);
+        source.setSeed(seed);
+        check(helper, source.possibleBiomes().contains(ember) && source.possibleBiomes().contains(frost), "The lands' biomes should be possible");
+
+        int emberLands = 0;
+        int frostLands = 0;
+        ElementLandsBiomeSource.Land first = null;
+        for (int cellX = -8; cellX <= 8; cellX++) {
+            for (int cellZ = -8; cellZ <= 8; cellZ++) {
+                ElementLandsBiomeSource.Land land = source.land(cellX, cellZ, sampler);
+                if (land == null) {
+                    continue;
+                }
+                if (land.biome() == ember) {
+                    emberLands++;
+                } else {
+                    frostLands++;
+                }
+                if (first == null) {
+                    first = land;
+                }
+            }
+        }
+        // 289 cells of 2560 blocks: rare, but a world that size should still hold a fair few of each.
+        check(helper, emberLands >= 3 && frostLands >= 3, "Expected some lands of each element, found " + emberLands + " ember and " + frostLands + " frost");
+        check(helper, emberLands + frostLands <= 200, "Lands should be rare, found " + (emberLands + frostLands) + " in 289 cells");
+        check(helper, first.radius() >= 600, "A land should be at least 1200 blocks across, radius was " + first.radius());
+        check(helper, source.getNoiseBiome(first.x() >> 2, 16, first.z() >> 2, sampler) == first.biome(), "A land's centre should be its biome");
+        for (int i = 0; i < 16; i++) {
+            double angle = Math.PI * 2 * i / 16;
+            int x = first.x() + (int) (Math.cos(angle) * first.radius() * 0.6);
+            int z = first.z() + (int) (Math.sin(angle) * first.radius() * 0.6);
+            check(helper, source.landAt(x, z, sampler) == first, "The land should reach well out from its centre");
+        }
+        check(helper, source.landAt(first.x() + (int) (first.radius() * 1.4), first.z(), sampler) != first, "The land should end somewhere");
+
+        // The small builds go through structure sets, spaced like vanilla's temples, not per-chunk dice rolls.
+        Registry<StructureSet> sets = registries.registryOrThrow(Registries.STRUCTURE_SET);
+        for (String name : List.of("ember_waystone", "frost_waystone", "ashen_kiln", "frozen_watchtower", "emberkin_village", "rimekin_village",
+                "cinder_caldera", "great_rimeglass_spire", "cinder_foundry", "frozen_archive")) {
+            StructureSet set = sets.get(ElementalResonance.id(name));
+            check(helper, set != null, name + " should have a structure set");
+            check(helper, set.placement() instanceof RandomSpreadStructurePlacement spread && spread.spacing() >= 20,
+                    name + " should be spread at least 20 chunks apart");
+        }
         check(helper, ModBiomes.surfaceRules() != null, "The biomes should have their own ground");
         helper.succeed();
     }

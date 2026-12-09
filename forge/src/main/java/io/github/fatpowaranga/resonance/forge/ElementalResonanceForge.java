@@ -27,7 +27,6 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.registries.RegisterEvent;
-import terrablender.api.Regions;
 import terrablender.api.SurfaceRuleManager;
 
 @Mod(ElementalResonance.MOD_ID)
@@ -46,6 +45,8 @@ public class ElementalResonanceForge {
         MinecraftForge.EVENT_BUS.addListener((AddReloadListenerEvent event) ->
                 ElementalResonance.serverReloadListeners().values().forEach(event::addListener));
         MinecraftForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> Signatures.clearCaches());
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.server.ServerAboutToStartEvent event) ->
+                TerraBlenderLands.onServerStarting(event.getServer()));
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ServerTickEvent event) -> {
             if (event.phase == net.minecraftforge.event.TickEvent.Phase.END) {
                 io.github.fatpowaranga.resonance.world.BiomeArrival.tick(event.getServer());
@@ -65,6 +66,7 @@ public class ElementalResonanceForge {
         event.register(Registries.FEATURE, helper -> ModFeatures.register(helper::register));
         event.register(Registries.STRUCTURE_TYPE, helper -> io.github.fatpowaranga.resonance.registry.ModStructures.registerTypes(helper::register));
         event.register(Registries.STRUCTURE_PIECE, helper -> io.github.fatpowaranga.resonance.registry.ModStructures.registerPieces(helper::register));
+        event.register(Registries.BIOME_SOURCE, helper -> io.github.fatpowaranga.resonance.world.ElementLandsBiomeSource.register(helper::register));
         event.register(Registries.CREATIVE_MODE_TAB, helper -> ModCreativeTabs.register(helper::register));
     }
 
@@ -84,7 +86,6 @@ public class ElementalResonanceForge {
 
     private static void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
-            Regions.register(new ResonanceRegion());
             SurfaceRuleManager.addSurfaceRules(SurfaceRuleManager.RuleCategory.OVERWORLD, ElementalResonance.MOD_ID,
                     ModBiomes.surfaceRules());
         });

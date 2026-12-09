@@ -1,6 +1,0 @@
-{
-  "type": "forge:add_features",
-  "biomes": "#elemental_resonance:has_waystone/frost",
-  "features": "elemental_resonance:frost_waystone",
-  "step": "surface_structures"
-}

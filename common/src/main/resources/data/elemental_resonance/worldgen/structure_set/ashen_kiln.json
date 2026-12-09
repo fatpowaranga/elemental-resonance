@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "elemental_resonance:ashen_kiln",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 24,
+    "separation": 8,
+    "salt": 710331
+  }
+}

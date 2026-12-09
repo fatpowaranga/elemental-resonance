@@ -15,11 +15,6 @@ public final class ModWorldgen {
     public static final ResourceKey<PlacedFeature> RESONITE_ORE_BURIED = placed("ore_resonite_buried");
     /** Biomes that get Resonite ore. Everything in {@code #minecraft:is_overworld} by default. */
     public static final TagKey<Biome> HAS_RESONITE_ORE = TagKey.create(Registries.BIOME, ElementalResonance.id("has_resonite_ore"));
-    /** Waystones that tease each element land, placed in the vanilla biomes of these tags. */
-    public static final ResourceKey<PlacedFeature> EMBER_WAYSTONE = placed("ember_waystone");
-    public static final ResourceKey<PlacedFeature> FROST_WAYSTONE = placed("frost_waystone");
-    public static final TagKey<Biome> HAS_EMBER_WAYSTONE = TagKey.create(Registries.BIOME, ElementalResonance.id("has_waystone/ember"));
-    public static final TagKey<Biome> HAS_FROST_WAYSTONE = TagKey.create(Registries.BIOME, ElementalResonance.id("has_waystone/frost"));
 
     private ModWorldgen() {
     }

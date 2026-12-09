@@ -213,6 +213,13 @@ SQ={"type":"minecraft:in_square"}; BIO={"type":"minecraft:biome"}
 def hm(h): return {"type":"minecraft:heightmap","heightmap":h}
 def rarity(n): return {"type":"minecraft:rarity_filter","chance":n}
 def count(n): return {"type":"minecraft:count","count":n}
+def feature_structure(name, feature, biomes, spacing, separation, salt, size=16, step="surface_structures"):
+    """A code-built feature placed as a structure, so a structure set keeps copies apart (see FeatureStructure)."""
+    w(f'{D}/tags/worldgen/biome/has_structure/{name}.json',{"values":biomes})
+    w(f'{D}/worldgen/structure/{name}.json',{"type":f"{NS}:feature_structure","feature":f"{NS}:{feature}","size":size,
+        "biomes":f"#{NS}:has_structure/{name}","step":step,"terrain_adaptation":"none","spawn_overrides":{}})
+    w(f'{D}/worldgen/structure_set/{name}.json',{"structures":[{"structure":f"{NS}:{name}","weight":1}],
+        "placement":{"type":"minecraft:random_spread","spacing":spacing,"separation":separation,"salt":salt}})
 placed('ore_resonite',f'{NS}:ore_resonite',[count(5),SQ,{"type":"minecraft:height_range","height":{"type":"minecraft:trapezoid","min_inclusive":{"absolute":-16},"max_inclusive":{"absolute":80}}},BIO])
 placed('ore_resonite_buried',f'{NS}:ore_resonite_buried',[count(3),SQ,{"type":"minecraft:height_range","height":{"type":"minecraft:uniform","min_inclusive":{"above_bottom":8},"max_inclusive":{"absolute":0}}},BIO])
 for e in ['ember','frost']:
@@ -223,7 +230,7 @@ w(f'{CF}/lava_fissure.json',{"type":f"{NS}:lava_fissure","config":{}})
 placed('lava_fissure',f'{NS}:lava_fissure',[rarity(3),SQ,hm("WORLD_SURFACE_WG"),BIO])
 # The landmarks: rare, huge, and the reason to cross the biome.
 w(f'{CF}/cinder_caldera.json',{"type":f"{NS}:cinder_caldera","config":{}})
-placed('cinder_caldera',f'{NS}:cinder_caldera',[rarity(40),SQ,hm("WORLD_SURFACE_WG"),BIO])
+feature_structure('cinder_caldera','cinder_caldera',[f"{NS}:cinder_steppes"],32,12,710311,step="local_modifications")
 w(f'{CF}/basalt_spire.json',{"type":"minecraft:random_patch","config":{"tries":8,"xz_spread":2,"y_spread":1,"feature":{
     "feature":{"type":"minecraft:block_column","config":{"direction":"up","allowed_placement":{"type":"minecraft:matching_blocks","blocks":"minecraft:air"},
         "prioritize_tip":False,"layers":[
@@ -254,7 +261,7 @@ placed('cinder_trees','minecraft:acacia',[rarity(4),SQ,{"type":"minecraft:surfac
 w(f'{CF}/rimeglass_spire.json',{"type":f"{NS}:rimeglass_spire","config":{}})
 placed('rimeglass_spire',f'{NS}:rimeglass_spire',[rarity(3),SQ,hm("WORLD_SURFACE_WG"),BIO])
 w(f'{CF}/great_rimeglass_spire.json',{"type":f"{NS}:great_rimeglass_spire","config":{}})
-placed('great_rimeglass_spire',f'{NS}:great_rimeglass_spire',[rarity(40),SQ,hm("WORLD_SURFACE_WG"),BIO])
+feature_structure('great_rimeglass_spire','great_rimeglass_spire',[f"{NS}:rimeglass_fields"],32,12,710312,step="local_modifications")
 w(f'{CF}/frozen_pond.json',{"type":"minecraft:lake","config":{"fluid":simple("minecraft:water",{"level":"0"}),"barrier":simple("minecraft:packed_ice")}})
 placed('frozen_pond',f'{NS}:frozen_pond',[rarity(6),SQ,hm("WORLD_SURFACE_WG"),BIO])
 w(f'{CF}/rimeglass_cluster_patch.json',{"type":"minecraft:random_patch","config":{"tries":16,"xz_spread":5,"y_spread":2,"feature":{
@@ -279,8 +286,8 @@ cs['effects']={"sky_color":0xD9926A,"fog_color":0xC98A6A,"water_color":0x3F76E4,
     "mood_sound":{"sound":"minecraft:ambient.cave","tick_delay":6000,"block_search_extent":8,"offset":2.0},
     "music":{"sound":"minecraft:music.overworld.desert","min_delay":12000,"max_delay":24000,"replace_current_music":False}}
 f=cs['features']
-f[2]=f[2]+[f'{NS}:cinder_caldera',f'{NS}:lava_fissure',f'{NS}:basalt_spire',f'{NS}:blackstone_boulder']
-f[4]=f[4]+[f'{NS}:ember_shrine',f'{NS}:ashen_kiln',f'{NS}:ember_waystone_heartland',f'{NS}:emberkin_village']
+f[2]=f[2]+[f'{NS}:lava_fissure',f'{NS}:basalt_spire',f'{NS}:blackstone_boulder']
+f[4]=f[4]+[f'{NS}:ember_shrine']
 f[9]=['minecraft:glow_lichen','minecraft:patch_grass_savanna',f'{NS}:cinder_trees','minecraft:patch_dead_bush_2',f'{NS}:patch_emberbloom','minecraft:brown_mushroom_normal','minecraft:red_mushroom_normal']
 f[10]=[f'{NS}:smouldering_vent']+f[10]
 w(f'{D}/worldgen/biome/cinder_steppes.json',cs)
@@ -298,27 +305,24 @@ rf['effects']={"sky_color":0xB8DCFF,"fog_color":0xDDEFFF,"water_color":0x3D57D6,
     "music":{"sound":"minecraft:music.overworld.snowy_slopes","min_delay":12000,"max_delay":24000,"replace_current_music":False}}
 f=rf['features']
 f[1]=f[1]+[f'{NS}:frozen_pond']
-f[2]=f[2]+[f'{NS}:great_rimeglass_spire',f'{NS}:rimeglass_spire']
-f[4]=f[4]+[f'{NS}:frost_shrine',f'{NS}:frozen_watchtower',f'{NS}:frost_waystone_heartland',f'{NS}:rimekin_village']
+f[2]=f[2]+[f'{NS}:rimeglass_spire']
+f[4]=f[4]+[f'{NS}:frost_shrine']
 f[9]=['minecraft:glow_lichen','minecraft:trees_snowy',f'{NS}:patch_frostbell',f'{NS}:rimeglass_cluster_patch','minecraft:patch_grass_badlands','minecraft:brown_mushroom_normal','minecraft:red_mushroom_normal']
 w(f'{D}/worldgen/biome/rimeglass_fields.json',rf)
 
 # ---------- waystones, ruins, Heartstones and Lodestars ----------
-# Waystones stand in the vanilla biomes next to each element land (the teasers) and, more often, inside the land.
+# Waystones stand in the vanilla biomes next to each element land (the teasers) and inside the land. Like every
+# structure here they go through a structure set: at most one per 40x40 chunks, so finding one means something.
 TEASE={'ember':['desert','savanna','savanna_plateau','windswept_savanna','badlands','eroded_badlands','wooded_badlands'],
        'frost':['snowy_plains','ice_spikes','snowy_taiga','taiga','old_growth_pine_taiga','old_growth_spruce_taiga','grove','snowy_slopes','snowy_beach']}
-for e,biomes in TEASE.items():
-    w(f'{D}/tags/worldgen/biome/has_waystone/{e}.json',{"values":[f"minecraft:{b}" for b in biomes]})
+LAND={'ember':'cinder_steppes','frost':'rimeglass_fields'}
+for (e,biomes),salt in zip(TEASE.items(),[710321,710322]):
     w(f'{CF}/{e}_waystone.json',{"type":f"{NS}:waystone","config":{"element":e}})
-    placed(f'{e}_waystone',f'{NS}:{e}_waystone',[rarity(80),SQ,hm("WORLD_SURFACE_WG"),BIO])
-    placed(f'{e}_waystone_heartland',f'{NS}:{e}_waystone',[rarity(40),SQ,hm("WORLD_SURFACE_WG"),BIO])
+    feature_structure(f'{e}_waystone',f'{e}_waystone',[f"minecraft:{b}" for b in biomes]+[f"{NS}:{LAND[e]}"],40,16,salt)
 w(f'{CF}/ashen_kiln.json',{"type":f"{NS}:element_ruin","config":{"element":"ember"}})
-placed('ashen_kiln',f'{NS}:ashen_kiln',[rarity(28),SQ,hm("WORLD_SURFACE_WG"),BIO])
+feature_structure('ashen_kiln','ashen_kiln',[f"{NS}:cinder_steppes"],24,8,710331)
 w(f'{CF}/frozen_watchtower.json',{"type":f"{NS}:element_ruin","config":{"element":"frost"}})
-placed('frozen_watchtower',f'{NS}:frozen_watchtower',[rarity(28),SQ,hm("WORLD_SURFACE_WG"),BIO])
-FG_MOD=R+'/../../../../forge/src/main/resources/data/elemental_resonance/forge/biome_modifier'
-for e in TEASE:
-    w(f'{FG_MOD}/{e}_waystone.json',{"type":"forge:add_features","biomes":f"#{NS}:has_waystone/{e}","features":f"{NS}:{e}_waystone","step":"surface_structures"})
+feature_structure('frozen_watchtower','frozen_watchtower',[f"{NS}:rimeglass_fields"],24,8,710332)
 
 def count_fn(lo,hi): return [{"function":"minecraft:set_count","count":{"type":"minecraft:uniform","min":lo,"max":hi}}]
 def entry(item,weight,lo=1,hi=1):
@@ -361,7 +365,7 @@ for name,e,biome,salt in [('cinder_foundry','ember','cinder_steppes',710301),('f
     w(f'{D}/worldgen/structure/{name}.json',{"type":f"{NS}:element_dungeon","element":e,
         "biomes":f"#{NS}:has_structure/{name}","step":"underground_structures","terrain_adaptation":"none","spawn_overrides":{}})
     w(f'{D}/worldgen/structure_set/{name}.json',{"structures":[{"structure":f"{NS}:{name}","weight":1}],
-        "placement":{"type":"minecraft:random_spread","spacing":24,"separation":9,"salt":salt}})
+        "placement":{"type":"minecraft:random_spread","spacing":48,"separation":16,"salt":salt}})
 def book_fn(): return [{"function":"minecraft:enchant_randomly"}]
 chest('cinder_foundry',f'{NS}:ember_heartstone',0,1,(5,8),[entry(f'{NS}:ember_shard',10,2,6),entry(f'{NS}:raw_resonite',10,2,6),
     entry(f'{NS}:cinder_scale',6,1,3),entry(f'{NS}:slag_core',6,1,3),entry('minecraft:gold_ingot',8,2,5),entry('minecraft:iron_ingot',8,2,6),
@@ -440,10 +444,23 @@ w(f'{D}/{NS}/kin/frost.json',{"element":"frost","offerings":[
     bounty(('minecraft:book',4),5,(RR,6)),
     bounty(('minecraft:sweet_berries',24),4,(FS,4)),
     bounty(('minecraft:amethyst_shard',8),8,(f'{NS}:frost_heartstone',1))]})
-for e,name in [('ember','emberkin_village'),('frost','rimekin_village')]:
+for e,name,salt in [('ember','emberkin_village',710341),('frost','rimekin_village',710342)]:
     w(f'{CF}/{name}.json',{"type":f"{NS}:kin_village","config":{"element":e}})
-    # No in_square: the village is built around the chunk's centre from its corner.
-    placed(name,f'{NS}:{name}',[rarity(70),hm("WORLD_SURFACE_WG"),BIO])
+    # The village is built around its chunk's centre and reaches 22 blocks out.
+    feature_structure(name,name,[f"{NS}:{LAND[e]}"],40,14,salt,size=24)
+
+# ---------- world presets: the overworld with the element lands laid over it ----------
+def preset(name, settings, cell, radius):
+    lands={"type":f"{NS}:element_lands","base":{"type":"minecraft:multi_noise","preset":"minecraft:overworld"},
+           "ember":f"{NS}:cinder_steppes","frost":f"{NS}:rimeglass_fields","cell_size":cell,"radius":radius,"chance":0.85}
+    w(f'{R}/data/minecraft/worldgen/world_preset/{name}.json',{"dimensions":{
+        "minecraft:overworld":{"type":"minecraft:overworld","generator":{"type":"minecraft:noise","biome_source":lands,"settings":settings}},
+        "minecraft:the_end":{"type":"minecraft:the_end","generator":{"type":"minecraft:noise","biome_source":{"type":"minecraft:the_end"},"settings":"minecraft:end"}},
+        "minecraft:the_nether":{"type":"minecraft:the_nether","generator":{"type":"minecraft:noise","biome_source":{"type":"minecraft:multi_noise","preset":"minecraft:nether"},"settings":"minecraft:nether"}}}})
+preset('normal','minecraft:overworld',2560,720)
+preset('amplified','minecraft:amplified',2560,720)
+# Large Biomes makes vanilla's biomes four times the size, so the lands grow with them.
+preset('large_biomes','minecraft:large_biomes',5120,1440)
 
 # ---------- advancements (1.20.1: "advancements", icon.item) ----------
 def adv(path, obj): w(f'{D}/advancements/{path}.json',obj)

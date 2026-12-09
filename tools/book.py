@@ -120,7 +120,7 @@ E={
    t("$(thing)Frostfleece$() wander in herds; shear them for $(item)Rimewool$().$(br2)$(thing)Rime Stalkers$() hunt here after dark and freeze the water you run across.")]),
  'age_of_attunement/waystones':("Waystones and Lodestars",f"{NS}:ember_lodestar",6,[
    t("The element lands are rare, but they are not hidden. Lone $(thing)waystones$() stand in the lands that border them: black obelisks crowned with a vent in deserts, savannas and badlands, pale ones crowned with Rimeglass in snowy plains and taigas."),
-   t("Each stands in a patch of its land's ground and flowers, and its chest holds a $(item)Heartstone$(). Waystones stand thicker inside the lands themselves."),
+   t("Each stands in a patch of its land's ground and flowers, and its chest holds a $(item)Heartstone$(). They are few and far between, and a few more stand inside the lands themselves."),
    sp(f"{NS}:ember_heartstone","Heartstones","Rare gems that still hum with the land they came from. Found only in waystones and ruins."),
    {"type":"patchouli:crafting","recipe":f"{NS}:ember_lodestar","recipe2":f"{NS}:frost_lodestar"},
    t("Use a $(item)Lodestar$() and it listens for the nearest land of its element, up to 6400 blocks away. Its needle then points there, and it tells you roughly how far. Use it again as you travel to take a fresh bearing.")]),

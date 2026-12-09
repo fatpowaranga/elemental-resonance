@@ -47,7 +47,6 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "elemental_resonance:great_rimeglass_spire",
       "elemental_resonance:rimeglass_spire"
     ],
     [
@@ -57,10 +56,7 @@
     [
       "minecraft:ice_spike",
       "minecraft:ice_patch",
-      "elemental_resonance:frost_shrine",
-      "elemental_resonance:frozen_watchtower",
-      "elemental_resonance:frost_waystone_heartland",
-      "elemental_resonance:rimekin_village"
+      "elemental_resonance:frost_shrine"
     ],
     [],
     [
