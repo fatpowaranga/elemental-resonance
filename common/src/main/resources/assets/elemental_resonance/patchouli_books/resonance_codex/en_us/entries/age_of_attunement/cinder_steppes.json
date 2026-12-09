@@ -1,0 +1,34 @@
+{
+  "name": "The Cinder Steppes",
+  "icon": "elemental_resonance:cinder_ash",
+  "category": "elemental_resonance:age_of_attunement",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A rare, vast, scorched land. Where it rises it takes the place of every savanna, desert and badland for thousands of blocks. Ash drifts in an orange haze, and the ground is $(item)Cinder Ash$(), coarse dirt and red sand."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Look for winding $(thing)lava fissures$(), basalt spires, blackstone boulders and $(item)Smouldering Vents$() that burn anyone who stands on them. $(item)Emberbloom$() glows between the acacias."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Somewhere in every steppe lies a $(thing)Cinder Caldera$(): a crater twenty blocks across, its basalt rim ringed with columns, its floor of magma and vents around a lake of lava. You will see the glow at night long before you reach it."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "elemental_resonance:emberbloom",
+      "title": "Emberbloom",
+      "text": "A glowing flower that grows only here. It glows faintly, and makes a Suspicious Stew of fire resistance."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Look for $(thing)Ashen Kilns$(): roofless round kilns of blackstone and brick around a magma hearth. The kiln-keepers left their chests behind, Heartstones and all."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Kilnback Tortoises$() graze here: feed one coal and it sheds a $(item)Cinder Scale$().$(br2)$(thing)Slag Crawlers$() hunt at night and leave fire in their tracks."
+    }
+  ]
+}

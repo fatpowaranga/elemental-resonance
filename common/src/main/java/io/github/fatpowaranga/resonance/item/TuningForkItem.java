@@ -4,6 +4,7 @@ import io.github.fatpowaranga.resonance.element.ElementSignature;
 import io.github.fatpowaranga.resonance.field.ResonanceField;
 import io.github.fatpowaranga.resonance.signature.Signatures;
 import net.minecraft.ChatFormatting;
+import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -11,8 +12,10 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
@@ -41,18 +44,21 @@ public class TuningForkItem extends Item {
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
         if (level.isClientSide()) {
-            return InteractionResult.SUCCESS;
+            return InteractionResultHolder.success(stack);
         }
         BlockPos pos = player.blockPosition();
         ElementSignature biome = Signatures.BIOMES.get(level.getBiome(pos));
-        String biomeName = level.getBiome(pos).unwrapKey().map(key -> key.identifier().toString()).orElse("?");
-        TuningForkReading reading = new TuningForkReading(Component.literal(biomeName), biome,
-                ResonanceField.sample(level, pos, ResonanceField.DEFAULT_RADIUS));
+        Component biomeName = level.getBiome(pos).unwrapKey()
+                .<Component>map(key -> Component.translatable(Util.makeDescriptionId("biome", key.location())))
+                .orElse(Component.literal("?"));
+        TuningForkReading reading = new TuningForkReading(biomeName, biome,
+                ResonanceField.sample(level, pos, ResonanceField.DEFAULT_RADIUS), TuningForkReading.instabilityAt(level, pos));
         send(player, reading.lines());
         chime(level, pos, biome);
-        return InteractionResult.SUCCESS;
+        return InteractionResultHolder.success(stack);
     }
 
     private static void send(Player player, List<Component> lines) {

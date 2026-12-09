@@ -1,0 +1,42 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.neoforged.moddev.legacyforge'
+}
+
+legacyForge {
+    version = "${minecraft_version}-${forge_version}"
+    runs {
+        configureEach {
+            systemProperty('forge.enabledGameTestNamespaces', mod_id)
+            ideName = "Forge ${it.name.capitalize()} (${project.path})"
+        }
+        client {
+            client()
+            gameDirectory = file('runs/client')
+        }
+        server {
+            server()
+            gameDirectory = file('runs/server')
+        }
+        // Runs every elemental_resonance game test on a headless server, then stops.
+        // Run with: ./gradlew :forge:runGameTestServer
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = file('runs/gametest')
+        }
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    modImplementation("vazkii.patchouli:Patchouli:${patchouli_version}-FORGE")
+    modImplementation("com.github.glitchfiend:TerraBlender-forge:${terrablender_version}")
+}
+
+jar {
+    finalizedBy('reobfJar')
+}

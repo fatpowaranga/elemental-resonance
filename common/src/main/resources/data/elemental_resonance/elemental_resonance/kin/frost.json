@@ -1,0 +1,260 @@
+{
+  "element": "frost",
+  "offerings": [
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:frost_shard",
+          "count": 2
+        }
+      ],
+      "gives": {
+        "item": "minecraft:snowball",
+        "count": 16
+      },
+      "kinship": 0,
+      "stock": 8
+    },
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:rimewool",
+          "count": 2
+        }
+      ],
+      "gives": {
+        "item": "minecraft:string",
+        "count": 6
+      },
+      "kinship": 0,
+      "stock": 8
+    },
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:frost_shard",
+          "count": 3
+        }
+      ],
+      "gives": {
+        "item": "minecraft:blue_ice",
+        "count": 2
+      },
+      "kinship": 0,
+      "stock": 8
+    },
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:raw_resonite",
+          "count": 4
+        }
+      ],
+      "gives": {
+        "item": "elemental_resonance:frost_shard",
+        "count": 2
+      },
+      "kinship": 0,
+      "stock": 12
+    },
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:frost_shard",
+          "count": 4
+        }
+      ],
+      "gives": {
+        "item": "minecraft:iron_ingot",
+        "count": 3
+      },
+      "kinship": 1,
+      "stock": 8
+    },
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:frost_shard",
+          "count": 5
+        }
+      ],
+      "gives": {
+        "item": "minecraft:spyglass",
+        "count": 1
+      },
+      "kinship": 1,
+      "stock": 2
+    },
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:frost_shard",
+          "count": 5
+        }
+      ],
+      "gives": {
+        "item": "elemental_resonance:frostbell",
+        "count": 3
+      },
+      "kinship": 1,
+      "stock": 8
+    },
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:frost_shard",
+          "count": 8
+        },
+        {
+          "item": "elemental_resonance:raw_resonite",
+          "count": 4
+        }
+      ],
+      "gives": {
+        "item": "elemental_resonance:frost_heartstone",
+        "count": 1
+      },
+      "kinship": 2,
+      "stock": 2
+    },
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:frost_shard",
+          "count": 10
+        }
+      ],
+      "gives": {
+        "item": "minecraft:experience_bottle",
+        "count": 6
+      },
+      "kinship": 2,
+      "stock": 4
+    },
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:frost_shard",
+          "count": 12
+        }
+      ],
+      "gives": {
+        "item": "minecraft:diamond",
+        "count": 1
+      },
+      "kinship": 2,
+      "stock": 3
+    },
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:rime_fang",
+          "count": 4
+        },
+        {
+          "item": "elemental_resonance:frost_shard",
+          "count": 8
+        }
+      ],
+      "gives": {
+        "item": "minecraft:totem_of_undying",
+        "count": 1
+      },
+      "kinship": 3,
+      "stock": 1
+    },
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:frost_shard",
+          "count": 16
+        }
+      ],
+      "gives": {
+        "item": "elemental_resonance:frost_lodestar",
+        "count": 1
+      },
+      "kinship": 3,
+      "stock": 1
+    }
+  ],
+  "bounties": [
+    {
+      "wants": {
+        "item": "minecraft:packed_ice",
+        "count": 16
+      },
+      "kinship": 3,
+      "reward": {
+        "item": "elemental_resonance:frost_shard",
+        "count": 4
+      }
+    },
+    {
+      "wants": {
+        "item": "minecraft:spruce_log",
+        "count": 16
+      },
+      "kinship": 3,
+      "reward": {
+        "item": "elemental_resonance:frost_shard",
+        "count": 3
+      }
+    },
+    {
+      "wants": {
+        "item": "elemental_resonance:rimewool",
+        "count": 6
+      },
+      "kinship": 5,
+      "reward": {
+        "item": "minecraft:iron_ingot",
+        "count": 4
+      }
+    },
+    {
+      "wants": {
+        "item": "elemental_resonance:rime_fang",
+        "count": 3
+      },
+      "kinship": 6,
+      "reward": {
+        "item": "elemental_resonance:frost_shard",
+        "count": 8
+      }
+    },
+    {
+      "wants": {
+        "item": "minecraft:book",
+        "count": 4
+      },
+      "kinship": 5,
+      "reward": {
+        "item": "elemental_resonance:raw_resonite",
+        "count": 6
+      }
+    },
+    {
+      "wants": {
+        "item": "minecraft:sweet_berries",
+        "count": 24
+      },
+      "kinship": 4,
+      "reward": {
+        "item": "elemental_resonance:frost_shard",
+        "count": 4
+      }
+    },
+    {
+      "wants": {
+        "item": "minecraft:amethyst_shard",
+        "count": 8
+      },
+      "kinship": 8,
+      "reward": {
+        "item": "elemental_resonance:frost_heartstone",
+        "count": 1
+      }
+    }
+  ]
+}

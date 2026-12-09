@@ -1,0 +1,38 @@
+{
+  "parent": "elemental_resonance:root",
+  "criteria": {
+    "entered": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biome": "elemental_resonance:cinder_steppes"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "item": "elemental_resonance:cinder_ash"
+    },
+    "frame": "goal",
+    "title": {
+      "translate": "advancements.elemental_resonance.discover.cinder_steppes.title"
+    },
+    "description": {
+      "translate": "advancements.elemental_resonance.discover.cinder_steppes.description"
+    }
+  },
+  "requirements": [
+    [
+      "entered"
+    ]
+  ]
+}

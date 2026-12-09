@@ -1,0 +1,8 @@
+{
+  "type": "elemental_resonance:element_dungeon",
+  "element": "ember",
+  "biomes": "#elemental_resonance:has_structure/cinder_foundry",
+  "step": "underground_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

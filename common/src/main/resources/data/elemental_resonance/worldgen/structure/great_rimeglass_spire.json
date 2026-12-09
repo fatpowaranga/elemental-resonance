@@ -1,0 +1,9 @@
+{
+  "type": "elemental_resonance:feature_structure",
+  "feature": "elemental_resonance:great_rimeglass_spire",
+  "size": 16,
+  "biomes": "#elemental_resonance:has_structure/great_rimeglass_spire",
+  "step": "local_modifications",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Foundry and Archive",
+  "icon": "minecraft:spawner",
+  "category": "elemental_resonance:age_of_attunement",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Under each element land lies a dungeon, dug long ago and never the same twice. Look for a ruined gatehouse over a shaft with a ladder down."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The $(thing)Cinder Foundry$() lies under the Cinder Steppes: blackstone halls of forges and anvils, crucibles of open lava, storerooms and nests of Slag Crawlers."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The $(thing)Frozen Archive$() lies under the Rimeglass Fields: ice and calcite halls lined with shelves, and floors that are not all floor. $(4)Powder snow$() waits in the crucible rooms."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The deepest room is the $(thing)Heart$(). Its keeper (the $(4)Forgemaster$() or the $(4)Archive Keeper$()) is far tougher than its kin, and it guards the best chest in the land, Heartstones included."
+    }
+  ]
+}

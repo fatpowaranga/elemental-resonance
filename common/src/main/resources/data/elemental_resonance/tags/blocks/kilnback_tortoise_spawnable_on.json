@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#minecraft:animals_spawnable_on",
+    "#minecraft:sand",
+    "minecraft:coarse_dirt",
+    "elemental_resonance:cinder_ash",
+    "minecraft:basalt"
+  ]
+}

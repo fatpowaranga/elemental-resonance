@@ -1,0 +1,13 @@
+{
+  "type": "patchouli:shapeless_book_recipe",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    }
+  ],
+  "book": "elemental_resonance:resonance_codex"
+}

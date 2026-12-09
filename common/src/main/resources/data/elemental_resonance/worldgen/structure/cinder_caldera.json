@@ -1,0 +1,9 @@
+{
+  "type": "elemental_resonance:feature_structure",
+  "feature": "elemental_resonance:cinder_caldera",
+  "size": 16,
+  "biomes": "#elemental_resonance:has_structure/cinder_caldera",
+  "step": "local_modifications",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

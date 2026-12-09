@@ -11,7 +11,12 @@ pluginManagement {
             }
             filter {
                 includeGroupAndSubgroups('net.fabricmc')
+                includeGroup('fabric-loom')
             }
+        }
+        maven {
+            name = 'NeoForged'
+            url = uri('https://maven.neoforged.net/releases')
         }
     }
 }
@@ -25,4 +30,4 @@ rootProject.name = 'elemental-resonance'
 includeBuild('build-logic')
 include('common')
 include('fabric')
-include('neoforge')
+include('forge')

@@ -1,0 +1,20 @@
+{
+  "name": "Harmony and Clash",
+  "icon": "minecraft:tnt",
+  "category": "elemental_resonance:age_of_attunement",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A field of neighbouring elements is in $(2)harmony$(): the bench makes an extra shard and the land calms down."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A field of opposites $(4)clashes$(): the bench makes an extra shard too, but $(thing)Instability$() builds in the chunk. Watch it with the Tuning Fork."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "At 100 Instability the chunk discharges. Ember clashes burn, Frost clashes freeze, and anyone close gets thrown.$(br2)Instability drains away on its own if you let it rest."
+    }
+  ]
+}

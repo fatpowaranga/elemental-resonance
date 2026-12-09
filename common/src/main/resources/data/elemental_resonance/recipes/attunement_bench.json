@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": {
+      "item": "elemental_resonance:raw_resonite"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "S": {
+      "item": "minecraft:smooth_stone"
+    }
+  },
+  "pattern": [
+    "RRR",
+    "CSC",
+    "SSS"
+  ],
+  "result": {
+    "item": "elemental_resonance:attunement_bench"
+  }
+}

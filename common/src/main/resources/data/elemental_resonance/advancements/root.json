@@ -1,0 +1,36 @@
+{
+  "criteria": {
+    "resonant_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "elemental_resonance:raw_resonite",
+              "elemental_resonance:tuning_fork"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "background": "minecraft:textures/block/amethyst_block.png",
+    "icon": {
+      "item": "elemental_resonance:tuning_fork"
+    },
+    "title": {
+      "translate": "advancements.elemental_resonance.root.title"
+    },
+    "description": {
+      "translate": "advancements.elemental_resonance.root.description"
+    },
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "requirements": [
+    [
+      "resonant_item"
+    ]
+  ]
+}

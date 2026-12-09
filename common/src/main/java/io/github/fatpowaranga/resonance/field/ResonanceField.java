@@ -3,14 +3,17 @@ package io.github.fatpowaranga.resonance.field;
 import io.github.fatpowaranga.resonance.element.ElementSignature;
 import io.github.fatpowaranga.resonance.signature.Signatures;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 /**
- * The resonance field: the sum of the signatures of resonant blocks around a point.
+ * The resonance field: the sum of the signatures of resonant blocks and creatures around a point.
  * <p>
- * Phase 0 scans the blocks on demand, which is fine for a hand tool. Phase 2 replaces this with a per-chunk-section
- * cache that machines read every tick.
+ * The field is sampled on demand, which is fine for hand tools, the Attunement Bench and shrines. Phase 2 adds a
+ * per-chunk-section cache that machines read every tick.
  */
 public final class ResonanceField {
     /** Default reach of a resonant block's field, in blocks. Becomes a server config value later. */
@@ -46,12 +49,22 @@ public final class ResonanceField {
                 }
             }
         }
+        // Creatures resonate too: a Kilnback Tortoise warms the field around it.
+        Vec3 middle = Vec3.atCenterOf(center);
+        for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, new AABB(center).inflate(radius),
+                e -> e.isAlive() && e.position().distanceToSqr(middle) <= radiusSquared)) {
+            ElementSignature signature = Signatures.of(entity.getType());
+            if (!signature.isEmpty()) {
+                total = total.plus(signature);
+                sources++;
+            }
+        }
         return new Reading(total, sources, radius);
     }
 
     /**
-     * @param total   summed signature of every resonant block in range
-     * @param sources number of resonant blocks in range
+     * @param total   summed signature of every resonant block and creature in range
+     * @param sources number of resonant blocks and creatures in range
      * @param radius  radius that was sampled
      */
     public record Reading(ElementSignature total, int sources, int radius) {

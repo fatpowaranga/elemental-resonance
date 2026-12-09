@@ -1,29 +1,67 @@
 package io.github.fatpowaranga.resonance.fabric;
 
 import io.github.fatpowaranga.resonance.ElementalResonance;
+import io.github.fatpowaranga.resonance.registry.ModBlockEntities;
+import io.github.fatpowaranga.resonance.registry.ModBlocks;
+import io.github.fatpowaranga.resonance.registry.ModCreativeTabs;
+import io.github.fatpowaranga.resonance.registry.ModEntities;
+import io.github.fatpowaranga.resonance.registry.ModFeatures;
 import io.github.fatpowaranga.resonance.registry.ModItems;
+import io.github.fatpowaranga.resonance.registry.ModStructures;
+import io.github.fatpowaranga.resonance.registry.Registrar;
 import io.github.fatpowaranga.resonance.signature.Signatures;
+import io.github.fatpowaranga.resonance.world.ModWorldgen;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.event.lifecycle.v1.CommonLifecycleEvents;
-import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import io.github.fatpowaranga.resonance.world.ElementLandsBiomeSource;
+import io.github.fatpowaranga.resonance.world.BiomeArrival;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.packs.PackType;
-import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.level.levelgen.GenerationStep;
 
 public class ElementalResonanceFabric implements ModInitializer {
     @Override
     public void onInitialize() {
         ElementalResonance.init();
 
-        ModItems.register((id, item) -> Registry.register(BuiltInRegistries.ITEM, id, item));
+        ModBlocks.register(registrar(BuiltInRegistries.BLOCK));
+        ModEntities.register(registrar(BuiltInRegistries.ENTITY_TYPE));
+        ModItems.register(registrar(BuiltInRegistries.ITEM));
+        ModBlockEntities.register(registrar(BuiltInRegistries.BLOCK_ENTITY_TYPE));
+        ModFeatures.register(registrar(BuiltInRegistries.FEATURE));
+        ModStructures.registerTypes(registrar(BuiltInRegistries.STRUCTURE_TYPE));
+        ModStructures.registerPieces(registrar(BuiltInRegistries.STRUCTURE_PIECE));
+        ElementLandsBiomeSource.register(registrar(BuiltInRegistries.BIOME_SOURCE));
+        ModCreativeTabs.register(registrar(BuiltInRegistries.CREATIVE_MODE_TAB));
 
-        ResourceLoader serverData = ResourceLoader.get(PackType.SERVER_DATA);
-        ElementalResonance.serverReloadListeners().forEach(serverData::registerReloadListener);
+        ModEntities.registerAttributes(FabricDefaultAttributeRegistry::register);
+        // SpawnPlacements.register is private in vanilla; the mod's access widener opens it for Fabric.
+        ModEntities.registerSpawnPlacements(SpawnPlacements::register);
+        FabricTerraBlender.addSurfaceRules();
+
+        // Resonite in every overworld biome. Forge does the same with biome modifier data files.
+        BiomeModifications.addFeature(BiomeSelectors.tag(ModWorldgen.HAS_RESONITE_ORE), GenerationStep.Decoration.UNDERGROUND_ORES,
+                ModWorldgen.RESONITE_ORE);
+        BiomeModifications.addFeature(BiomeSelectors.tag(ModWorldgen.HAS_RESONITE_ORE), GenerationStep.Decoration.UNDERGROUND_ORES,
+                ModWorldgen.RESONITE_ORE_BURIED);
+
+        ResourceManagerHelper serverData = ResourceManagerHelper.get(PackType.SERVER_DATA);
+        ElementalResonance.serverReloadListeners().forEach((id, listener) ->
+                serverData.registerReloadListener(new FabricReloadListener(id, listener)));
         CommonLifecycleEvents.TAGS_LOADED.register((registries, client) -> Signatures.clearCaches());
+        ServerTickEvents.END_SERVER_TICK.register(BiomeArrival::tick);
+        ServerLifecycleEvents.SERVER_STARTING.register(TerraBlenderLands::onServerStarting);
+    }
 
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
-                .register(output -> ModItems.all().forEach(output::accept));
+    private static <T> Registrar<T> registrar(Registry<T> registry) {
+        return (id, value) -> Registry.register(registry, id, value);
     }
 }

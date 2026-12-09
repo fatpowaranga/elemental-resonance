@@ -1,0 +1,38 @@
+{
+  "parent": "elemental_resonance:root",
+  "criteria": {
+    "entered": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "elemental_resonance:cinder_foundry"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "item": "minecraft:magma_block"
+    },
+    "frame": "goal",
+    "title": {
+      "translate": "advancements.elemental_resonance.discover.cinder_foundry.title"
+    },
+    "description": {
+      "translate": "advancements.elemental_resonance.discover.cinder_foundry.description"
+    }
+  },
+  "requirements": [
+    [
+      "entered"
+    ]
+  ]
+}

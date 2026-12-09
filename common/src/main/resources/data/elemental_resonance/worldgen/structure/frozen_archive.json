@@ -1,0 +1,8 @@
+{
+  "type": "elemental_resonance:element_dungeon",
+  "element": "frost",
+  "biomes": "#elemental_resonance:has_structure/frozen_archive",
+  "step": "underground_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

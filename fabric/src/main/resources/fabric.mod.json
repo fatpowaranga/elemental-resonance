@@ -17,12 +17,21 @@
   "entrypoints": {
     "main": [
       "io.github.fatpowaranga.resonance.fabric.ElementalResonanceFabric"
+    ],
+    "client": [
+      "io.github.fatpowaranga.resonance.fabric.ElementalResonanceFabricClient"
+    ],
+    "fabric-gametest": [
+      "io.github.fatpowaranga.resonance.gametest.ResonanceTestFunctions"
     ]
   },
+  "accessWidener": "${mod_id}.accesswidener",
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",
     "fabric-api": "*",
     "minecraft": "~${minecraft_version}",
-    "java": ">=${java_version}"
+    "java": ">=${java_version}",
+    "patchouli": "*",
+    "terrablender": "*"
   }
 }

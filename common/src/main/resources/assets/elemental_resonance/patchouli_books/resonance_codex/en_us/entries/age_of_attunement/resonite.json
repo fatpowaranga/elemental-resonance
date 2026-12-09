@@ -1,0 +1,18 @@
+{
+  "name": "Resonite",
+  "icon": "elemental_resonance:raw_resonite",
+  "category": "elemental_resonance:age_of_attunement",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "elemental_resonance:resonite_ore",
+      "title": "Resonite Ore",
+      "text": "Resonite ore hums in stone everywhere, and loudest in the deep. Mine it for $(item)Raw Resonite$()."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Resonite remembers where it was mined. Mined in an element's land, it also gives a shard of that element: $(thing)Ember$() in the $(l:age_of_attunement/cinder_steppes)Cinder Steppes$() and the badlands, $(thing)Frost$() in the $(l:age_of_attunement/rimeglass_fields)Rimeglass Fields$() and the snow."
+    }
+  ]
+}

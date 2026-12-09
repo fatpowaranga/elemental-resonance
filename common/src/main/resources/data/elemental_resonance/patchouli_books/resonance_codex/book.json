@@ -1,0 +1,11 @@
+{
+  "name": "book.elemental_resonance.resonance_codex.name",
+  "landing_text": "book.elemental_resonance.resonance_codex.landing",
+  "version": 1,
+  "use_resource_pack": true,
+  "model": "elemental_resonance:resonance_codex",
+  "book_texture": "patchouli:textures/gui/book_purple.png",
+  "show_progress": false,
+  "i18n": true,
+  "subtitle": "Age I"
+}

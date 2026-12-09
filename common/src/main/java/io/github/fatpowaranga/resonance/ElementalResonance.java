@@ -1,9 +1,9 @@
 package io.github.fatpowaranga.resonance;
 
-import io.github.fatpowaranga.resonance.codex.CodexManager;
+import io.github.fatpowaranga.resonance.attunement.AttunementRecipes;
 import io.github.fatpowaranga.resonance.platform.Services;
 import io.github.fatpowaranga.resonance.signature.SignatureReloadListener;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,17 +26,18 @@ public final class ElementalResonance {
         LOG.info("{} starting on {}", MOD_NAME, Services.PLATFORM.getPlatformName());
     }
 
-    public static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(MOD_ID, path);
+    public static ResourceLocation id(String path) {
+        return new ResourceLocation(MOD_ID, path);
     }
 
     /**
      * Server data reload listeners, keyed by id. Both loaders register every entry.
      */
-    public static Map<Identifier, PreparableReloadListener> serverReloadListeners() {
+    public static Map<ResourceLocation, PreparableReloadListener> serverReloadListeners() {
         return Map.of(
                 id("signatures"), SignatureReloadListener.INSTANCE,
-                id("codex"), CodexManager.INSTANCE
+                id("attunement_recipes"), AttunementRecipes.INSTANCE,
+                id("kin_trades"), io.github.fatpowaranga.resonance.village.KinTrades.INSTANCE
         );
     }
 }

@@ -1,0 +1,235 @@
+{
+  "element": "ember",
+  "offerings": [
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:ember_shard",
+          "count": 2
+        }
+      ],
+      "gives": {
+        "item": "minecraft:coal",
+        "count": 8
+      },
+      "kinship": 0,
+      "stock": 8
+    },
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:cinder_scale",
+          "count": 2
+        }
+      ],
+      "gives": {
+        "item": "minecraft:fire_charge",
+        "count": 4
+      },
+      "kinship": 0,
+      "stock": 8
+    },
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:ember_shard",
+          "count": 3
+        }
+      ],
+      "gives": {
+        "item": "minecraft:magma_cream",
+        "count": 2
+      },
+      "kinship": 0,
+      "stock": 8
+    },
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:raw_resonite",
+          "count": 4
+        }
+      ],
+      "gives": {
+        "item": "elemental_resonance:ember_shard",
+        "count": 2
+      },
+      "kinship": 0,
+      "stock": 12
+    },
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:ember_shard",
+          "count": 4
+        }
+      ],
+      "gives": {
+        "item": "minecraft:gold_ingot",
+        "count": 2
+      },
+      "kinship": 1,
+      "stock": 8
+    },
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:ember_shard",
+          "count": 6
+        }
+      ],
+      "gives": {
+        "item": "minecraft:blaze_rod",
+        "count": 1
+      },
+      "kinship": 1,
+      "stock": 4
+    },
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:ember_shard",
+          "count": 5
+        }
+      ],
+      "gives": {
+        "item": "elemental_resonance:emberbloom",
+        "count": 3
+      },
+      "kinship": 1,
+      "stock": 8
+    },
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:ember_shard",
+          "count": 8
+        },
+        {
+          "item": "elemental_resonance:raw_resonite",
+          "count": 4
+        }
+      ],
+      "gives": {
+        "item": "elemental_resonance:ember_heartstone",
+        "count": 1
+      },
+      "kinship": 2,
+      "stock": 2
+    },
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:ember_shard",
+          "count": 12
+        }
+      ],
+      "gives": {
+        "item": "minecraft:diamond",
+        "count": 1
+      },
+      "kinship": 2,
+      "stock": 3
+    },
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:slag_core",
+          "count": 4
+        },
+        {
+          "item": "elemental_resonance:ember_shard",
+          "count": 8
+        }
+      ],
+      "gives": {
+        "item": "minecraft:netherite_scrap",
+        "count": 1
+      },
+      "kinship": 3,
+      "stock": 2
+    },
+    {
+      "wants": [
+        {
+          "item": "elemental_resonance:ember_shard",
+          "count": 16
+        }
+      ],
+      "gives": {
+        "item": "elemental_resonance:ember_lodestar",
+        "count": 1
+      },
+      "kinship": 3,
+      "stock": 1
+    }
+  ],
+  "bounties": [
+    {
+      "wants": {
+        "item": "minecraft:basalt",
+        "count": 16
+      },
+      "kinship": 3,
+      "reward": {
+        "item": "elemental_resonance:ember_shard",
+        "count": 4
+      }
+    },
+    {
+      "wants": {
+        "item": "minecraft:coal",
+        "count": 16
+      },
+      "kinship": 3,
+      "reward": {
+        "item": "elemental_resonance:ember_shard",
+        "count": 3
+      }
+    },
+    {
+      "wants": {
+        "item": "elemental_resonance:cinder_scale",
+        "count": 4
+      },
+      "kinship": 5,
+      "reward": {
+        "item": "minecraft:gold_ingot",
+        "count": 3
+      }
+    },
+    {
+      "wants": {
+        "item": "elemental_resonance:slag_core",
+        "count": 3
+      },
+      "kinship": 6,
+      "reward": {
+        "item": "elemental_resonance:ember_shard",
+        "count": 8
+      }
+    },
+    {
+      "wants": {
+        "item": "minecraft:obsidian",
+        "count": 4
+      },
+      "kinship": 5,
+      "reward": {
+        "item": "elemental_resonance:raw_resonite",
+        "count": 6
+      }
+    },
+    {
+      "wants": {
+        "item": "minecraft:blaze_powder",
+        "count": 4
+      },
+      "kinship": 8,
+      "reward": {
+        "item": "elemental_resonance:ember_heartstone",
+        "count": 1
+      }
+    }
+  ]
+}

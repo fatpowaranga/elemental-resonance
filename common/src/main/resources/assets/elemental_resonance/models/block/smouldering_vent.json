@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "elemental_resonance:block/smouldering_vent_top",
+    "side": "elemental_resonance:block/smouldering_vent",
+    "bottom": "minecraft:block/basalt_top"
+  }
+}

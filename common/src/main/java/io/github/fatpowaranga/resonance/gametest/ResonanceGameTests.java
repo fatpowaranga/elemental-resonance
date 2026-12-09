@@ -1,6 +1,6 @@
 package io.github.fatpowaranga.resonance.gametest;
 
-import io.github.fatpowaranga.resonance.codex.CodexManager;
+import io.github.fatpowaranga.resonance.compat.ResonanceCodex;
 import io.github.fatpowaranga.resonance.element.Element;
 import io.github.fatpowaranga.resonance.element.ElementSignature;
 import io.github.fatpowaranga.resonance.element.Relation;
@@ -11,14 +11,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
@@ -30,7 +29,7 @@ import java.util.function.Consumer;
 
 /**
  * Game tests shared by both loaders. Each loader wraps these in its own test registration, so the same checks run
- * on Fabric and on NeoForge in CI.
+ * on Fabric and on Forge in CI.
  */
 public final class ResonanceGameTests {
     /** Test name to test body, in run order. */
@@ -42,7 +41,10 @@ public final class ResonanceGameTests {
         TESTS.put("tag_signatures", ResonanceGameTests::tagSignatures);
         TESTS.put("item_and_entity_signatures", ResonanceGameTests::itemAndEntitySignatures);
         TESTS.put("tuning_fork_reads_vanilla_blocks", ResonanceGameTests::tuningForkReadsVanillaBlocks);
-        TESTS.put("codex_entries_loaded", ResonanceGameTests::codexEntriesLoaded);
+        TESTS.put("codex_book_available", ResonanceGameTests::codexBookAvailable);
+        Phase1GameTests.register(TESTS);
+        DungeonGameTests.register(TESTS);
+        VillageGameTests.register(TESTS);
     }
 
     private ResonanceGameTests() {
@@ -72,8 +74,7 @@ public final class ResonanceGameTests {
         expectBlock(helper, Blocks.MAGMA_BLOCK, Element.EMBER);
         expectBlock(helper, Blocks.WATER, Element.TIDE);
         expectBlock(helper, Blocks.BLUE_ICE, Element.FROST);
-        expectBlock(helper, Blocks.HEAVY_CORE, Element.GALE);
-        expectBlock(helper, Blocks.REDSTONE_BLOCK, Element.VOLT);
+                expectBlock(helper, Blocks.REDSTONE_BLOCK, Element.VOLT);
         expectBlock(helper, Blocks.END_STONE, Element.AETHER);
         check(helper, Signatures.of(Blocks.GLASS.defaultBlockState()).isEmpty(), "Glass should have no signature");
         helper.succeed();
@@ -92,7 +93,7 @@ public final class ResonanceGameTests {
         check(helper, Signatures.of(new ItemStack(Items.BLAZE_ROD)).get(Element.EMBER) > 0, "Blaze rods should carry Ember");
         check(helper, Signatures.of(new ItemStack(Items.MAGMA_BLOCK)).get(Element.EMBER) > 0,
                 "Block items should fall back to their block's signature");
-        check(helper, Signatures.of(BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("breeze"))).get(Element.GALE) > 0, "Breezes should carry Gale");
+        check(helper, Signatures.of(net.minecraft.world.entity.EntityType.PHANTOM).get(Element.GALE) > 0, "Phantoms should carry Gale");
         helper.succeed();
     }
 
@@ -109,7 +110,7 @@ public final class ResonanceGameTests {
         check(helper, !reading.lines().isEmpty(), "The fork should report something");
 
         // Use the real item on the block, the way a player would.
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player player = helper.makeMockPlayer();
         ItemStack fork = new ItemStack(ModItems.TUNING_FORK);
         player.setItemInHand(InteractionHand.MAIN_HAND, fork);
         BlockPos absolute = helper.absolutePos(magma);
@@ -119,9 +120,10 @@ public final class ResonanceGameTests {
         helper.succeed();
     }
 
-    public static void codexEntriesLoaded(GameTestHelper helper) {
-        check(helper, CodexManager.INSTANCE.entries().size() >= 4, "Codex entries should load from data");
-        check(helper, CodexManager.INSTANCE.entries().values().iterator().next().age() == 1, "Age I entries should come first");
+    public static void codexBookAvailable(GameTestHelper helper) {
+        ItemStack codex = ResonanceCodex.stack();
+        check(helper, !codex.isEmpty(), "Patchouli should provide the Resonance Codex");
+        check(helper, ResonanceCodex.is(codex), "The Codex stack should name the mod's book");
         helper.succeed();
     }
 

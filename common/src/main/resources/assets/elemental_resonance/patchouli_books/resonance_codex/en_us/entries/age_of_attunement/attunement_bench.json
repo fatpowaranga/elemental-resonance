@@ -1,0 +1,22 @@
+{
+  "name": "The Attunement Bench",
+  "icon": "elemental_resonance:attunement_bench",
+  "category": "elemental_resonance:age_of_attunement",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "elemental_resonance:attunement_bench",
+      "title": "The Attunement Bench",
+      "text": "Use Raw Resonite on an Attunement Bench and it comes back as shards of whatever element rules the field around the bench."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Put it beside lava for Ember, beside packed ice for Frost.$(br2)Use it with an empty hand to hear what it would make. Amethyst works too, at half the yield."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "elemental_resonance:attunement_bench"
+    }
+  ]
+}
